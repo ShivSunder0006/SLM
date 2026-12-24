@@ -14,7 +14,7 @@ model:
   init_std: 0.02
 
 data:
-  data_dir: /kaggle/input/edgelm-tinystories-v1
+  data_dir: /kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out
   seq_len: 512
   train_file: train.bin
   val_file: val.bin

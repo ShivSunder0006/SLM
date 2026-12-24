@@ -202,3 +202,18 @@ before valid file). `meta.json` holds no timestamps or absolute paths.
 **Consequences.** Re-running gives identical bytes (tested on a synthetic corpus, and on the 1% real
 sample run twice). Only dedup's "first occurrence" depends on file order, and only when two stories
 differ by case or whitespace.
+
+---
+
+## ADR-012: Kaggle Dataset mount path (2026-12-24, Phase 2)
+
+**Context.** Phase 1 assumed `/kaggle/input/edgelm-tinystories-v1`. Kaggle mounts a private dataset
+under the owner's handle, and a dataset made from notebook output keeps the notebook's `out/` folder.
+
+**Decision.** The private Dataset `edgelm-tinystories-v1` (owner `shivsunder06`) mounts at
+`/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out/` (user-confirmed: `train.bin` is
+there). `data.data_dir` in `configs/edgelm_100m.yaml` and `configs/pilot_10m.yaml` points there.
+
+**Consequences.** `data.data_dir` is excluded from `config_hash`, so the change doesn't alter run
+identity. If the dataset is re-published or renamed, only this path changes. Phase 4's loader should
+check that `meta.json` in that directory matches the SHA-256s in `benchmarks/results/phase2_full_meta.json`.

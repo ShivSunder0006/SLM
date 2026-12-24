@@ -11,7 +11,7 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
   - Repo: https://github.com/ShivSunder0006/SLM
   - Phase 2 full run (Kaggle CPU): `benchmarks/results/phase2_full_meta.json` and `phase2_full_verify_report.json`; `docs/data_card.md` is rendered from them. Train has 535,447,840 tokens (2,714,881 docs); val 2,717,811; test 2,671,990. Doc length p99 = 559 tokens, above the 512 context, so Phase 4 packing must handle docs longer than the context. Train unigram entropy is 5.8305 nats, the pilot's sanity bound.
   - P2-AC1: rerun the Kaggle notebook once more and compare its `meta.json` SHA-256s with `phase2_full_meta.json`.
-  - Kaggle Dataset `edgelm-tinystories-v1`: confirm its mount path and set `data.data_dir` in the training configs (Phase 4/5).
+  - Kaggle Dataset `edgelm-tinystories-v1` mounts at `/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out/` (ADR-012); `data.data_dir` in both training configs points there.
   - Data source pinned at `f54c09fd…` (ADR-007, CDLA-Sharing-1.0). `tokenizers` pinned below 1.0 (ADR-008).
   - Raw TinyStories files are in `data/raw/` locally (gitignored).
   - Kaggle (ADR-006): Python 3.13.16, torch 2.11.0+cu130, 2× T4 (70 W cap), 19.5 GiB free in `/kaggle/working`. T4 ×2 is not charged per GPU; budget 1 quota-h per session-h. Re-check the meter after the Phase 5 pilot.
