@@ -93,19 +93,33 @@ If T4 ×2 is charged at 2×, the plan breaks (roadmap §0, item 10).
 2. Run `!python scripts/check_env.py` (after cloning the repo and `pip install -e . --no-deps`).
 3. Stop the session after about 10 minutes and note the quota meter after.
 
-**Result** (fill in from the session; these are not measured yet):
+**Result.** The environment is from `check_env.py` and `nvidia-smi` output in a GPU T4 ×2
+session on 2026-12-24. The user read the quota off the Kaggle GPU quota meter before and after.
 
 | Field | Value |
 |---|---|
-| Date | [TO MEASURE] |
-| Kaggle Python version | [TO MEASURE] |
-| Kaggle torch version | [TO MEASURE] |
-| CUDA / cuDNN | [TO MEASURE] |
-| GPUs reported | [TO MEASURE] |
-| Free disk at `/kaggle/working` | [TO MEASURE] |
-| Session wall time | [TO MEASURE] |
-| Quota consumed | [TO MEASURE] |
-| Accounting: per session-hour or per GPU-hour? | [TO MEASURE] |
+| Date | 2026-12-24 |
+| Kaggle Python version | 3.13.16 (Linux 6.18.67+, glibc 2.39) |
+| Kaggle torch version | 2.11.0+cu130 |
+| CUDA / cuDNN | torch CUDA build 13.0; cuDNN 92700 (9.27.0); driver 580.178.04 |
+| GPUs reported | 2 × Tesla T4, 14.56 GiB each, sm75 (`nvidia-smi`: 15,360 MiB, 70 W power cap, both idle at P8) |
+| Free disk at `/kaggle/working` | 19.50 GiB of 19.52 GiB |
+| Library versions | numpy 2.1.3, tokenizers 0.23.3, safetensors 0.8.0, wandb 0.28.1, huggingface_hub 1.33.0, pyyaml 6.0.3 |
+| Session wall time | At least 08:40:14 (`nvidia-smi`) to 08:50:47 (end of the 600 s busy cell), Kaggle container clock, so ≥ 10.5 min (≥ 0.176 h). Exact session start/stop not recorded. |
+| Quota consumed | 0 h before → 0.11 h after (user's reading of the Kaggle meter) |
+| Accounting: per session-hour or per GPU-hour? | **Not per GPU.** Per-GPU charging would have consumed ≥ 0.35 h (2 × 0.176 h); the meter showed 0.11 h. |
 
-**Decision.** Pending the measurement. If T4 ×2 is charged at 2×, re-plan around a single T4
-(roadmap Phase 1, "Risks and fallbacks").
+**Notes from the environment.**
+- torch 2.11 is at least 2.3, so Phase 3 can use `torch.nn.attention.sdpa_kernel` (no fallback needed).
+- Kaggle runs Python **3.13**, while CI runs 3.11. A CI matrix with 3.13 would cover the runtime that
+  actually trains (not done yet).
+- `/kaggle/working` has about 19.5 GiB free. A 100M checkpoint is about 1.21 GB (roadmap §0, item 4),
+  so `keep_local_ckpts: 2` fits easily.
+
+**Decision.** T4 ×2 is not charged at 2×. Keep the 2× T4 DDP plan and the 30 GPU-h budget of §5
+unchanged. For budgeting, count **1 quota-hour per session wall-clock hour**.
+
+**Caveat.** 0.11 h is *below* the ≥ 0.176 h of observed session time. Possible reasons: the meter
+lagged when it was read, billing starts later than the session, or rounding. The 1×-wall-time rule
+above is the conservative choice. Re-check against the meter after the first long session
+(the Phase 5 pilot).

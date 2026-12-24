@@ -5,11 +5,12 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
 **The plan is in `docs/EdgeLM-100M_ROADMAP.md`.** Work goes phase by phase, Phases 1–11. Before starting work, read the roadmap section for the current phase: Goal, Files, Coding-agent prompt and Acceptance criteria. Don't implement anything outside that phase.
 
 ## Current status
-- Phase: **1, Project foundation (P1-AC1 to AC5 pass; only P1-AC6, a manual step, remains)**
-- Last completed: none fully. Phase 1 code, configs, docs, tests and CI are done, and CI is green on `main`.
+- Phase: **2, Data engineering (not started)**
+- Last completed: **Phase 1, Project foundation**. P1-AC1 to AC6 all pass (see `docs/acceptance_criteria.md`).
 - Notes:
   - Repo: https://github.com/ShivSunder0006/SLM
-  - P1-AC6: run the Kaggle T4 ×2 quota check and fill in ADR-006 in `docs/decisions.md`.
+  - Kaggle (ADR-006): Python 3.13.16, torch 2.11.0+cu130, 2× T4 (70 W cap), 19.5 GiB free in `/kaggle/working`. T4 ×2 is not charged per GPU; budget 1 quota-h per session-h. Re-check the meter after the Phase 5 pilot.
+  - CI tests on Python 3.11, but Kaggle runs 3.13. Adding 3.13 to the CI matrix is an open suggestion, not done.
   - llama.cpp is pinned at `b13683` (`d5805a3`).
   - Local machine: CPython 3.10.0 and pytest 9.2.0 are incompatible (a 3.10.0 dataclass slots bug), so the local `.venv` uses `pytest<9.2`. Local torch is blocked by an Application Control policy, so local tests skip the torch seed test.
 

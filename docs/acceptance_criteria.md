@@ -14,7 +14,7 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 | P1-AC3 | 1 | CI is green on `main`. | pass (https://github.com/ShivSunder0006/SLM/actions/runs/51546692962, commit `26dd8b9`) |
 | P1-AC4 | 1 | The parameter numbers in `architecture_spec.md` equal the values in §1.3. | pass (every number recomputed from the formulas and found in the spec) |
 | P1-AC5 | 1 | `git submodule status` shows llama.cpp at the recorded tag commit. | pass (`d5805a3…` = `b13683`, ADR-002) |
-| P1-AC6 | 1 | (manual) Kaggle quota accounting for T4 ×2 is verified and recorded in `decisions.md`. | manual pending (ADR-006) |
+| P1-AC6 | 1 | (manual) Kaggle quota accounting for T4 ×2 is verified and recorded in `decisions.md`. | pass (ADR-006: 0 → 0.11 h for a ≥ 0.176 h session, so not charged per GPU) |
 
 ## Phase 2: Data engineering
 
