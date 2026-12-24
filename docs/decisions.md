@@ -124,6 +124,8 @@ lagged when it was read, billing starts later than the session, or rounding. The
 above is the conservative choice. Re-check against the meter after the first long session
 (the Phase 5 pilot).
 
+**Update (2026-12-24, Phase 5 pilot).** The user read the meter as `0:11 / 30 hrs` before pilot attempt 2 and `1:33 / 30 hrs` after it. The meter shows hours:minutes. Attempt 2 cost 1:22 = 1.37 quota-h for 1.323 h from cell 1 to the end (`benchmarks/results/phase5_pilot/session.json`). Session startup before cell 1 is most likely the gap [ESTIMATE]. That confirms 1 quota-hour per session-hour on T4 ×2. The Phase 1 reading recorded above as "0.11 h" was most likely `0:11` (0.18 h). That matches the ≥ 0.176 h of observed session time and would explain the caveat [inference, not re-measured].
+
 ---
 
 ## ADR-007: TinyStories source pinned; license recorded (2026-12-24, Phase 2)

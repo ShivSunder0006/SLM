@@ -5,8 +5,8 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
 **The plan is in `docs/EdgeLM-100M_ROADMAP.md`.** Work goes phase by phase, Phases 1–11. Before starting work, read the roadmap section for the current phase: Goal, Files, Coding-agent prompt and Acceptance criteria. Don't implement anything outside that phase.
 
 ## Current status
-- Phase: **5, Pilot training**. The Kaggle run is done (attempt 2, 2026-12-24, 1.323 h session). P5-AC1 to AC5 pass (`benchmarks/results/phase5_pilot/`, `experiments/scaling/pilot_report.md`). Still open: P5-AC6 (needs the quota-meter reading, cap 3.0 GPU-h) and the user's human check of the 10 samples (Claude's reading: 10/10 English). `configs/edgelm_100m.yaml` now has micro_bs 16, grad_accum 16, compile on (ADR-017).
-- Last completed: **Phase 4, Training engine**. P4-AC1 to AC10 pass on CPU (`benchmarks/results/phase4_cpu_tests.json`).
+- Phase: **6, Architecture ablations** (next; not started).
+- Last completed: **Phase 5, Pilot training**. P5-AC1 to AC6 pass on Kaggle 2× T4 (attempt 2, 2026-12-24): `benchmarks/results/phase5_pilot/`, `benchmarks/results/throughput_t4x2.json`, `experiments/scaling/pilot_report.md`. The user confirmed the samples. Quota went from 0:11 to 1:33, so attempt 2 cost 1.37 GPU-h (phase ≤ 1.55 of the 3.0 budget). `configs/edgelm_100m.yaml` has micro_bs 16, grad_accum 16, compile on (ADR-017).
 - Still open from earlier phases: none. P3-AC8 passed on the Kaggle T4 (pilot attempt 1).
 - Pilot attempt 1 (2026-12-24) stopped after about 1 min, most likely because the dataset was not attached: attempt 2 found it at the ADR-012 path.
 - Notes:
@@ -21,7 +21,7 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
   - Kaggle Dataset `edgelm-tinystories-v1` mounts at `/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out/` (ADR-012); `data.data_dir` in both training configs points there.
   - Data source pinned at `f54c09fd…` (ADR-007, CDLA-Sharing-1.0). `tokenizers` pinned below 1.0 (ADR-008).
   - Raw TinyStories files are in `data/raw/` locally (gitignored).
-  - Kaggle (ADR-006): Python 3.13.16, torch 2.11.0+cu130, 2× T4 (70 W cap), 19.5 GiB free in `/kaggle/working`. T4 ×2 is not charged per GPU; budget 1 quota-h per session-h. Re-check the meter after the Phase 5 pilot.
+  - Kaggle (ADR-006): Python 3.13.16, torch 2.11.0+cu130, 2× T4 (70 W cap), 19.5 GiB free in `/kaggle/working`. T4 ×2 is not charged per GPU: the Phase 5 pilot billed 1.37 quota-h for a 1.32 h session. Quota used this week: 1:33 of 30 h.
   - CI tests on Python 3.11, but Kaggle runs 3.13. Adding 3.13 to the CI matrix is an open suggestion, not done.
   - llama.cpp is pinned at `b13683` (`d5805a3`).
   - Local machine: CPython 3.10.0 and pytest 9.2.0 are incompatible (a 3.10.0 dataclass slots bug), so the local `.venv` uses `pytest<9.2`. Local torch is blocked by an Application Control policy, so torch tests skip on the Windows venv (run them in `edgelm-dev` instead).

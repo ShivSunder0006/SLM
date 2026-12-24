@@ -3,7 +3,7 @@
 Every number here comes from the Kaggle run's `results.zip`, committed under
 `benchmarks/results/phase5_pilot/` (summary, kill report, samples, metrics, logs) and
 `benchmarks/results/throughput_t4x2.json` (sweep). Derived figures say what they are computed
-from. The GPU-hour reading (P5-AC6) comes from the Kaggle quota meter.
+from. The GPU-hour readings (P5-AC6) are the Kaggle quota meter as read by the user.
 
 - Notebook: `notebooks/kaggle/01_pilot.ipynb` (attempt 2), code commit `f50a070`
   (tag `pilot-v1`, `code_commit.txt`)
@@ -19,11 +19,11 @@ from. The GPU-hour reading (P5-AC6) comes from the Kaggle quota meter.
 | AC | Result |
 |---|---|
 | P5-AC1 | pass: overfit loss < 0.1 at step 124, 0 skipped after step 50, `@gpu` tests `1 passed, 241 deselected in 9.14s` |
-| P5-AC2 | pass: step-0 loss 9.0948, final val 1.3654, largest spike 0.072 nats, 10/10 samples read as English (Claude's reading; human confirmation pending) |
+| P5-AC2 | pass: step-0 loss 9.0948, final val 1.3654, largest spike 0.072 nats, 10/10 samples read as English (user-confirmed) |
 | P5-AC3 | pass: resumed from `step_1000`, Δ 0.0166, LR, run id and cursor match |
 | P5-AC4 | pass: 16/16 points recorded; chosen point 6.49 GB reserved |
 | P5-AC5 | pass: 100 finite steps, loss 5.977 → 3.710, save 5.0 s, upload 12.9 s |
-| P5-AC6 | pending: needs the quota-meter reading |
+| P5-AC6 | pass: the quota meter went from 0:11 to 1:33, so 1.37 h for this session and at most 1.55 h for the phase (cap 3.0) |
 
 ## P5-AC1: GPU overfit one batch and `@gpu` tests
 
@@ -44,7 +44,7 @@ from. The GPU-hour reading (P5-AC6) comes from the Kaggle quota meter.
 | Skipped steps after step 50 | rare | 0% (0 in the whole run); loss scale never below 65,536 after step 50 | `pilot_metrics.jsonl` |
 | Pilot throughput | — | 158,527 tok/s (median after step 50, flat across the run); peak allocated 8.31 GB | `pilot_metrics.jsonl` |
 | Pilot wall time | — | 23.5 min from first start to stop, including the kill and relaunch | `pilot_metrics.jsonl` |
-| Samples read as English (human check) | most of 10 | 10/10 are fluent English stories with small logic slips (below); read by Claude, to be confirmed by the user | `pilot_samples.json` |
+| Samples read as English (human check) | most of 10 | 10/10 are fluent English stories with small logic slips (below); confirmed by the user | `pilot_samples.json` |
 
 Val loss: step 100 3.1623, step 500 1.8241, step 1000 1.6062, step 2000 1.4366, step 3000 1.3668, step 3051 1.3654.
 
@@ -205,10 +205,13 @@ The pilot's own checkpoints (12.6M) took 0.68–0.76 s to save and 3.6–8.7 s t
 
 | Reading | Value |
 |---|---|
-| Kaggle quota used before the session | `[TO MEASURE]` h |
-| Kaggle quota used after the session | `[TO MEASURE]` h |
-| This phase (attempt 1 + attempt 2) | `[TO MEASURE]` h (cap 3.0) |
+| Kaggle quota used before the session | 0:11 of 30 h (user reading) |
+| Kaggle quota used after the session | 1:33 of 30 h (user reading) |
+| Attempt 2 | 1:22 = 1.37 h |
+| This phase (attempt 1 + attempt 2) | ≤ 1.55 h, the whole quota used this week, which includes attempt 1 (about 1 min) and may include the Phase 1 check; cap 3.0 |
 | Notebook session time since cell 1 (attempt 2) | 1.323 h (`session.json`) |
+
+Kaggle billed 1.37 quota-h for a 1.32 h notebook session (the gap is most likely session startup before cell 1 [ESTIMATE]), so 2× T4 costs one quota-hour per session-hour, not two (confirms ADR-006).
 
 ## Decisions for `configs/edgelm_100m.yaml`
 
