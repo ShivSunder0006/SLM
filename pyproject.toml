@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgelm"
+version = "0.1.0"
+description = "EdgeLM-100M: a ~100M-parameter Llama-compatible LM pretrained on TinyStories for offline Android inference."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+# torch is intentionally NOT listed: Kaggle provides it, and CI installs the CPU wheel explicitly.
+dependencies = [
+    "numpy",
+    "pyyaml",
+    "tokenizers",
+    "safetensors",
+    "huggingface_hub",
+    "wandb",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "transformers"]
+export = ["transformers", "gguf"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = [
+    "gpu: requires a CUDA GPU",
+    "llamacpp: requires built llama.cpp binaries",
+    "slow: long-running test, excluded from CI",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["third_party"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,27 @@
+# TinyStories data-preparation config (consumed by Phase 2; no dataclass schema yet).
+#
+# Keys:
+#   hf_repo                 HF Hub dataset repo to download from.
+#   files                   Raw text files in that repo. Both are pooled (the official valid split
+#                           overlaps train); our val/test splits are carved out of the pool.
+#   revision                HF dataset commit sha to pin. PIN_ME must be replaced in Phase 2 before
+#                           any data is prepared.
+#   val_frac                Fraction of stories assigned to val (by story-key hash bucket).
+#   test_frac               Fraction of stories assigned to test (by story-key hash bucket).
+#   vocab_size              Byte-level BPE vocabulary size (includes the 3 special tokens).
+#   tokenizer_sample_frac   Fraction of the TRAIN split used to train the tokenizer (train only).
+#   shuffle_seed            Seed for shuffling during data preparation (exact use set in Phase 2).
+#   ngram_n                 n for the n-gram train->eval contamination check.
+#   contamination_threshold Eval stories whose n-gram coverage by train is >= this are dropped.
+hf_repo: roneneldan/TinyStories
+files:
+  - TinyStoriesV2-GPT4-train.txt
+  - TinyStoriesV2-GPT4-valid.txt
+revision: PIN_ME
+val_frac: 0.005
+test_frac: 0.005
+vocab_size: 8192
+tokenizer_sample_frac: 0.25
+shuffle_seed: 1234
+ngram_n: 13
+contamination_threshold: 0.8

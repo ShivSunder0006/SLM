@@ -1,0 +1,52 @@
+# EdgeLM-100M full pretraining config (roadmap §1.3 + Phase 4 defaults).
+# Params: 100,687,104 tied / 106,978,560 untied (see docs/architecture_spec.md).
+model:
+  vocab_size: 8192
+  d_model: 768
+  n_layers: 15
+  n_heads: 12
+  n_kv_heads: 4
+  ffn_dim: 2048
+  max_seq_len: 512
+  rope_theta: 10000.0
+  norm_eps: 1.0e-5
+  tie_embeddings: true
+  init_std: 0.02
+
+data:
+  data_dir: /kaggle/input/edgelm-tinystories-v1
+  seq_len: 512
+  train_file: train.bin
+  val_file: val.bin
+  test_file: test.bin
+  meta_file: meta.json
+
+train:
+  seed: 1234
+  micro_batch_size: 32
+  grad_accum_steps: 8
+  total_tokens: 1000000000  # placeholder; finalized in Phase 7 from measured pilot throughput
+  lr_peak: 6.0e-4
+  lr_min: 6.0e-5
+  warmup_steps: 200
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-8
+  grad_clip: 1.0
+  amp_dtype: fp16
+  compile: false
+  eval_every: 100
+  eval_batches: 16
+  ckpt_every: 200
+  keep_local_ckpts: 2
+  ckpt_dir: /kaggle/working/ckpt
+  hub_repo_id: null
+  max_session_hours: 8.6
+
+log:
+  wandb_project: edgelm
+  wandb_entity: null
+  run_name: edgelm-100m
+  log_every: 10
+  wandb_enabled: true

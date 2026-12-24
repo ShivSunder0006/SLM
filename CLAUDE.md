@@ -1,0 +1,82 @@
+# EdgeLM-100M
+
+This project is a ~100M-parameter decoder-only Transformer with a Llama-compatible architecture (RMSNorm, RoPE, SwiGLU, GQA). It is pretrained from scratch on **TinyStories** for short-story generation, exported to GGUF, quantized with llama.cpp, and run **fully offline on Android**. It's a portfolio project: correctness and honest reporting matter more than speed.
+
+**The plan is in `docs/EdgeLM-100M_ROADMAP.md`.** Work goes phase by phase, Phases 1–11. Before starting work, read the roadmap section for the current phase: Goal, Files, Coding-agent prompt and Acceptance criteria. Don't implement anything outside that phase.
+
+## Current status
+- Phase: **1, Project foundation (code complete; 2 ACs need the user's manual actions)**
+- Last completed: none fully. Phase 1 code, configs, docs, tests and CI are done. P1-AC2, AC4 and AC5 pass.
+- Notes:
+  - P1-AC3: commit and push to a GitHub `main` to get CI green. That run also checks P1-AC1 on Python 3.11 + CPU torch.
+  - P1-AC6: run the Kaggle T4 ×2 quota check and fill in ADR-006 in `docs/decisions.md`.
+  - llama.cpp is pinned at `b13683` (`d5805a3`).
+  - Local machine: CPython 3.10.0 and pytest 9.2.0 are incompatible (a 3.10.0 dataclass slots bug), so the local `.venv` uses `pytest<9.2`. Local torch is blocked by an Application Control policy, so local tests skip the torch seed test.
+
+Update this block at the end of each phase.
+
+## Decisions already made (don't reopen)
+- **Compute: Kaggle only**, on 2× NVIDIA T4. Don't propose paid GPUs, IndiaAI compute, Colab-first or H100/BF16 paths. Colab is backup only.
+- **Repo root: `C:\Slm`.** Where the roadmap says `C:\dev\EdgeLM-100M`, read it as `C:\Slm`.
+- **Dataset:** TinyStories V2-GPT4. The specialization is short-story generation.
+- **Architecture (100M):**
+  - vocab 8192, d_model 768, 15 layers, 12 heads (head_dim 64), 4 KV heads, SwiGLU ffn 2048, ctx 512.
+  - rope_theta 10000, norm_eps 1e-5, tied embeddings, no bias, no dropout.
+  - Params: 100,687,104 tied / 106,978,560 untied.
+  - The MHA fallback (if Phase 6 rejects GQA) is 13 layers: 98,324,736 tied.
+- **Pilot:** d384 L6 H6 KV2 ffn1024, 12,587,904 params.
+- **Ablation proxies:** d384, H6, ffn1024.
+  - GQA L9/KV2: 17,308,800 params.
+  - MHA L8/KV6: 17,308,032 params.
+- **Token budget:** 2–3 epochs, set from the throughput measured in the pilot. That's `min(4 epochs, 0.85 × tok/s × 16.5 h)`.
+
+## Hard constraints
+- **T4:** FP16 autocast + GradScaler. **Never BF16.** No FlashAttention-2. Use `torch.nn.functional.scaled_dot_product_attention` only. **No custom CUDA or Triton kernels.** `torch.compile` is an optional flag, off by default.
+- **Kaggle:**
+  - ~30 GPU-h/week; sessions cap at ~12 h and can die without warning.
+  - Training runs as a script via `torchrun --standalone --nproc_per_node=2`, launched from a notebook cell. Never use in-notebook multiprocessing.
+  - Checkpoint atomically every ~30 min to `/kaggle/working`, and upload each checkpoint to a private HF Hub repo.
+  - Resume must restore the model, optimizer, scaler, step, RNG state for every rank, and the data position.
+- **GPU budget (hours):** pilot 3, ablations 4, full pretrain 18, eval 2, contingency 3. Total 30.
+- **Data hygiene:**
+  - Every decision uses the **val** split.
+  - The **test** split is evaluated once, in Phase 8, and that evaluation is logged.
+  - The tokenizer is trained on train only.
+
+## Honesty rule (critical)
+- Never state a measured number (throughput, loss, perplexity, latency, file size) as fact unless it comes from `benchmarks/results/*.json` or a log.
+- Label guesses `[ESTIMATE]` and show the reasoning. Use `[TO MEASURE]` placeholders for results not yet measured.
+- The README and MODEL_CARD are rendered from results JSON (Phase 11). They must never contain placeholders.
+
+## Code conventions
+- The Python package is in `src/edgelm/{data,tokenizer,model,training,evaluation,inference,export,utils}/`. Install with `pip install -e .[dev]`. On Kaggle, add `--no-deps`, since Kaggle provides torch.
+- Configs are strict YAML in `configs/`, loaded into dataclasses. Unknown keys are errors. `config_hash` excludes paths, logging and `max_session_hours`.
+- **Module names must match HF Llama exactly**:
+  - `model.embed_tokens`
+  - `model.layers.{i}.self_attn.{q,k,v,o}_proj`
+  - `model.layers.{i}.mlp.{gate,up,down}_proj`
+  - `input_layernorm`, `post_attention_layernorm`, `model.norm`, `lm_head`
+- **RoPE uses the HF `rotate_half` convention**, not the interleaved one.
+- **Tokenizer:**
+  - Byte-level BPE with `ByteLevel(add_prefix_space=False, use_regex=True)`, the GPT-2 regex, and **no normalizer**. llama.cpp compatibility depends on this.
+  - Special tokens: `<|bos|>`=0, `<|eos|>`=1, `<|pad|>`=2.
+  - Documents are `[BOS] story [EOS]`. BOS comes from the post-processor; the data pipeline appends EOS.
+- **Shards:** uint16 memmaps (`train.bin`, `val.bin`, `test.bin`), `*_doc_offsets.npy` and `meta.json`.
+- **Weights:** safetensors. When embeddings are tied, drop `lm_head.weight` on save and re-tie on load.
+- **llama.cpp:** a git submodule at `third_party/llama.cpp`, pinned to one release tag. The converter, quantizer, desktop benchmarks and Android build all use the same commit. Never edit the submodule; use wrapper scripts instead (for example, `scripts/convert_with_edgelm_pretok.py` for the pre-tokenizer hash).
+- **Android:** Kotlin + Jetpack Compose, NDK + JNI, arm64-v8a only. Build native code in Release for all variants. **No INTERNET permission.** The UI is story continuation, not chat.
+
+## Testing
+- Use pytest. CI is CPU-only and runs `pytest -m "not gpu and not llamacpp and not slow"`.
+- Markers: `gpu` (needs CUDA), `llamacpp` (needs built llama.cpp binaries), `slow`.
+- Tests never use the network. Mock `HfApi` and use synthetic data fixtures.
+- Key gates:
+  - HF logits parity: max |Δ| ≤ 1e-4, FP32.
+  - Bit-exact CPU resume equivalence.
+  - 100% tokenizer parity with `llama-tokenize`.
+  - GGUF-F16 logits: top-1 ≥ 99%, mean KL ≤ 1e-3, max |Δ| ≤ 0.1.
+
+## Environment
+- Dev machine: Windows 11. Use PowerShell for scripts (`.ps1`) or Python.
+- Secrets: `HF_TOKEN` and `WANDB_API_KEY` are stored only in Kaggle Secrets or environment variables. Never put them in code, notebooks or commits.
+- Git: commit or push only when asked.

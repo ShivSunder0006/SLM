@@ -1,0 +1,133 @@
+# Acceptance criteria registry
+
+The source of truth for criterion wording is `docs/EdgeLM-100M_ROADMAP.md`; this table tracks
+status. Update each row when it is verified, and say how (test name, log, results JSON).
+
+Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
+
+## Phase 1: Project foundation
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P1-AC1 | 1 | `pip install -e .[dev]` succeeds in a clean Python 3.11 venv with CPU torch. | pending: the install passed locally in a clean Python 3.10 venv without torch (no local 3.11; local torch is blocked by OS policy). The 3.11 + CPU-torch install is checked by the first CI run. |
+| P1-AC2 | 1 | `load_config` rejects unknown keys and wrong types. `config_hash` is stable across key order, changes when a semantic key changes, and stays the same when an excluded key changes. | pass (`tests/test_config.py`, run locally on Python 3.10 and 3.13) |
+| P1-AC3 | 1 | CI is green on `main`. | pending (needs a commit and a push to a GitHub remote) |
+| P1-AC4 | 1 | The parameter numbers in `architecture_spec.md` equal the values in §1.3. | pass (every number recomputed from the formulas and found in the spec) |
+| P1-AC5 | 1 | `git submodule status` shows llama.cpp at the recorded tag commit. | pass (`d5805a3…` = `b13683`, ADR-002) |
+| P1-AC6 | 1 | (manual) Kaggle quota accounting for T4 ×2 is verified and recorded in `decisions.md`. | manual pending (ADR-006) |
+
+## Phase 2: Data engineering
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P2-AC1 | 2 | Running `prepare_data` twice produces byte-identical outputs (SHA-256s equal). | pending |
+| P2-AC2 | 2 | No exact-duplicate keys cross splits, and no remaining eval story has coverage ≥ 0.8. | pending |
+| P2-AC3 | 2 | `decode(encode(s)) == s` for 100% of 10,000 sampled val stories. | pending |
+| P2-AC4 | 2 | Vocab size is 8192 and special-token ids are 0, 1, 2; `AutoTokenizer.from_pretrained(dir)` gives the same ids as `tokenizers` on 1,000 stories. | pending |
+| P2-AC5 | 2 | `verify_shards` passes, and the maximum token id is below 8192. | pending |
+| P2-AC6 | 2 | `meta.json` records that the tokenizer source is the train split only. | pending |
+| P2-AC7 | 2 | `data_card.md` lists measured counts per filter stage, token-length percentiles and token totals. | pending |
+
+## Phase 3: Model implementation
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P3-AC1 | 3 | Analytic parameter count equals the counted count for every config: 100,687,104 (100M tied), 106,978,560 (100M untied), 12,587,904 (pilot). | pending |
+| P3-AC2 | 3 | FP32 CPU logits parity with HF has max \|Δ\| ≤ 1e-4 for all four tiny variants and all three sequence lengths. The `@slow` 100M case also passes. | pending |
+| P3-AC3 | 3 | Our state_dict loads into HF with `strict=True`, and HF's state_dict loads into ours. | pending |
+| P3-AC4 | 3 | The causality test passes. | pending |
+| P3-AC5 | 3 | Greedy `generate` matches HF `generate` token-for-token. | pending |
+| P3-AC6 | 3 | The safetensors round trip is exact, and the tied file has no `lm_head.weight`. | pending |
+| P3-AC7 | 3 | The SDPA path equals the naive path (≤ 1e-5). | pending |
+| P3-AC8 | 3 | (`@gpu`, run in Phase 5) The FP16 autocast forward and backward pass is finite. | pending |
+
+## Phase 4: Training engine
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P4-AC1 | 4 | Two-rank gloo DDP keeps parameters identical across ranks at every step. | pending |
+| P4-AC2 | 4 | Resume equivalence is bit-exact on CPU, including grad accumulation 3 and world size 2. | pending |
+| P4-AC3 | 4 | The loader has no repeats within an epoch, full coverage, and a state round trip that continues identically. | pending |
+| P4-AC4 | 4 | LR endpoints and monotonicity hold. | pending |
+| P4-AC5 | 4 | Grad-accumulation equivalence holds to ≤ 1e-6. | pending |
+| P4-AC6 | 4 | Checkpoints are atomic, and incomplete directories are never selected. | pending |
+| P4-AC7 | 4 | A graceful stop happens at the same step on all ranks, the upload is joined, and the exit code is 0. | pending |
+| P4-AC8 | 4 | A config-hash mismatch on resume is a hard error. | pending |
+| P4-AC9 | 4 | CPU overfit-one-batch reaches loss < 0.05 within 300 steps. | pending |
+| P4-AC10 | 4 | Every required metric key is present in `metrics.jsonl`. | pending |
+
+## Phase 5: Pilot training
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P5-AC1 | 5 | GPU overfit-one-batch reaches loss < 0.1 within 300 steps with FP16 and GradScaler; at most 1% of steps skipped after the first 50; the `@gpu` tests pass. | pending |
+| P5-AC2 | 5 | Pilot: step-0 loss within ±0.3 of 9.01; final val loss below the Phase 2 train unigram entropy; no loss spike exceeds the EMA by more than 0.5 nats; most of the 10 samples read as English sentences (human check). | pending |
+| P5-AC3 | 5 | After kill and resume: restarts from the last complete checkpoint step; first post-resume loss within ±0.05 of the pre-kill EMA; LR equals `lr_at(step)`; W&B run id unchanged and data cursor matches. | pending |
+| P5-AC4 | 5 | `throughput_t4x2.json` covers every sweep point, and the chosen configuration's peak reserved memory is at most 13.5 GB. | pending |
+| P5-AC5 | 5 | The 100M smoke test is finite and its loss decreases. Checkpoint upload time is measured. | pending |
+| P5-AC6 | 5 | At most 3.0 GPU-h are used. | pending |
+
+## Phase 6: Architecture ablations
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P6-AC1 | 6 | All six runs complete, or failures are documented, within 4.0 GPU-h. | pending |
+| P6-AC2 | 6 | The GQA and MHA parameter counts match within 0.01%, and the token budgets are identical. | pending |
+| P6-AC3 | 6 | `ablations.json` contains every metric and the three decisions, and `docs/ablation_report.md` is rendered only from that JSON. | pending |
+| P6-AC4 | 6 | The final `edgelm_100m.yaml` reflects the decisions, and `decisions.md` has an entry for each. | pending |
+| P6-AC5 | 6 | No test-set data is used anywhere. | pending |
+
+## Phase 7: Full pretraining
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P7-AC1 | 7 | Training reaches `total_steps` (or the documented early stop at an epoch boundary), and the final checkpoint is `COMPLETE` on the Hub with `verify_checkpoint` passing. | pending |
+| P7-AC2 | 7 | Every resume passes the continuity checks: step, LR, data cursor, run id, and loss within ±0.05 of the EMA. | pending |
+| P7-AC3 | 7 | No spikes remain unrecovered, and fewer than 0.5% of steps after warmup are skipped. | pending |
+| P7-AC4 | 7 | Final val loss is below the val loss at the end of epoch 1, or the early-stop rule was applied and documented. | pending |
+| P7-AC5 | 7 | GPU-h used are at most 18 plus any documented contingency. `training_log.md` is complete. | pending |
+| P7-AC6 | 7 | `pretrain_summary.json` exists, with every field measured. | pending |
+
+## Phase 8: Evaluation
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P8-AC1 | 8 | Two runs produce identical JSON apart from timestamps, on the same GPU type. | pending |
+| P8-AC2 | 8 | The test access log shows exactly one test evaluation of the final checkpoint, and all earlier decisions used val. | pending |
+| P8-AC3 | 8 | `eval_100m.json` includes val and test PPL and BPB (doc protocol), test PPL (llamacpp protocol), generation metrics for each mode, efficiency metrics, and environment and SHA-256 metadata. | pending |
+| P8-AC4 | 8 | `error_analysis.md` has at least 60 tagged samples with a count per category, three examples per category, and the per-position loss plot. | pending |
+| P8-AC5 | 8 | The unit tests pass, including the uniform-logits PPL test (PPL = V). | pending |
+
+## Phase 9: Export and quantization
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P9-AC1 | 9 | HF export logits match EdgeLM with max \|Δ\| ≤ 1e-4 in FP32. | pending |
+| P9-AC2 | 9 | The GGUF metadata assertions all pass. | pending |
+| P9-AC3 | 9 | Tokenizer parity is 100% on 2,000 stories plus the stress strings, including BOS. | pending |
+| P9-AC4 | 9 | F16 logit parity meets all three thresholds: top-1 ≥ 99%, mean KL ≤ 1e-3, max \|Δ\| ≤ 0.1. | pending |
+| P9-AC5 | 9 | \|PPL_PyTorch − PPL_GGUF-F16\| / PPL_PyTorch ≤ 0.5% under the llamacpp protocol. | pending |
+| P9-AC6 | 9 | For Q8_0 and Q4_K_M, `quant_quality.json` stores measured PPL, ΔPPL vs F16, mean KLD, same-top-token %, size and SHA-256, distinct-n, rep-4 and tokens until divergence. | pending |
+| P9-AC7 | 9 | `cpu_bench.json` covers 3 formats × 2 thread counts. | pending |
+| P9-AC8 | 9 | `check_llamacpp_pin.py` passes. | pending |
+
+## Phase 10: Android deployment
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P10-AC1 | 10 | `assembleRelease` builds an arm64-v8a APK from a clean checkout on Windows, after the model is staged. | pending |
+| P10-AC2 | 10 | `apkanalyzer manifest permissions` lists no `android.permission.INTERNET`. | pending |
+| P10-AC3 | 10 | In airplane mode, a fresh install goes through the first-run copy with verified SHA-256 and streams generated tokens. A screen recording is saved. | pending |
+| P10-AC4 | 10 | Stop halts generation within one token step. The app survives 20 consecutive generations and a screen rotation without crashing. | pending |
+| P10-AC5 | 10 | An emoji or non-ASCII prompt doesn't crash the app. | pending |
+| P10-AC6 | 10 | `android_<device>.json` holds measured prefill and decode tokens/s (median of 5), PSS in MB, APK and model size, device/SoC/OS, and thread count. | pending |
+| P10-AC7 | 10 | The instrumented test passes on the physical device. | pending |
+
+## Phase 11: Portfolio release
+
+| ID | Phase | Criterion | Status |
+|---|---|---|---|
+| P11-AC1 | 11 | The rendered docs contain no placeholders, and every number has a provenance entry. | pending |
+| P11-AC2 | 11 | The CI docs check is green. | pending |
+| P11-AC3 | 11 | In a fresh environment, `transformers` loads the model from the Hub and generates, the GGUF runs with `llama-cli`, and the SHA-256s match. | pending |
+| P11-AC4 | 11 | Every release gate (§8) item is checked off. | pending |
