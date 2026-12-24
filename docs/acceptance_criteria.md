@@ -9,9 +9,9 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P1-AC1 | 1 | `pip install -e .[dev]` succeeds in a clean Python 3.11 venv with CPU torch. | pending: the install passed locally in a clean Python 3.10 venv without torch (no local 3.11; local torch is blocked by OS policy). The 3.11 + CPU-torch install is checked by the first CI run. |
+| P1-AC1 | 1 | `pip install -e .[dev]` succeeds in a clean Python 3.11 venv with CPU torch. | pass (CI run 51546692962 on `26dd8b9`: clean Python 3.11 runner with CPU torch; also passed locally on Python 3.10 without torch) |
 | P1-AC2 | 1 | `load_config` rejects unknown keys and wrong types. `config_hash` is stable across key order, changes when a semantic key changes, and stays the same when an excluded key changes. | pass (`tests/test_config.py`, run locally on Python 3.10 and 3.13) |
-| P1-AC3 | 1 | CI is green on `main`. | pending (needs a commit and a push to a GitHub remote) |
+| P1-AC3 | 1 | CI is green on `main`. | pass (https://github.com/ShivSunder0006/SLM/actions/runs/51546692962, commit `26dd8b9`) |
 | P1-AC4 | 1 | The parameter numbers in `architecture_spec.md` equal the values in §1.3. | pass (every number recomputed from the formulas and found in the spec) |
 | P1-AC5 | 1 | `git submodule status` shows llama.cpp at the recorded tag commit. | pass (`d5805a3…` = `b13683`, ADR-002) |
 | P1-AC6 | 1 | (manual) Kaggle quota accounting for T4 ×2 is verified and recorded in `decisions.md`. | manual pending (ADR-006) |
