@@ -5,10 +5,13 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
 **The plan is in `docs/EdgeLM-100M_ROADMAP.md`.** Work goes phase by phase, Phases 1–11. Before starting work, read the roadmap section for the current phase: Goal, Files, Coding-agent prompt and Acceptance criteria. Don't implement anything outside that phase.
 
 ## Current status
-- Phase: **2, Data engineering (full Kaggle run done; P2-AC2 to AC7 pass; P2-AC1 needs one more full run)**
-- Last completed: **Phase 1, Project foundation**. P1-AC1 to AC6 all pass (see `docs/acceptance_criteria.md`).
+- Phase: **4, Training engine (not started)**
+- Last completed: **Phase 3, Model implementation**. P3-AC1 to AC7 pass; P3-AC8 (`@gpu` FP16 autocast test) runs in Phase 5.
+- Still open from earlier phases: P2-AC1 (second full Kaggle data-prep run, then compare SHA-256s).
 - Notes:
   - Repo: https://github.com/ShivSunder0006/SLM
+  - Phase 3: HF parity is max |Δlogit| ≤ 4.1e-6 on the tiny variants and 6.3e-5 on the 100M (`benchmarks/results/phase3_hf_parity.json`). `transformers==5.27.1` is pinned in `[dev]` for Python 3.11+ (ADR-013).
+  - Torch tests locally: use the Docker container `edgelm-dev` (python:3.11 with CPU torch, repo mounted at `/repo`, `PYTHONPATH=/repo/src`). From Git Bash, set `MSYS_NO_PATHCONV=1` first.
   - Phase 2 full run (Kaggle CPU): `benchmarks/results/phase2_full_meta.json` and `phase2_full_verify_report.json`; `docs/data_card.md` is rendered from them. Train has 535,447,840 tokens (2,714,881 docs); val 2,717,811; test 2,671,990. Doc length p99 = 559 tokens, above the 512 context, so Phase 4 packing must handle docs longer than the context. Train unigram entropy is 5.8305 nats, the pilot's sanity bound.
   - P2-AC1: rerun the Kaggle notebook once more and compare its `meta.json` SHA-256s with `phase2_full_meta.json`.
   - Kaggle Dataset `edgelm-tinystories-v1` mounts at `/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out/` (ADR-012); `data.data_dir` in both training configs points there.
@@ -17,7 +20,7 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
   - Kaggle (ADR-006): Python 3.13.16, torch 2.11.0+cu130, 2× T4 (70 W cap), 19.5 GiB free in `/kaggle/working`. T4 ×2 is not charged per GPU; budget 1 quota-h per session-h. Re-check the meter after the Phase 5 pilot.
   - CI tests on Python 3.11, but Kaggle runs 3.13. Adding 3.13 to the CI matrix is an open suggestion, not done.
   - llama.cpp is pinned at `b13683` (`d5805a3`).
-  - Local machine: CPython 3.10.0 and pytest 9.2.0 are incompatible (a 3.10.0 dataclass slots bug), so the local `.venv` uses `pytest<9.2`. Local torch is blocked by an Application Control policy, so local tests skip the torch seed test.
+  - Local machine: CPython 3.10.0 and pytest 9.2.0 are incompatible (a 3.10.0 dataclass slots bug), so the local `.venv` uses `pytest<9.2`. Local torch is blocked by an Application Control policy, so torch tests skip on the Windows venv (run them in `edgelm-dev` instead).
 
 Update this block at the end of each phase.
 

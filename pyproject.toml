@@ -23,7 +23,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "transformers"]
+# transformers pinned to the version the Phase 3 HF parity tests passed with (ADR-013).
+# transformers >= 5.21 needs Python 3.11, so Python 3.10 gets the last 5.20.x release.
+dev = [
+    "pytest",
+    "ruff",
+    "transformers==5.27.1; python_version >= '3.11'",
+    "transformers>=5.20,<5.21; python_version < '3.11'",
+]
 export = ["transformers", "gguf"]
 
 [tool.setuptools.packages.find]

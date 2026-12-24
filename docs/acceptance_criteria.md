@@ -32,14 +32,14 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P3-AC1 | 3 | Analytic parameter count equals the counted count for every config: 100,687,104 (100M tied), 106,978,560 (100M untied), 12,587,904 (pilot). | pending |
-| P3-AC2 | 3 | FP32 CPU logits parity with HF has max \|Δ\| ≤ 1e-4 for all four tiny variants and all three sequence lengths. The `@slow` 100M case also passes. | pending |
-| P3-AC3 | 3 | Our state_dict loads into HF with `strict=True`, and HF's state_dict loads into ours. | pending |
-| P3-AC4 | 3 | The causality test passes. | pending |
-| P3-AC5 | 3 | Greedy `generate` matches HF `generate` token-for-token. | pending |
-| P3-AC6 | 3 | The safetensors round trip is exact, and the tied file has no `lm_head.weight`. | pending |
-| P3-AC7 | 3 | The SDPA path equals the naive path (≤ 1e-5). | pending |
-| P3-AC8 | 3 | (`@gpu`, run in Phase 5) The FP16 autocast forward and backward pass is finite. | pending |
+| P3-AC1 | 3 | Analytic parameter count equals the counted count for every config: 100,687,104 (100M tied), 106,978,560 (100M untied), 12,587,904 (pilot). | pass (`tests/test_param_count.py`: analytic == counted on the meta device for 100M tied/untied, MHA-13, pilot, both proxies) |
+| P3-AC2 | 3 | FP32 CPU logits parity with HF has max \|Δ\| ≤ 1e-4 for all four tiny variants and all three sequence lengths. The `@slow` 100M case also passes. | pass (Linux CPU, torch 2.16.0, transformers 5.27.1: 4 tiny variants x T in {1,17,128} max \|d\| <= 4.1e-6; `@slow` 100M T=64 max \|d\| = 6.3e-5; `benchmarks/results/phase3_hf_parity.json`) |
+| P3-AC3 | 3 | Our state_dict loads into HF with `strict=True`, and HF's state_dict loads into ours. | pass (`test_hf_parity.py`: our state_dict -> HF `strict=True` and HF -> ours `strict=True`, all 4 variants) |
+| P3-AC4 | 3 | The causality test passes. | pass (`test_causality`, MHA and GQA) |
+| P3-AC5 | 3 | Greedy `generate` matches HF `generate` token-for-token. | pass (`test_greedy_matches_hf_generate`: 32 new tokens, token-for-token) |
+| P3-AC6 | 3 | The safetensors round trip is exact, and the tied file has no `lm_head.weight`. | pass (`tests/test_weights_io.py`: exact round trip tied/untied; tied file has no `lm_head.weight`; re-tie verified) |
+| P3-AC7 | 3 | The SDPA path equals the naive path (≤ 1e-5). | pass (`test_sdpa_equals_naive`, n_kv_heads 4/2/1: max \|d\| < 1e-5) |
+| P3-AC8 | 3 | (`@gpu`, run in Phase 5) The FP16 autocast forward and backward pass is finite. | pending (test `test_fp16_autocast_forward_backward_100m` written, `@gpu`; runs in Phase 5) |
 
 ## Phase 4: Training engine
 

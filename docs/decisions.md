@@ -217,3 +217,39 @@ there). `data.data_dir` in `configs/edgelm_100m.yaml` and `configs/pilot_10m.yam
 **Consequences.** `data.data_dir` is excluded from `config_hash`, so the change doesn't alter run
 identity. If the dataset is re-published or renamed, only this path changes. Phase 4's loader should
 check that `meta.json` in that directory matches the SHA-256s in `benchmarks/results/phase2_full_meta.json`.
+
+---
+
+## ADR-013: transformers pinned for the HF parity tests (2026-12-24, Phase 3)
+
+**Context.** The roadmap says to pin `transformers` in `[dev]` once the parity tests pass, because
+the Llama RoPE config API drifts between versions. transformers 5.x takes RoPE settings as
+`rope_parameters={"rope_type": "default", "rope_theta": ...}`, and older versions take `rope_theta`.
+transformers >= 5.21 requires Python 3.11.
+
+**Decision.**
+- `[dev]` pins `transformers==5.27.1` on Python >= 3.11, the version all Phase 3 parity tests passed
+  with (Linux, torch 2.16.0 CPU; `benchmarks/results/phase3_hf_parity.json`).
+- Python 3.10 gets `transformers>=5.20,<5.21`.
+- `edgelm.export.hf_config.to_llama_config` checks the installed `LlamaConfig` signature and supports
+  both RoPE layouts. The legacy path is tested with a stand-in class.
+- `[export]` stays unpinned until Phase 9 settles the export environment.
+
+**Consequences.** Bumping transformers requires re-running `tests/test_hf_parity.py`, including
+`-m slow`.
+
+---
+
+## ADR-014: Phase 3 model implementation notes (2026-12-24, Phase 3)
+
+- **RoPE cos/sin dtype:** follows the hidden-state dtype, as in HF. Under FP16 autocast the
+  residual stream is FP32, so cos/sin and the rotation stay FP32.
+- **Tying:** `lm_head.weight` *is* `model.embed_tokens.weight` (one Parameter). The state dict holds
+  both keys, so it loads into HF `LlamaForCausalLM` with `strict=True` in both directions.
+  safetensors files drop `lm_head.weight` and re-tie on load.
+- **Parameter counting** dedupes by Parameter identity, not `data_ptr`, so it works on the meta
+  device (`scripts/print_model_summary.py` builds models there).
+- **`generate()`** returns prompt + generated ids, including the EOS when one is produced (the
+  same as HF `generate`).
+- **Local torch:** torch can't load on the Windows dev machine (Application Control policy). Torch
+  tests run in CI and in a local `python:3.11` Docker container with CPU torch.
