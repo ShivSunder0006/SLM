@@ -48,5 +48,7 @@ log:
   wandb_project: edgelm
   wandb_entity: null
   run_name: edgelm-pilot-10m
-  log_every: 10
+  # 1 so the step-0 loss (P5-AC2) and the first post-resume loss (P5-AC3) are logged;
+  # log.* is excluded from config_hash.
+  log_every: 1
   wandb_enabled: true

@@ -312,3 +312,45 @@ transformers >= 5.21 requires Python 3.11.
   - saving the data cursor one block early
   - removing the DDP wrapper
   - applying `no_sync` to every micro-step
+
+## ADR-016: Phase 5 pilot harness (2026-12-24, Phase 5)
+
+- **One process per sweep point.** `benchmarks/throughput_sweep.py` runs as a driver that
+  launches a fresh `torchrun` per `(world, micro_bs, compile)` point.
+  - A CUDA OOM on only one rank would leave the other rank blocked in an NCCL all-reduce. With
+    one process per point, torchrun tears the group down and the point is recorded as `oom`,
+    `error` or `timeout`.
+  - Each point also gets clean memory counters and a fresh compile cache.
+  - Results are merged into the JSON after every point, so a dead session keeps what it measured.
+  - The worker runs the trainer's own step code (`run_micro_steps`, unscale, clip, scaler
+    step/update), so the sweep measures the real step.
+- **Sweep length on Kaggle.** The notebook runs 5 warmup + 10 timed steps per point; the
+  script default is the roadmap's 10 + 20. Each step trains 262,144 tokens, so 16 points at
+  10 + 20 steps would use most of the 3 GPU-h by themselves [ESTIMATE: 1.5 h at ~58k tok/s for
+  2 GPUs, from 30% MFU]. 10 timed multi-second steps give a stable mean.
+- **Choice rule.** Use the fastest `ok` world-2 point with finite losses and peak reserved
+  memory ≤ 13.5 GB (≥ 1.5 GB headroom on a T4). The 100M smoke test runs on that point.
+- **Automated kill test.** `benchmarks/kill_resume.py` SIGKILLs the whole process tree at step
+  1,100, the way a session dies, with no graceful save.
+  - torchrun starts its workers with `start_new_session=True`, so killing torchrun's process
+    group alone would leave orphan workers holding the GPUs. The script collects all descendants
+    from `/proc` and kills those too.
+  - Because it is automatic, the notebook also works as an unattended commit run.
+  - The newest complete checkpoint's `meta.json` is saved into `kill_report.json`, because later
+    pruning deletes that checkpoint.
+- **Pilot `log_every: 1`.** This logs the step-0 loss (P5-AC2) and the first post-resume loss
+  (P5-AC3). `log.*` is excluded from `config_hash`.
+- **Logging-only additions to the Phase 4 trainer** (no change to training logic):
+  - the start event records `wandb_run_id` and the restored `data_state`
+  - checkpoint `meta.json` records `data_state` and `wandb_run_id`
+  - the checkpoint event records `ckpt_save_s`
+  - `HubSync.upload_seconds` and a final `hub` event record the upload times
+- **`verify_shards.py --report`.** Kaggle mounts input datasets read-only, so the default
+  report write into the data dir now falls back to printing.
+- **Repos and code pin.** The notebook gets the HF username from `whoami()` and uses
+  `<user>/edgelm-pilot-ckpt` and `<user>/edgelm-smoke-ckpt`. It clones the git tag `pilot-v1`.
+- **Rehearsal.** A CPU rehearsal on the 1% data sample ran the whole path. The kill at step 30
+  resumed from `step_20`, and the replayed steps matched exactly; LR, run id and cursor checks
+  passed. At step 20 the loss falls steeply, so the "first loss within ±0.05 of the pre-kill
+  EMA" check failed there (Δ 0.61). The real kill is at step 1,100, where the curve is expected
+  to be flatter [ESTIMATE], and the replayed-step loss differences are reported alongside.
