@@ -1,0 +1,100 @@
+{
+  "P5-AC1_overfit_gpu": {
+    "status": "pass",
+    "amp": "fp16",
+    "first_step_below_target": 124,
+    "target": 0.1,
+    "min_loss": 0.002093817573040724,
+    "skip_rate_after_50": 0.0,
+    "final_loss_scale": 16384.0
+  },
+  "P5-AC1_gpu_pytest": "see the pytest -m gpu cell output",
+  "P5-AC2_pilot": {
+    "status": "pass",
+    "step0_loss": 9.094798564910889,
+    "expected_step0_loss": 9.010913347279288,
+    "step0_ok": true,
+    "final_val_loss": 1.3654376454651356,
+    "train_unigram_entropy_nats": 5.830521634732865,
+    "final_val_below_entropy": true,
+    "max_spike_over_ema": 0.07249565260279378,
+    "max_spike_step": 2360,
+    "spike_ok": true,
+    "final_step": 3051,
+    "final_train_loss": 1.3784858584403992,
+    "skip_rate_after_50": 0.0,
+    "samples_read_as_english": "manual"
+  },
+  "P5-AC3_kill_resume": {
+    "status": "pass",
+    "checks": {
+      "resumed_from_last_complete": true,
+      "first_loss_within_tol": true,
+      "lr_matches_schedule": true,
+      "wandb_run_id_unchanged": true,
+      "data_cursor_matches": true
+    },
+    "step_at_kill": 1100,
+    "resumed_from_step": 1000,
+    "pre_kill_ema": 1.6041007280624155,
+    "first_post_resume_loss": 1.6207001209259033,
+    "first_post_resume_loss_delta": 0.016599392863487772,
+    "lr_logged": 0.0008087739199922683,
+    "lr_expected": 0.0008087739199922683,
+    "wandb_run_id": "scafzhcm",
+    "data_state_restored": {
+      "epoch": 0,
+      "cursor": 128000
+    },
+    "data_state_checkpoint": {
+      "epoch": 0,
+      "cursor": 128000
+    },
+    "replayed_steps": 100,
+    "replayed_max_abs_loss_diff": 2.7120113372802734e-05
+  },
+  "P5-AC4_sweep": {
+    "status": "pass",
+    "n_points": 16,
+    "missing": [],
+    "statuses": {
+      "edgelm_100m|world=1|micro_bs=8|compile=off": "ok",
+      "edgelm_100m|world=1|micro_bs=16|compile=off": "ok",
+      "edgelm_100m|world=1|micro_bs=32|compile=off": "ok",
+      "edgelm_100m|world=1|micro_bs=64|compile=off": "oom",
+      "edgelm_100m|world=1|micro_bs=8|compile=on": "ok",
+      "edgelm_100m|world=1|micro_bs=16|compile=on": "ok",
+      "edgelm_100m|world=1|micro_bs=32|compile=on": "ok",
+      "edgelm_100m|world=1|micro_bs=64|compile=on": "oom",
+      "edgelm_100m|world=2|micro_bs=8|compile=off": "ok",
+      "edgelm_100m|world=2|micro_bs=16|compile=off": "ok",
+      "edgelm_100m|world=2|micro_bs=32|compile=off": "oom",
+      "edgelm_100m|world=2|micro_bs=64|compile=off": "oom",
+      "edgelm_100m|world=2|micro_bs=8|compile=on": "ok",
+      "edgelm_100m|world=2|micro_bs=16|compile=on": "ok",
+      "edgelm_100m|world=2|micro_bs=32|compile=on": "ok",
+      "edgelm_100m|world=2|micro_bs=64|compile=on": "oom"
+    },
+    "chosen": "edgelm_100m|world=2|micro_bs=16|compile=on",
+    "chosen_max_mem_reserved_gb": 6.486491136,
+    "chosen_tok_per_s": 45280.36661964323
+  },
+  "P5-AC5_100m_smoke": {
+    "status": "pass",
+    "steps": 100,
+    "finite": true,
+    "loss_first_mean": 5.9767128229141235,
+    "loss_last_mean": 3.7100757360458374,
+    "decreasing": true,
+    "ckpt_save_s": [
+      5.039112763999583
+    ],
+    "upload_seconds": {
+      "step_100": 12.9
+    },
+    "upload_errors": 0,
+    "tok_per_s_last": 43997.68648273494,
+    "max_mem_gb_last": 6.073702912
+  },
+  "P5-AC6_gpu_hours": "manual: read the Kaggle quota meter before and after the session"
+}

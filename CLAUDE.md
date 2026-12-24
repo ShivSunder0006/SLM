@@ -5,12 +5,13 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
 **The plan is in `docs/EdgeLM-100M_ROADMAP.md`.** Work goes phase by phase, Phases 1–11. Before starting work, read the roadmap section for the current phase: Goal, Files, Coding-agent prompt and Acceptance criteria. Don't implement anything outside that phase.
 
 ## Current status
-- Phase: **5, Pilot training**. Code is done; waiting for the Kaggle GPU run (`notebooks/kaggle/01_pilot.ipynb`, code tag `pilot-v1`). P5-AC1 to AC6 are pending until its `results.zip` and the quota-meter reading come back. Then fill in `experiments/scaling/pilot_report.md` and set micro_bs, grad_accum and compile in `configs/edgelm_100m.yaml`.
+- Phase: **5, Pilot training**. The Kaggle run is done (attempt 2, 2026-12-24, 1.323 h session). P5-AC1 to AC5 pass (`benchmarks/results/phase5_pilot/`, `experiments/scaling/pilot_report.md`). Still open: P5-AC6 (needs the quota-meter reading, cap 3.0 GPU-h) and the user's human check of the 10 samples (Claude's reading: 10/10 English). `configs/edgelm_100m.yaml` now has micro_bs 16, grad_accum 16, compile on (ADR-017).
 - Last completed: **Phase 4, Training engine**. P4-AC1 to AC10 pass on CPU (`benchmarks/results/phase4_cpu_tests.json`).
 - Still open from earlier phases: none. P3-AC8 passed on the Kaggle T4 (pilot attempt 1).
-- Pilot attempt 1 (2026-12-24) stopped after about 1 min: the dataset was not at the ADR-012 path. The notebook now searches `/kaggle/input` for it and stops at the first failing command (`pipefail`).
+- Pilot attempt 1 (2026-12-24) stopped after about 1 min, most likely because the dataset was not attached: attempt 2 found it at the ADR-012 path.
 - Notes:
   - Repo: https://github.com/ShivSunder0006/SLM
+  - Phase 5 results (ADR-017): the 100M at world 2, micro_bs 16, compile on runs at 45,280 tok/s with 6.49 GB reserved (sweep); the smoke test reached 43,998 tok/s by step 100. Eager mode is 29,846 tok/s. SDPA uses EFFICIENT_ATTENTION. The token-budget formula hits the 4-epoch cap (2,141,791,360 tokens), which disagrees with "2–3 epochs" below; Phase 7 decides. After a crash, W&B drops the replayed steps (metrics.jsonl keeps them).
   - Phase 5 (ADR-016): the sweep runs one torchrun process per point; `benchmarks/kill_resume.py` SIGKILLs the whole process tree at step 1100; `benchmarks/pilot_checks.py` turns the logs into `pilot_summary.json` (P5-AC1..5); the pilot uses `log_every: 1`.
   - Phase 4: the trainer is `scripts/train.py` (`--resume auto`, `--stop-after-steps`, `--no-wandb`); ADR-015 has the design notes. CPU smoke: `tests/fixtures/make_tiny_shards.py` + torchrun with gloo. Checkpoints are `ckpt_dir/step_N/` with a `COMPLETE` marker; `metrics.jsonl` is the source of truth. A config-hash, world-size or data change on resume is a hard error unless `--allow-config-change` is given. `max_session_hours` counts from Trainer start.
   - Phase 3: HF parity is max |Δlogit| ≤ 4.1e-6 on the tiny variants and 6.3e-5 on the 100M (`benchmarks/results/phase3_hf_parity.json`). `transformers==5.27.1` is pinned in `[dev]` for Python 3.11+ (ADR-013).

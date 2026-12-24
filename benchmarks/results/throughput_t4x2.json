@@ -1,0 +1,500 @@
+{
+  "format_version": 1,
+  "points": {
+    "edgelm_100m|world=1|micro_bs=8|compile=off": {
+      "status": "ok",
+      "world": 1,
+      "micro_bs": 8,
+      "grad_accum": 64,
+      "compile": false,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 14309.015606707031,
+      "step_time_s": {
+        "mean": 18.320198062899998,
+        "p50": 18.31998022649998,
+        "p90": 18.522971310700065,
+        "rank0_mean": 18.320198062899998
+      },
+      "max_mem_allocated_gb": 5.005914624,
+      "max_mem_reserved_gb": 5.328863232,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 10.3071744,
+      "mfu": 0.14857194082655456,
+      "flops_per_token": 674901504,
+      "loss_first": 9.164375305175781,
+      "loss_last": 7.943414211273193,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 284.5
+    },
+    "edgelm_100m|world=1|micro_bs=16|compile=off": {
+      "status": "ok",
+      "world": 1,
+      "micro_bs": 16,
+      "grad_accum": 32,
+      "compile": false,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 15006.892292255076,
+      "step_time_s": {
+        "mean": 17.468240252199998,
+        "p50": 17.482900686999983,
+        "p90": 17.53762138820006,
+        "rank0_mean": 17.468240252199998
+      },
+      "max_mem_allocated_gb": 8.087450112,
+      "max_mem_reserved_gb": 8.613003264,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 7.023034368,
+      "mfu": 0.15581806428321476,
+      "flops_per_token": 674901504,
+      "loss_first": 9.164568901062012,
+      "loss_last": 8.15215015411377,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 271.7
+    },
+    "edgelm_100m|world=1|micro_bs=32|compile=off": {
+      "status": "ok",
+      "world": 1,
+      "micro_bs": 32,
+      "grad_accum": 16,
+      "compile": false,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 15203.948790858403,
+      "step_time_s": {
+        "mean": 17.241836552200038,
+        "p50": 17.22568173000002,
+        "p90": 17.30820027080001,
+        "rank0_mean": 17.241836552200038
+      },
+      "max_mem_allocated_gb": 14.326829568,
+      "max_mem_reserved_gb": 14.860419072,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 0.77561856,
+      "mfu": 0.1578641216259895,
+      "flops_per_token": 674901504,
+      "loss_first": 9.16543960571289,
+      "loss_last": 7.96993350982666,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 268.1
+    },
+    "edgelm_100m|world=1|micro_bs=64|compile=off": {
+      "status": "oom",
+      "returncode": 1,
+      "error_tail": "with-pytorch-cuda-alloc-conf)\nE1224 13:47:32.446000 238 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 244) of binary: /usr/bin/python3\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 994, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 362, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 990, in main\n    run(args)\n    ~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 981, in run\n    elastic_launch(\n    ~~~~~~~~~~~~~~~\n        config=config,\n        ~~~~~~~~~~~~~~\n        entrypoint=cmd,\n        ~~~~~~~~~~~~~~~\n    )(*cmd_args)\n    ~^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 170, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 317, in launch_agent\n    raise ChildFailedError(\n    ...<2 lines>...\n    )\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\n/kaggle/working/code/benchmarks/throughput_sweep.py FAILED\n------------------------------------------------------------\nFailures:\n  <NO_OTHER_FAILURES>\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-12-24_13:47:32\n  host      : 4a4897ace4bd\n  rank      : 0 (local_rank: 0)\n  exitcode  : 1 (pid: 244)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+      "world": 1,
+      "micro_bs": 64,
+      "compile": false,
+      "wall_s": 9.3
+    },
+    "edgelm_100m|world=1|micro_bs=8|compile=on": {
+      "status": "ok",
+      "world": 1,
+      "micro_bs": 8,
+      "grad_accum": 64,
+      "compile": true,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 20820.449118276294,
+      "step_time_s": {
+        "mean": 12.590698620900003,
+        "p50": 12.60562252950001,
+        "p90": 12.812130483600049,
+        "rank0_mean": 12.590698620900003
+      },
+      "max_mem_allocated_gb": 3.820499968,
+      "max_mem_reserved_gb": 4.028628992,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 11.60740864,
+      "mfu": 0.216180806521233,
+      "flops_per_token": 674901504,
+      "loss_first": 9.164380073547363,
+      "loss_last": 7.946197509765625,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 248.6
+    },
+    "edgelm_100m|world=1|micro_bs=16|compile=on": {
+      "status": "ok",
+      "world": 1,
+      "micro_bs": 16,
+      "grad_accum": 32,
+      "compile": true,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 22670.842868768275,
+      "step_time_s": {
+        "mean": 11.56304604630002,
+        "p50": 11.599830621500018,
+        "p90": 11.761179678999952,
+        "rank0_mean": 11.56304604630002
+      },
+      "max_mem_allocated_gb": 5.704823808,
+      "max_mem_reserved_gb": 5.844762624,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 9.791275008,
+      "mfu": 0.23539362998583666,
+      "flops_per_token": 674901504,
+      "loss_first": 9.164570808410645,
+      "loss_last": 8.153079986572266,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 223.1
+    },
+    "edgelm_100m|world=1|micro_bs=32|compile=on": {
+      "status": "ok",
+      "world": 1,
+      "micro_bs": 32,
+      "grad_accum": 16,
+      "compile": true,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 22836.746972685072,
+      "step_time_s": {
+        "mean": 11.479042978999995,
+        "p50": 11.50569605399994,
+        "p90": 11.671521879400075,
+        "rank0_mean": 11.479042978999995
+      },
+      "max_mem_allocated_gb": 9.536672768,
+      "max_mem_reserved_gb": 9.799991296,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 5.836046336,
+      "mfu": 0.23711622889742465,
+      "flops_per_token": 674901504,
+      "loss_first": 9.165443420410156,
+      "loss_last": 7.968024253845215,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 222.7
+    },
+    "edgelm_100m|world=1|micro_bs=64|compile=on": {
+      "status": "oom",
+      "returncode": 1,
+      "error_tail": "with-pytorch-cuda-alloc-conf)\nE1224 13:59:55.905000 554 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 560) of binary: /usr/bin/python3\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 994, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 362, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 990, in main\n    run(args)\n    ~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 981, in run\n    elastic_launch(\n    ~~~~~~~~~~~~~~~\n        config=config,\n        ~~~~~~~~~~~~~~\n        entrypoint=cmd,\n        ~~~~~~~~~~~~~~~\n    )(*cmd_args)\n    ~^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 170, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 317, in launch_agent\n    raise ChildFailedError(\n    ...<2 lines>...\n    )\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\n/kaggle/working/code/benchmarks/throughput_sweep.py FAILED\n------------------------------------------------------------\nFailures:\n  <NO_OTHER_FAILURES>\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-12-24_13:59:55\n  host      : 4a4897ace4bd\n  rank      : 0 (local_rank: 0)\n  exitcode  : 1 (pid: 560)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+      "world": 1,
+      "micro_bs": 64,
+      "compile": true,
+      "wall_s": 49.1
+    },
+    "edgelm_100m|world=2|micro_bs=8|compile=off": {
+      "status": "ok",
+      "world": 2,
+      "micro_bs": 8,
+      "grad_accum": 32,
+      "compile": false,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 28497.553495044296,
+      "step_time_s": {
+        "mean": 9.198824735800098,
+        "p50": 9.14583136650026,
+        "p90": 9.479506672599973,
+        "rank0_mean": 9.198824735800098
+      },
+      "max_mem_allocated_gb": 5.405439488,
+      "max_mem_reserved_gb": 5.943328768,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 9.692708864,
+      "mfu": 0.147946474724045,
+      "flops_per_token": 674901504,
+      "loss_first": 9.164112091064453,
+      "loss_last": 8.072792053222656,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 149.5
+    },
+    "edgelm_100m|world=2|micro_bs=16|compile=off": {
+      "status": "ok",
+      "world": 2,
+      "micro_bs": 16,
+      "grad_accum": 16,
+      "compile": false,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 29845.78564469403,
+      "step_time_s": {
+        "mean": 8.783283614000084,
+        "p50": 8.791528557499987,
+        "p90": 8.872983216200009,
+        "rank0_mean": 8.783283614000084
+      },
+      "max_mem_allocated_gb": 8.502468096,
+      "max_mem_reserved_gb": 9.026142208,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 6.609895424,
+      "mfu": 0.15494588938204318,
+      "flops_per_token": 674901504,
+      "loss_first": 9.16627311706543,
+      "loss_last": 8.065610885620117,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 142.6
+    },
+    "edgelm_100m|world=2|micro_bs=32|compile=off": {
+      "status": "oom",
+      "returncode": 1,
+      "error_tail": "st):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 994, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 362, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 990, in main\n    run(args)\n    ~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 981, in run\n    elastic_launch(\n    ~~~~~~~~~~~~~~~\n        config=config,\n        ~~~~~~~~~~~~~~\n        entrypoint=cmd,\n        ~~~~~~~~~~~~~~~\n    )(*cmd_args)\n    ~^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 170, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 317, in launch_agent\n    raise ChildFailedError(\n    ...<2 lines>...\n    )\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\n/kaggle/working/code/benchmarks/throughput_sweep.py FAILED\n------------------------------------------------------------\nFailures:\n[1]:\n  time      : 2026-12-24_14:05:08\n  host      : 4a4897ace4bd\n  rank      : 1 (local_rank: 1)\n  exitcode  : 1 (pid: 716)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-12-24_14:05:07\n  host      : 4a4897ace4bd\n  rank      : 0 (local_rank: 0)\n  exitcode  : 1 (pid: 715)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+      "world": 2,
+      "micro_bs": 32,
+      "compile": false,
+      "wall_s": 19.9
+    },
+    "edgelm_100m|world=2|micro_bs=64|compile=off": {
+      "status": "oom",
+      "returncode": 1,
+      "error_tail": "st):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 994, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 362, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 990, in main\n    run(args)\n    ~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 981, in run\n    elastic_launch(\n    ~~~~~~~~~~~~~~~\n        config=config,\n        ~~~~~~~~~~~~~~\n        entrypoint=cmd,\n        ~~~~~~~~~~~~~~~\n    )(*cmd_args)\n    ~^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 170, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 317, in launch_agent\n    raise ChildFailedError(\n    ...<2 lines>...\n    )\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\n/kaggle/working/code/benchmarks/throughput_sweep.py FAILED\n------------------------------------------------------------\nFailures:\n[1]:\n  time      : 2026-12-24_14:05:18\n  host      : 4a4897ace4bd\n  rank      : 1 (local_rank: 1)\n  exitcode  : 1 (pid: 750)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-12-24_14:05:18\n  host      : 4a4897ace4bd\n  rank      : 0 (local_rank: 0)\n  exitcode  : 1 (pid: 749)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+      "world": 2,
+      "micro_bs": 64,
+      "compile": false,
+      "wall_s": 10.5
+    },
+    "edgelm_100m|world=2|micro_bs=8|compile=on": {
+      "status": "ok",
+      "world": 2,
+      "micro_bs": 8,
+      "grad_accum": 32,
+      "compile": true,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 40714.35747794325,
+      "step_time_s": {
+        "mean": 6.438613212599876,
+        "p50": 6.447963471499861,
+        "p90": 6.533798184499892,
+        "rank0_mean": 6.438613212599876
+      },
+      "max_mem_allocated_gb": 4.202427392,
+      "max_mem_reserved_gb": 4.481613824,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 11.154423808,
+      "mfu": 0.21137062381736574,
+      "flops_per_token": 674901504,
+      "loss_first": 9.164111137390137,
+      "loss_last": 8.07207202911377,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 173.7
+    },
+    "edgelm_100m|world=2|micro_bs=16|compile=on": {
+      "status": "ok",
+      "world": 2,
+      "micro_bs": 16,
+      "grad_accum": 16,
+      "compile": true,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 45280.36661964323,
+      "step_time_s": {
+        "mean": 5.789352418500039,
+        "p50": 5.805014240499986,
+        "p90": 5.846797170300351,
+        "rank0_mean": 5.789343838199966
+      },
+      "max_mem_allocated_gb": 6.076716032,
+      "max_mem_reserved_gb": 6.486491136,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 9.149546496,
+      "mfu": 0.23507528871745087,
+      "flops_per_token": 674901504,
+      "loss_first": 9.166274070739746,
+      "loss_last": 8.064756393432617,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 156.9
+    },
+    "edgelm_100m|world=2|micro_bs=32|compile=on": {
+      "status": "ok",
+      "world": 2,
+      "micro_bs": 32,
+      "grad_accum": 8,
+      "compile": true,
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "tok_per_s": 44395.62866711623,
+      "step_time_s": {
+        "mean": 5.904725484700021,
+        "p50": 5.884167865999871,
+        "p90": 6.151365078999925,
+        "rank0_mean": 5.904666134699892
+      },
+      "max_mem_allocated_gb": 9.881437184,
+      "max_mem_reserved_gb": 10.408165376,
+      "gpu_total_mem_gb": 15.636037632,
+      "headroom_gb": 5.227872256,
+      "mfu": 0.2304821273727866,
+      "flops_per_token": 674901504,
+      "loss_first": 9.163596153259277,
+      "loss_last": 7.98444938659668,
+      "loss_finite": true,
+      "skipped_steps_timed": 0,
+      "final_loss_scale": 65536.0,
+      "sdpa_backend": {
+        "available": [
+          "EFFICIENT_ATTENTION",
+          "MATH"
+        ],
+        "selected": "EFFICIENT_ATTENTION"
+      },
+      "amp": "fp16",
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "wall_s": 159.7
+    },
+    "edgelm_100m|world=2|micro_bs=64|compile=on": {
+      "status": "oom",
+      "returncode": 1,
+      "error_tail": "):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 994, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 362, in wrapper\n    return f(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 990, in main\n    run(args)\n    ~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 981, in run\n    elastic_launch(\n    ~~~~~~~~~~~~~~~\n        config=config,\n        ~~~~~~~~~~~~~~\n        entrypoint=cmd,\n        ~~~~~~~~~~~~~~~\n    )(*cmd_args)\n    ~^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 170, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 317, in launch_agent\n    raise ChildFailedError(\n    ...<2 lines>...\n    )\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\n/kaggle/working/code/benchmarks/throughput_sweep.py FAILED\n------------------------------------------------------------\nFailures:\n[1]:\n  time      : 2026-12-24_14:14:20\n  host      : 4a4897ace4bd\n  rank      : 0 (local_rank: 0)\n  exitcode  : 1 (pid: 2136)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-12-24_14:14:20\n  host      : 4a4897ace4bd\n  rank      : 1 (local_rank: 1)\n  exitcode  : 1 (pid: 2137)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+      "world": 2,
+      "micro_bs": 64,
+      "compile": true,
+      "wall_s": 51.9
+    }
+  },
+  "runs": [
+    {
+      "config": "configs/edgelm_100m.yaml",
+      "overrides": [],
+      "tokens_per_step": 262144,
+      "warmup_steps": 5,
+      "timed_steps": 10,
+      "started_utc": "2026-12-24T13:33:39Z"
+    }
+  ]
+}

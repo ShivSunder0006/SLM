@@ -1,0 +1,17 @@
+[edgelm] config=configs/edgelm_100m.yaml config_hash=f5669c798a03fd1374234b467a1f20701b18c5ebec6c91b4ae243b60b62f968a
+NCCL version 2.32.3+cuda12.9
+
+[2026-12-24 14:38:15] 4a4897ace4bd:2617:2617 [0] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_socket requires GDRCopy; and GDR Copy is not available
+
+[2026-12-24 14:38:15] 4a4897ace4bd:2618:2618 [1] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_socket requires GDRCopy; and GDR Copy is not available
+[edgelm] config_hash=f5669c798a03 world=2 step=0/100 tokens/step=262144 resume=fresh
+[rank0]:W1224 14:38:17.332000 2617 torch/_logging/_internal.py:1279] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+[rank1]:W1224 14:38:17.367000 2618 torch/_logging/_internal.py:1279] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+[rank0]:W1224 14:38:24.858000 2617 torch/_inductor/utils.py:1731] [4/0] Not enough SMs to use max_autotune_gemm mode
+[rank1]:W1224 14:38:25.057000 2618 torch/_inductor/utils.py:1731] [4/0] Not enough SMs to use max_autotune_gemm mode
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[edgelm] stopped (done) at step 100/100
+[edgelm] summary {"stop_reason": "done", "step": 100, "total_steps": 100, "tokens_seen": 26214400, "steps_this_session": 100, "skipped_steps": 1, "best_val": 3.692574441432953, "last_ckpt": "/kaggle/working/ckpt_smoke/step_100", "resumed_from": null, "hub_errors": []}

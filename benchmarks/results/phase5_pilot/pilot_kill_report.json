@@ -1,0 +1,43 @@
+{
+  "kill_at_step": 1100,
+  "command": [
+    "torchrun",
+    "--standalone",
+    "--nproc_per_node=2",
+    "scripts/train.py",
+    "--config",
+    "configs/pilot_10m.yaml",
+    "--resume",
+    "auto",
+    "--data-dir",
+    "/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out",
+    "--ckpt-dir",
+    "/kaggle/working/ckpt_pilot",
+    "--override",
+    "train.hub_repo_id=shivsunder0006/edgelm-pilot-ckpt"
+  ],
+  "step_at_kill": 1100,
+  "killed_pids": 5,
+  "seconds_to_kill": 495.9,
+  "killed": true,
+  "latest_complete_step_after_kill": 1000,
+  "checkpoint_meta": {
+    "format_version": 1,
+    "step": 1000,
+    "tokens_seen": 65536000,
+    "config_hash": "e0bb26121cbe5abb41bac0aeeb23ec7858438186bec3552bffd8ad0a6f820ce7",
+    "git_commit": "f50a0705e8d9f27d4f86b42b2eeb48134335c46e",
+    "data_meta_sha256": "76fcabcd90e7c911c15eeb069bd3df117ec25fbda478ff461e961c22d6dad2ae",
+    "world_size": 2,
+    "val_loss": 1.6061551347374916,
+    "is_best": true,
+    "data_state": {
+      "epoch": 0,
+      "cursor": 128000
+    },
+    "wandb_run_id": "scafzhcm",
+    "torch_version": "2.11.0+cu130",
+    "time_utc": "2026-12-24T14:21:52Z"
+  },
+  "resume_returncode": 0
+}

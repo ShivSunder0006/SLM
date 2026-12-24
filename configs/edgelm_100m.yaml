@@ -23,8 +23,8 @@ data:
 
 train:
   seed: 1234
-  micro_batch_size: 32
-  grad_accum_steps: 8
+  micro_batch_size: 16  # Phase 5 sweep: fastest world-2 point within 13.5 GB (ADR-017)
+  grad_accum_steps: 16  # 16 x 512 x 2 GPUs x 16 = 262,144 tokens per step
   total_tokens: 1000000000  # placeholder; finalized in Phase 7 from measured pilot throughput
   lr_peak: 6.0e-4
   lr_min: 6.0e-5
@@ -35,7 +35,7 @@ train:
   eps: 1.0e-8
   grad_clip: 1.0
   amp_dtype: fp16
-  compile: false
+  compile: true  # Phase 5 sweep: 1.52x eager at micro_bs 16, world 2 (ADR-017)
   eval_every: 100
   eval_batches: 16
   ckpt_every: 200

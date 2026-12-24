@@ -354,3 +354,38 @@ transformers >= 5.21 requires Python 3.11.
   passed. At step 20 the loss falls steeply, so the "first loss within ±0.05 of the pre-kill
   EMA" check failed there (Δ 0.61). The real kill is at step 1,100, where the curve is expected
   to be flatter [ESTIMATE], and the replayed-step loss differences are reported alongside.
+
+---
+
+## ADR-017: Phase 5 results set the 100M batch layout and turn compile on (2026-12-24, Phase 5)
+
+**Context.** Pilot attempt 2 (`notebooks/kaggle/01_pilot.ipynb`, tag `pilot-v1`) ran top to
+bottom on Kaggle 2× T4. All 16 sweep points are in `benchmarks/results/throughput_t4x2.json`.
+Every other output is in `benchmarks/results/phase5_pilot/`, and `experiments/scaling/pilot_report.md`
+summarizes them.
+
+**Decision.** `configs/edgelm_100m.yaml` uses `micro_batch_size: 16`, `grad_accum_steps: 16` and
+`compile: true`. This is the sweep's chosen point, `world=2|micro_bs=16|compile=on`:
+- 45,280 tok/s, 6.49 GB peak reserved and MFU 23.5%.
+- Eager mode at the same micro_bs ran at 29,846 tok/s and reserved 9.03 GB.
+- With compile, micro_bs 32 was 2% slower (44,396 tok/s) and reserved 10.41 GB.
+- The 100M smoke test ran 100 steps on this point with finite, decreasing loss, at 43,998 tok/s
+  by step 100. It saved a checkpoint in 5.04 s and uploaded it to the Hub in 12.9 s.
+- `torch.compile` stays an optional flag whose dataclass default is off (CLAUDE.md). This
+  config turns it on because the roadmap's Phase 5 step 8 has the measurements decide.
+
+**Consequences.**
+- The `config_hash` of the 100M config changes. No 100M run exists yet, so nothing has to
+  resume across the change.
+- The trainer compiles after it loads a checkpoint, and it saves and evaluates from the
+  unwrapped model, so checkpoints do not depend on compile. Every session start pays one
+  compile (the first 10 smoke steps ran at 30,511 tok/s).
+- Fallback: if compile fails in Phase 6 or 7, set `train.compile: false` and resume with
+  `--allow-config-change`. Eager micro_bs 16 runs at 29,846 tok/s with 9.03 GB reserved.
+- ADR-012's dataset path held in attempt 2, so attempt 1 most likely failed because the dataset was not
+  attached.
+- Phase 7 inputs from the pilot report:
+  - The roadmap formula `min(4 epochs, 0.85 × tok/s × 16.5 h)` evaluates to the 4-epoch cap
+    (2,141,791,360 tokens) at both the sweep and the smoke throughput.
+  - That disagrees with CLAUDE.md's "2–3 epochs". Phase 7 decides.
+  - Smoke throughput fell 3.9% over 100 steps. Watch it in the first full session.

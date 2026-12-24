@@ -60,11 +60,11 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P5-AC1 | 5 | GPU overfit-one-batch reaches loss < 0.1 within 300 steps with FP16 and GradScaler; at most 1% of steps skipped after the first 50; the `@gpu` tests pass. | pending |
-| P5-AC2 | 5 | Pilot: step-0 loss within ±0.3 of 9.01; final val loss below the Phase 2 train unigram entropy; no loss spike exceeds the EMA by more than 0.5 nats; most of the 10 samples read as English sentences (human check). | pending |
-| P5-AC3 | 5 | After kill and resume: restarts from the last complete checkpoint step; first post-resume loss within ±0.05 of the pre-kill EMA; LR equals `lr_at(step)`; W&B run id unchanged and data cursor matches. | pending |
-| P5-AC4 | 5 | `throughput_t4x2.json` covers every sweep point, and the chosen configuration's peak reserved memory is at most 13.5 GB. | pending |
-| P5-AC5 | 5 | The 100M smoke test is finite and its loss decreases. Checkpoint upload time is measured. | pending |
+| P5-AC1 | 5 | GPU overfit-one-batch reaches loss < 0.1 within 300 steps with FP16 and GradScaler; at most 1% of steps skipped after the first 50; the `@gpu` tests pass. | pass (Kaggle 2×T4, 2026-12-24: loss < 0.1 at step 124, 0% skipped after step 50, `@gpu` 1 passed; `benchmarks/results/phase5_pilot/pilot_summary.json`) |
+| P5-AC2 | 5 | Pilot: step-0 loss within ±0.3 of 9.01; final val loss below the Phase 2 train unigram entropy; no loss spike exceeds the EMA by more than 0.5 nats; most of the 10 samples read as English sentences (human check). | pass (step-0 9.0948, final val 1.3654 < 5.8305, max spike 0.072; samples: 10/10 English on Claude's reading, human confirmation pending; `experiments/scaling/pilot_report.md`) |
+| P5-AC3 | 5 | After kill and resume: restarts from the last complete checkpoint step; first post-resume loss within ±0.05 of the pre-kill EMA; LR equals `lr_at(step)`; W&B run id unchanged and data cursor matches. | pass (killed at 1100, resumed from step_1000, Δ 0.0166, LR/run id/cursor match; `phase5_pilot/pilot_summary.json`) |
+| P5-AC4 | 5 | `throughput_t4x2.json` covers every sweep point, and the chosen configuration's peak reserved memory is at most 13.5 GB. | pass (16/16 points; chosen world 2, micro_bs 16, compile on, 6.49 GB reserved; `benchmarks/results/throughput_t4x2.json`) |
+| P5-AC5 | 5 | The 100M smoke test is finite and its loss decreases. Checkpoint upload time is measured. | pass (100 finite steps, loss 5.977 → 3.710, save 5.04 s, upload 12.9 s; `phase5_pilot/smoke_metrics.jsonl`) |
 | P5-AC6 | 5 | At most 3.0 GPU-h are used. | pending |
 
 ## Phase 6: Architecture ablations

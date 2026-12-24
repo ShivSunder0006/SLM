@@ -1,0 +1,9 @@
+[edgelm] config=configs/pilot_10m.yaml config_hash=822c1aaace3842966a2b300bf055574d116015624fbbf23a35ddfcaff0306561
+NCCL version 2.32.3+cuda12.9
+
+[2026-12-24 13:31:37] 4a4897ace4bd:163:163 [0] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_s
+[2026-12-24 13:31:37] 4a4897ace4bd:164:164 [1] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_socket requires GDRCopy; and GDR Copy is not available
+ocket requires GDRCopy; and GDR Copy is not available
+[edgelm] config_hash=822c1aaace38 world=2 step=0/300 tokens/step=65536 resume=fresh
+[edgelm] stopped (done) at step 300/300
+[edgelm] summary {"stop_reason": "done", "step": 300, "total_steps": 300, "tokens_seen": 19660800, "steps_this_session": 300, "skipped_steps": 2, "best_val": null, "last_ckpt": null, "resumed_from": null, "hub_errors": []}
