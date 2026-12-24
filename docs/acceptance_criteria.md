@@ -39,7 +39,7 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 | P3-AC5 | 3 | Greedy `generate` matches HF `generate` token-for-token. | pass (`test_greedy_matches_hf_generate`: 32 new tokens, token-for-token) |
 | P3-AC6 | 3 | The safetensors round trip is exact, and the tied file has no `lm_head.weight`. | pass (`tests/test_weights_io.py`: exact round trip tied/untied; tied file has no `lm_head.weight`; re-tie verified) |
 | P3-AC7 | 3 | The SDPA path equals the naive path (≤ 1e-5). | pass (`test_sdpa_equals_naive`, n_kv_heads 4/2/1: max \|d\| < 1e-5) |
-| P3-AC8 | 3 | (`@gpu`, run in Phase 5) The FP16 autocast forward and backward pass is finite. | pending (test `test_fp16_autocast_forward_backward_100m` written, `@gpu`; runs in Phase 5) |
+| P3-AC8 | 3 | (`@gpu`, run in Phase 5) The FP16 autocast forward and backward pass is finite. | pass: `test_fp16_autocast_forward_backward_100m` on Kaggle 2× T4 (torch 2.11.0+cu130, Python 3.13.16), `pytest -m gpu`: 1 passed (`benchmarks/results/phase5_kaggle_attempt1.log`). |
 
 ## Phase 4: Training engine
 

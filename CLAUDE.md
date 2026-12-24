@@ -7,7 +7,8 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
 ## Current status
 - Phase: **5, Pilot training**. Code is done; waiting for the Kaggle GPU run (`notebooks/kaggle/01_pilot.ipynb`, code tag `pilot-v1`). P5-AC1 to AC6 are pending until its `results.zip` and the quota-meter reading come back. Then fill in `experiments/scaling/pilot_report.md` and set micro_bs, grad_accum and compile in `configs/edgelm_100m.yaml`.
 - Last completed: **Phase 4, Training engine**. P4-AC1 to AC10 pass on CPU (`benchmarks/results/phase4_cpu_tests.json`).
-- Still open from earlier phases: P3-AC8 (`@gpu` FP16 autocast test), which runs in cell 5 of the pilot notebook.
+- Still open from earlier phases: none. P3-AC8 passed on the Kaggle T4 (pilot attempt 1).
+- Pilot attempt 1 (2026-12-24) stopped after about 1 min: the dataset was not at the ADR-012 path. The notebook now searches `/kaggle/input` for it and stops at the first failing command (`pipefail`).
 - Notes:
   - Repo: https://github.com/ShivSunder0006/SLM
   - Phase 5 (ADR-016): the sweep runs one torchrun process per point; `benchmarks/kill_resume.py` SIGKILLs the whole process tree at step 1100; `benchmarks/pilot_checks.py` turns the logs into `pilot_summary.json` (P5-AC1..5); the pilot uses `log_every: 1`.

@@ -1,0 +1,194 @@
+7.3s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.3s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.3s 3 0.00s - to python to disable frozen modules.
+7.3s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.9s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.9s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.9s 7 0.00s - to python to disable frozen modules.
+7.9s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.1s 9 $ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+9.1s 10 name, memory.total [MiB], driver_version
+9.1s 11 Tesla T4, 15360 MiB, 580.178.04
+9.1s 12 Tesla T4, 15360 MiB, 580.178.04
+9.1s 13 [exit 0 after 0.0 min; session 0.00 h]
+9.1s 14 $ python -c "import torch,sys;print(sys.version);print(torch.__version__, torch.version.cuda, torch.cuda.device_count())"
+14.7s 15 3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]
+14.7s 16 2.11.0+cu130 13.0 2
+16.9s 17 [exit 0 after 0.1 min; session 0.00 h]
+16.9s 18 $ df -h /kaggle/working | tail -1
+16.9s 19 /dev/loop2       20G  140K   20G   1% /kaggle/working
+16.9s 20 [exit 0 after 0.0 min; session 0.00 h]
+18.4s 21 W&B: online
+18.8s 22 HF user: shivsunder0006 | pilot repo: shivsunder0006/edgelm-pilot-ckpt | smoke repo: shivsunder0006/edgelm-smoke-ckpt
+18.8s 23 $ rm -rf /kaggle/working/code && git clone -q https://github.com/ShivSunder0006/SLM.git /kaggle/working/code
+19.9s 24 [exit 0 after 0.0 min; session 0.00 h]
+19.9s 25 $ git checkout -q pilot-v1 && git log -1 --format='code commit: %H %s'
+19.9s 26 code commit: f50a0705e8d9f27d4f86b42b2eeb48134335c46e Phase 5: pilot harness (throughput sweep, kill/resume, checks, notebook)
+19.9s 27 [exit 0 after 0.0 min; session 0.00 h]
+19.9s 28 $ pip install -q -e . --no-deps && python scripts/check_env.py
+27.9s 29 python: 3.13.16 (Linux-6.18.67+-x86_64-with-glibc2.39)
+27.9s 30 torch: 2.11.0+cu130
+27.9s 31 torch CUDA build: 13.0
+27.9s 32 CUDA available: True
+27.9s 33 cuDNN: 92700
+27.9s 34 GPU count: 2
+27.9s 35 GPU 0: Tesla T4, 14.56 GiB, sm75
+27.9s 36 GPU 1: Tesla T4, 14.56 GiB, sm75
+27.9s 37 disk free at /kaggle/working: 19.50 GiB of 19.52 GiB
+27.9s 38 numpy: 2.1.3
+27.9s 39 tokenizers: 0.23.3
+27.9s 40 safetensors: 0.8.0
+27.9s 41 wandb: 0.28.1
+27.9s 42 huggingface_hub: 1.33.0
+27.9s 43 pyyaml: 6.0.3
+28.3s 44 [exit 0 after 0.1 min; session 0.01 h]
+28.3s 45 $ python scripts/verify_shards.py --data-dir /kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out --report /kaggle/working/results/verify_report.json | tail -n 5
+28.6s 46 Traceback (most recent call last):
+28.6s 47 File "/kaggle/working/code/scripts/verify_shards.py", line 79, in <module>
+28.6s 48 sys.exit(main())
+28.6s 49 ~~~~^^
+28.6s 50 File "/kaggle/working/code/scripts/verify_shards.py", line 36, in main
+28.6s 51 report = verify_shards(d)
+28.6s 52 File "/kaggle/working/code/src/edgelm/data/shards.py", line 139, in verify_shards
+28.6s 53 meta = read_meta(directory)
+28.6s 54 File "/kaggle/working/code/src/edgelm/data/shards.py", line 112, in read_meta
+28.6s 55 return json.loads((Path(directory) / META_FILE).read_text(encoding="utf-8"))
+28.6s 56 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+28.6s 57 File "/usr/lib/python3.13/pathlib/_local.py", line 546, in read_text
+28.6s 58 return PathBase.read_text(self, encoding, errors, newline)
+28.6s 59 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+28.6s 60 File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+28.6s 61 with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+28.6s 62 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+28.6s 63 File "/usr/lib/python3.13/pathlib/_local.py", line 537, in open
+28.6s 64 return io.open(self, mode, buffering, encoding, errors, newline)
+28.6s 65 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+28.6s 66 FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out/meta.json'
+28.6s 67 [exit 0 after 0.0 min; session 0.01 h]
+28.6s 68 $ python -m pip install -q pytest 2>/dev/null; python -m pytest -m gpu -q -rs
+46.6s 69 .                                                                        [100%]
+46.6s 70 1 passed, 241 deselected in 14.47s
+47.3s 71 [exit 0 after 0.3 min; session 0.01 h]
+47.4s 72 $ rm -rf /kaggle/working/ckpt_overfit
+47.4s 73 [exit 0 after 0.0 min; session 0.01 h]
+47.4s 74 $ torchrun --standalone --nproc_per_node=2 scripts/train.py --config configs/pilot_10m.yaml --overfit-one-batch --no-wandb --resume none --data-dir /kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out --ckpt-dir /kaggle/working/ckpt_overfit --override train.total_tokens=19660800 --override train.warmup_steps=20 --override train.weight_decay=0.0
+51.6s 75 [edgelm] config=configs/pilot_10m.yaml config_hash=822c1aaace3842966a2b300bf055574d116015624fbbf23a35ddfcaff0306561
+57.1s 76 [rank1]: Traceback (most recent call last):
+57.1s 77 [rank1]:   File "/kaggle/working/code/scripts/train.py", line 93, in <module>
+57.1s 78 [rank1]:     sys.exit(main())
+57.1s 79 [rank1]:              ~~~~^^
+57.1s 80 [rank1]:   File "/kaggle/working/code/scripts/train.py", line 73, in main
+57.1s 81 [rank1]:     trainer = Trainer(
+57.1s 82 [rank1]:         cfg,
+57.1s 83 [rank1]:     ...<5 lines>...
+57.1s 84 [rank1]:         stop_after_steps=args.stop_after_steps,
+57.1s 85 [rank1]:     )
+57.1s 86 [rank1]:   File "/kaggle/working/code/src/edgelm/training/trainer.py", line 204, in __init__
+57.1s 87 [rank1]:     open_shard(self.data_dir / cfg.data.train_file),
+57.1s 88 [rank1]:     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+57.1s 89 [rank1]:   File "/kaggle/working/code/src/edgelm/data/shards.py", line 102, in open_shard
+57.1s 90 [rank1]:     if path.stat().st_size == 0:
+57.1s 91 [rank1]:        ~~~~~~~~~^^
+57.1s 92 [rank1]:   File "/usr/lib/python3.13/pathlib/_local.py", line 515, in stat
+57.1s 93 [rank1]:     return os.stat(self, follow_symlinks=follow_symlinks)
+57.1s 94 [rank1]:            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+57.1s 95 [rank1]: FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out/train.bin'
+57.1s 96 [rank0]: Traceback (most recent call last):
+57.1s 97 [rank0]:   File "/kaggle/working/code/scripts/train.py", line 93, in <module>
+57.1s 98 [rank0]:     sys.exit(main())
+57.1s 99 [rank0]:              ~~~~^^
+57.1s 100 [rank0]:   File "/kaggle/working/code/scripts/train.py", line 73, in main
+57.1s 101 [rank0]:     trainer = Trainer(
+57.2s 102 [rank0]:         cfg,
+57.2s 103 [rank0]:     ...<5 lines>...
+57.2s 104 [rank0]:         stop_after_steps=args.stop_after_steps,
+57.2s 105 [rank0]:     )
+57.2s 106 [rank0]:   File "/kaggle/working/code/src/edgelm/training/trainer.py", line 204, in __init__
+57.2s 107 [rank0]:     open_shard(self.data_dir / cfg.data.train_file),
+57.2s 108 [rank0]:     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+57.2s 109 [rank0]:   File "/kaggle/working/code/src/edgelm/data/shards.py", line 102, in open_shard
+57.2s 110 [rank0]:     if path.stat().st_size == 0:
+57.2s 111 [rank0]:        ~~~~~~~~~^^
+57.2s 112 [rank0]:   File "/usr/lib/python3.13/pathlib/_local.py", line 515, in stat
+57.2s 113 [rank0]:     return os.stat(self, follow_symlinks=follow_symlinks)
+57.2s 114 [rank0]:            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+57.2s 115 [rank0]: FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out/train.bin'
+58.1s 116 E1224 13:20:12.552000 146 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 152) of binary: /usr/bin/python3
+58.1s 117 Traceback (most recent call last):
+58.1s 118 File "/usr/local/bin/torchrun", line 10, in <module>
+58.1s 119 sys.exit(main())
+58.1s 120 ~~~~^^
+58.1s 121 File "/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+58.1s 122 return f(*args, **kwargs)
+58.1s 123 File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 990, in main
+58.1s 124 run(args)
+58.1s 125 ~~~^^^^^^
+58.1s 126 File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 981, in run
+58.1s 127 elastic_launch(
+58.1s 128 ~~~~~~~~~~~~~~~
+58.1s 129 config=config,
+58.1s 130 ~~~~~~~~~~~~~~
+58.1s 131 entrypoint=cmd,
+58.1s 132 ~~~~~~~~~~~~~~~
+58.1s 133 )(*cmd_args)
+58.1s 134 ~^^^^^^^^^^^
+58.1s 135 File "/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+58.1s 136 return launch_agent(self._config, self._entrypoint, list(args))
+58.1s 137 File "/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+58.1s 138 raise ChildFailedError(
+58.1s 139 ...<2 lines>...
+58.1s 140 )
+58.1s 141 torch.distributed.elastic.multiprocessing.errors.ChildFailedError:
+58.1s 142 ============================================================
+58.1s 143 scripts/train.py FAILED
+58.1s 144 ------------------------------------------------------------
+58.1s 145 Failures:
+58.1s 146 [1]:
+58.1s 147 time      : 2026-12-24_13:20:12
+58.1s 148 host      : 921183631c30
+58.1s 149 rank      : 1 (local_rank: 1)
+58.1s 150 exitcode  : 1 (pid: 153)
+58.1s 151 error_file: <N/A>
+58.1s 152 traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+58.1s 153 ------------------------------------------------------------
+58.1s 154 Root Cause (first observed failure):
+58.1s 155 [0]:
+58.1s 156 time      : 2026-12-24_13:20:12
+58.1s 157 host      : 921183631c30
+58.1s 158 rank      : 0 (local_rank: 0)
+58.1s 159 exitcode  : 1 (pid: 152)
+58.1s 160 error_file: <N/A>
+58.1s 161 traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+58.1s 162 ============================================================
+58.5s 163 [exit 1 after 0.2 min; session 0.01 h]
+58.8s 164 Traceback (most recent call last):
+58.8s 165 File "<string>", line 1, in <module>
+58.8s 166 import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+58.8s 167 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+58.8s 168 File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+58.8s 169 raise_for_execution_errors(nb, output_path)
+58.8s 170 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+58.8s 171 File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+58.8s 172 raise error
+58.8s 173 papermill.exceptions.PapermillExecutionError:
+58.8s 174 ---------------------------------------------------------------------------
+58.8s 175 Exception encountered at "In [6]":
+58.8s 176 ---------------------------------------------------------------------------
+58.8s 177 FileNotFoundError                         Traceback (most recent call last)
+58.8s 178 /tmp/ipykernel_23/696894689.py in <cell line: 0>()
+58.8s 179 12     check=False,
+58.8s 180 13 )
+58.8s 181 ---> 14 recs = [json.loads(line) for line in open(OVERFIT_DIR / "metrics.jsonl") if '"loss"' in line]
+58.8s 182 15 first = next((r["step"] for r in recs if r["loss"] < 0.1), None)
+58.8s 183 16 print(
+58.8s 184 
+58.8s 185 FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/ckpt_overfit/metrics.jsonl'
+58.8s 186 
+61.0s 187 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+61.0s 188 cells[i][c] = re.sub('\\\\\|', '|', cell)
+61.1s 189 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+61.1s 190 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+61.9s 191 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+62.0s 192 [NbConvertApp] Writing 34205 bytes to __notebook__.ipynb
+64.5s 193 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+65.1s 194 [NbConvertApp] Writing 329629 bytes to __results__.html
