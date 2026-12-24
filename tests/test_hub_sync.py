@@ -117,6 +117,8 @@ def test_upload_and_keep2_pruning(tmp_path, api):
     assert deletes == ["ckpt/step_100", "ckpt/step_200"]
     assert sum(c[0] == "super_squash_history" for c in api.calls) == 4  # after every upload
     assert hub.uploaded == ["step_100", "step_200", "step_300", "step_400"]
+    assert set(hub.upload_seconds) == set(hub.uploaded)
+    assert all(v >= 0 for v in hub.upload_seconds.values())
     assert api.files["ckpt/step_400/COMPLETE"]
     hub.close(5)
 

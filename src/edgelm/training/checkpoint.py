@@ -296,6 +296,8 @@ def save_checkpoint(
             "world_size": dist.world_size,
             "val_loss": val_loss,
             "is_best": bool(is_best),
+            "data_state": {k: int(v) for k, v in data_state.items()},
+            "wandb_run_id": state.wandb_run_id,
             "torch_version": torch.__version__,
             "time_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }

@@ -53,6 +53,22 @@ def test_metrics_jsonl_has_required_keys(tiny_data, tmp_path):
     events = [r["event"] for r in recs if "event" in r]
     assert events[0] == "start" and events[-1] == "stop"
     assert [r["ckpt"] for r in recs if r.get("event") == "checkpoint"] == ["step_4", "step_6"]
+    assert all(r["ckpt_save_s"] > 0 for r in recs if r.get("event") == "checkpoint")
+    start = next(r for r in recs if r.get("event") == "start")
+    assert start["data_state"] == {"epoch": 0, "cursor": 0} and start["wandb_run_id"]
+
+
+def test_resume_start_event_shows_restored_state(tiny_data, tmp_path):
+    cfg = tiny_exp_cfg(tiny_data, tmp_path / "ckpt", total_tokens=TPS * 6)
+    _trainer(cfg, stop_after_steps=3).train()
+    meta = read_ckpt_meta(find_latest_complete(tmp_path / "ckpt"))
+    assert meta["data_state"] == {"epoch": 0, "cursor": 3 * 2}
+    _trainer(cfg).train()
+    starts = [r for r in _records(tmp_path / "ckpt" / "metrics.jsonl") if r.get("event") == "start"]
+    assert len(starts) == 2
+    assert starts[1]["resumed_from"] == "step_3"
+    assert starts[1]["data_state"] == meta["data_state"]
+    assert starts[1]["wandb_run_id"] == starts[0]["wandb_run_id"] == meta["wandb_run_id"]
 
 
 def test_checkpoint_meta_and_best(tiny_data, tmp_path):

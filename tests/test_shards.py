@@ -140,3 +140,36 @@ def test_dev_sample_frac(tmp_path, synthetic_raw_dir, tiny_prep_cfg):
     )
     assert 200 < meta["filter_counts"]["after_sample"] < 400
     assert meta["sample_frac"] == 0.5
+
+
+def _verify_script(repo_root):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "verify_shards_script", repo_root / "scripts" / "verify_shards.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_verify_script_report_path_and_read_only_dir(prepared, repo_root, tmp_path, monkeypatch):
+    out, _ = prepared
+    script = _verify_script(repo_root)
+    report = tmp_path / "elsewhere" / "report.json"
+    report.parent.mkdir()
+    assert script.main(["--data-dir", str(out), "--parity-docs", "5", "--report", str(report)]) == 0
+    assert json.loads(report.read_text())["ok"] is True
+
+    # A read-only data dir (Kaggle /kaggle/input) must not crash the default report write.
+    import pathlib
+
+    real_write = pathlib.Path.write_text
+
+    def read_only(self, *a, **k):
+        if self.parent == out:
+            raise PermissionError(30, "Read-only file system", str(self))
+        return real_write(self, *a, **k)
+
+    monkeypatch.setattr(pathlib.Path, "write_text", read_only)
+    assert script.main(["--data-dir", str(out), "--parity-docs", "5"]) == 0

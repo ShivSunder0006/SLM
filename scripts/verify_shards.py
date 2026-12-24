@@ -6,7 +6,8 @@ Usage:
 Checks SHA-256s, counts, token ids < vocab_size, BOS/EOS at document boundaries only.
 If transformers is installed, also checks that AutoTokenizer gives the same ids as
 tokenizers on the first --parity-docs val documents (decoded from the val shard).
-Writes the report to <data-dir>/verify_report.json and exits 1 on any failure.
+Writes the report to --report (default <data-dir>/verify_report.json; if that directory is
+read-only, e.g. a Kaggle input mount, the report is only printed) and exits 1 on any failure.
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--data-dir", required=True, type=Path)
     p.add_argument("--parity-docs", type=int, default=1000)
+    p.add_argument("--report", type=Path, help="where to write the JSON report")
     args = p.parse_args(argv)
     d = args.data_dir
 
@@ -62,8 +64,13 @@ def main(argv: list[str] | None = None) -> int:
         report["autotokenizer_parity"] = "skipped (transformers not installed)"
 
     report["ok"] = bool(ok)
-    (d / "verify_report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print(json.dumps(report, indent=2, sort_keys=True))
+    text = json.dumps(report, indent=2, sort_keys=True) + "\n"
+    out = args.report or d / "verify_report.json"
+    try:
+        out.write_text(text)
+    except OSError as exc:  # read-only input mount
+        print(f"note: report not written to {out} ({exc.strerror}); printed below")
+    print(text, end="")
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

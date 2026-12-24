@@ -396,6 +396,7 @@ class Trainer:
         protect = {self.state.best_ckpt or ""}
         if self.hub is not None:
             protect |= self.hub.in_flight
+        t_save = time.perf_counter()
         path = save_checkpoint(
             self.ckpt_dir,
             step,
@@ -413,7 +414,11 @@ class Trainer:
         )
         if self.hub is not None and self.dist.is_main:
             self.hub.submit(path)
-        self.logger.log({"event": "checkpoint", "ckpt": path.name, "is_best": is_best}, step)
+        save_s = time.perf_counter() - t_save
+        self.logger.log(
+            {"event": "checkpoint", "ckpt": path.name, "is_best": is_best, "ckpt_save_s": save_s},
+            step,
+        )
         self.last_ckpt = path
         return path
 
@@ -434,6 +439,8 @@ class Trainer:
                 "n_params": self.n_params,
                 "amp": "fp16" if self.amp_enabled else "fp32",
                 "overfit_one_batch": self.overfit_one_batch,
+                "wandb_run_id": self.state.wandb_run_id,
+                "data_state": self.stream.state_dict(),
             },
             self.state.step,
         )
@@ -524,7 +531,17 @@ class Trainer:
             if not self.overfit_one_batch and steps_this_session > 0:
                 self._save(val_loss, val_step)
             if self.hub is not None and dist.is_main:
+                t_wait = time.perf_counter()
                 self.hub.wait()
+                self.logger.log(
+                    {
+                        "event": "hub",
+                        "upload_seconds": dict(getattr(self.hub, "upload_seconds", {})),
+                        "final_wait_s": time.perf_counter() - t_wait,
+                        "n_errors": len(getattr(self.hub, "errors", []) or []),
+                    },
+                    self.state.step,
+                )
             reason = STOP_REASONS[stop_code]
             self.logger.log({"event": "stop", "reason": reason}, self.state.step)
             self._print(f"[edgelm] stopped ({reason}) at step {self.state.step}/{self.total_steps}")

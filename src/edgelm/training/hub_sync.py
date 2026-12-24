@@ -72,6 +72,7 @@ class HubSync:
         self.retry_wait_s = retry_wait_s
         self.uploaded: list[str] = []
         self.errors: list[str] = []
+        self.upload_seconds: dict[str, float] = {}  # checkpoint name -> upload_folder wall time
         self._repo_ready = False
         self._warned_no_squash = False
         self._cond = threading.Condition()
@@ -202,6 +203,7 @@ class HubSync:
         if not is_complete(path):
             raise FileNotFoundError(f"{path} is not a complete checkpoint")
         self.ensure_repo()
+        t0 = time.perf_counter()
         self.api.upload_folder(
             repo_id=self.repo_id,
             folder_path=str(path),
@@ -209,6 +211,7 @@ class HubSync:
             repo_type="model",
             commit_message=f"checkpoint {path.name}",
         )
+        self.upload_seconds[path.name] = round(time.perf_counter() - t0, 3)
         meta_path = path / META_FILE
         meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
         if meta.get("is_best"):
@@ -221,7 +224,7 @@ class HubSync:
                 commit_message=f"best <- {path.name}",
             )
         self.uploaded.append(path.name)
-        log.info("hub: uploaded %s", path.name)
+        log.info("hub: uploaded %s in %.1f s", path.name, self.upload_seconds[path.name])
         self._prune_remote()
 
     def _prune_remote(self) -> None:
