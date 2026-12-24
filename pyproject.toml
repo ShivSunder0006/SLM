@@ -14,7 +14,8 @@ requires-python = ">=3.10"
 dependencies = [
     "numpy",
     "pyyaml",
-    "tokenizers",
+    # <1.0: v1 removed pre_tokenizers.ByteLevel, which the llama.cpp-compatible design needs.
+    "tokenizers>=0.21,<1.0",
     "safetensors",
     "huggingface_hub",
     "wandb",

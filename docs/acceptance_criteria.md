@@ -20,13 +20,13 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P2-AC1 | 2 | Running `prepare_data` twice produces byte-identical outputs (SHA-256s equal). | pending |
-| P2-AC2 | 2 | No exact-duplicate keys cross splits, and no remaining eval story has coverage ≥ 0.8. | pending |
-| P2-AC3 | 2 | `decode(encode(s)) == s` for 100% of 10,000 sampled val stories. | pending |
-| P2-AC4 | 2 | Vocab size is 8192 and special-token ids are 0, 1, 2; `AutoTokenizer.from_pretrained(dir)` gives the same ids as `tokenizers` on 1,000 stories. | pending |
-| P2-AC5 | 2 | `verify_shards` passes, and the maximum token id is below 8192. | pending |
-| P2-AC6 | 2 | `meta.json` records that the tokenizer source is the train split only. | pending |
-| P2-AC7 | 2 | `data_card.md` lists measured counts per filter stage, token-length percentiles and token totals. | pending |
+| P2-AC1 | 2 | Running `prepare_data` twice produces byte-identical outputs (SHA-256s equal). | pending full run. 1% sample: 2 runs, all 13 output files byte-identical (`benchmarks/results/phase2_dev_sample_1pct.json`); synthetic corpus: `test_determinism_two_runs`. |
+| P2-AC2 | 2 | No exact-duplicate keys cross splits, and no remaining eval story has coverage ≥ 0.8. | pending full run. Enforced in code (pipeline aborts if a key is in 2 splits; eval coverage >= 0.8 dropped); 1% sample passed (`benchmarks/results/phase2_dev_sample_1pct.json`). |
+| P2-AC3 | 2 | `decode(encode(s)) == s` for 100% of 10,000 sampled val stories. | pending full run (1% sample: 145 of 145 val stories round-trip; needs 10,000). |
+| P2-AC4 | 2 | Vocab size is 8192 and special-token ids are 0, 1, 2; `AutoTokenizer.from_pretrained(dir)` gives the same ids as `tokenizers` on 1,000 stories. | pending full run (1% sample: vocab 8192, ids 0/1/2, AutoTokenizer parity 145 of 145; needs 1,000). |
+| P2-AC5 | 2 | `verify_shards` passes, and the maximum token id is below 8192. | pending full run (1% sample: `verify_shards` PASS, max id 8191). |
+| P2-AC6 | 2 | `meta.json` records that the tokenizer source is the train split only. | pending full run (1% sample: `meta.json` `tokenizer.source` = "train split only"). |
+| P2-AC7 | 2 | `data_card.md` lists measured counts per filter stage, token-length percentiles and token totals. | pending full run (`docs/data_card.md` is rendered with `[TO MEASURE]` until then). |
 
 ## Phase 3: Model implementation
 

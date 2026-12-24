@@ -1,0 +1,327 @@
+{
+  "charset_drop_top_chars": [
+    [
+      "U+00E9",
+      2
+    ],
+    [
+      "U+00E0",
+      1
+    ],
+    [
+      "U+026A",
+      1
+    ],
+    [
+      "U+028F",
+      1
+    ],
+    [
+      "U+0299",
+      1
+    ],
+    [
+      "U+029C",
+      1
+    ],
+    [
+      "U+0493",
+      1
+    ],
+    [
+      "U+1D00",
+      1
+    ],
+    [
+      "U+1D04",
+      1
+    ],
+    [
+      "U+1D05",
+      1
+    ],
+    [
+      "U+1D07",
+      1
+    ],
+    [
+      "U+1D0F",
+      1
+    ],
+    [
+      "U+1D1B",
+      1
+    ],
+    [
+      "U+1D1C",
+      1
+    ],
+    [
+      "U+1D21",
+      1
+    ],
+    [
+      "U+1D22",
+      1
+    ]
+  ],
+  "command": "python scripts/prepare_data.py --config configs/data_tinystories.yaml --raw-dir data/raw --out-dir data/dev01_{a,b} --sample-frac 0.01 --workers 4 --no-download",
+  "contamination": {
+    "all": {
+      "histogram": [
+        279,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "histogram_bin_edges": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "mean_coverage": 0.01254493950266224,
+      "n_eval": 281,
+      "n_flagged": 0,
+      "threshold": 0.8
+    },
+    "test": {
+      "histogram": [
+        136,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "histogram_bin_edges": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "mean_coverage": 0.012121152983122278,
+      "n_eval": 136,
+      "n_flagged": 0,
+      "threshold": 0.8
+    },
+    "val": {
+      "histogram": [
+        143,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "histogram_bin_edges": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "mean_coverage": 0.012942422031334203,
+      "n_eval": 145,
+      "n_flagged": 0,
+      "threshold": 0.8
+    }
+  },
+  "description": "Phase 2 development run on a 1% key-bucket subsample of TinyStories V2-GPT4 (local Windows machine). Describes the SUBSAMPLE, not the full dataset.",
+  "determinism": {
+    "all_identical": true,
+    "files": {
+      "contamination_report.json": {
+        "run_a": "9ed3d21490067983429e432bf44d347f5028006a1714dbbdc66b40a3e81810d7",
+        "run_b": "9ed3d21490067983429e432bf44d347f5028006a1714dbbdc66b40a3e81810d7"
+      },
+      "data_card.md": {
+        "run_a": "1efe421bc0a6a9521f8bcfe26833c7238dd622dbc62731d6fca17d03df322ae6",
+        "run_b": "1efe421bc0a6a9521f8bcfe26833c7238dd622dbc62731d6fca17d03df322ae6"
+      },
+      "meta.json": {
+        "run_a": "5521f18aeee18139521775d6073371a17666a8332b9d166759a894c88e45a675",
+        "run_b": "5521f18aeee18139521775d6073371a17666a8332b9d166759a894c88e45a675"
+      },
+      "test.bin": {
+        "run_a": "28539dce33f67e4c164af89666ff1579d627a28e270dc7fc82d9b0fc30d6e909",
+        "run_b": "28539dce33f67e4c164af89666ff1579d627a28e270dc7fc82d9b0fc30d6e909"
+      },
+      "test.txt": {
+        "run_a": "4fc41cbf4402e21eb5c14b3b4cde61de9d6fb4065dae94a28f329a2ee0c57665",
+        "run_b": "4fc41cbf4402e21eb5c14b3b4cde61de9d6fb4065dae94a28f329a2ee0c57665"
+      },
+      "test_doc_offsets.npy": {
+        "run_a": "9cce916549af04810e0b1ec9b16aa6f7d87be6a9c1aecb5f12c8e87099b96e4d",
+        "run_b": "9cce916549af04810e0b1ec9b16aa6f7d87be6a9c1aecb5f12c8e87099b96e4d"
+      },
+      "tokenizer/special_tokens_map.json": {
+        "run_a": "12e347fbc850ea4aaa568a2a60d30713a984c832d54cb2ca75c69b25144b1589",
+        "run_b": "12e347fbc850ea4aaa568a2a60d30713a984c832d54cb2ca75c69b25144b1589"
+      },
+      "tokenizer/tokenizer.json": {
+        "run_a": "4db2c8499d8710b0515b3d951cae28a00b37099b47418a9da99af4be0f233c55",
+        "run_b": "4db2c8499d8710b0515b3d951cae28a00b37099b47418a9da99af4be0f233c55"
+      },
+      "tokenizer/tokenizer_config.json": {
+        "run_a": "95d233a1d502ea855defcbbac6f95fbdd79e76eaa41b67fd035a25d37f840459",
+        "run_b": "95d233a1d502ea855defcbbac6f95fbdd79e76eaa41b67fd035a25d37f840459"
+      },
+      "train.bin": {
+        "run_a": "9c776f6ebc33a6935dd8ea816d3821cc2d8b5d5893c6da1ed4e5ae337e1a4b8b",
+        "run_b": "9c776f6ebc33a6935dd8ea816d3821cc2d8b5d5893c6da1ed4e5ae337e1a4b8b"
+      },
+      "train_doc_offsets.npy": {
+        "run_a": "99f9bf78fde7164ef2a842b458969d55bbcf3cf2559870cc6d1adc10c6d25c77",
+        "run_b": "99f9bf78fde7164ef2a842b458969d55bbcf3cf2559870cc6d1adc10c6d25c77"
+      },
+      "val.bin": {
+        "run_a": "15d56f1e0d7994e7d4663bf33cfa5d647d7e26d77774641e3399d785e32cd7bd",
+        "run_b": "15d56f1e0d7994e7d4663bf33cfa5d647d7e26d77774641e3399d785e32cd7bd"
+      },
+      "val_doc_offsets.npy": {
+        "run_a": "f276b55d5b2155c89219024b71912da252baa9864474b8c41b5259348e7898b5",
+        "run_b": "f276b55d5b2155c89219024b71912da252baa9864474b8c41b5259348e7898b5"
+      }
+    },
+    "n_files": 13
+  },
+  "filter_counts": {
+    "after_sample": 27452,
+    "drop_charset": 4,
+    "drop_contaminated": 0,
+    "drop_duplicate": 0,
+    "drop_long": 27,
+    "drop_short": 0,
+    "final": 27421,
+    "raw": 2745125
+  },
+  "max_chars": 3268,
+  "roundtrip_check": {
+    "n_checked": 145,
+    "n_mismatch": 0
+  },
+  "sample_frac": 0.01,
+  "source": {
+    "files_sha256": {
+      "TinyStoriesV2-GPT4-train.txt": "6418d412de72888f52b5142c761ac21a582f7d1166f0bfbdb5f03ccfdec90443",
+      "TinyStoriesV2-GPT4-valid.txt": "6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d"
+    },
+    "hf_repo": "roneneldan/TinyStories",
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64"
+  },
+  "splits": {
+    "test": {
+      "n_chars": 108661,
+      "n_docs": 136,
+      "n_tokens": 26689
+    },
+    "train": {
+      "n_chars": 21628667,
+      "n_docs": 27140,
+      "n_tokens": 5331090
+    },
+    "val": {
+      "n_chars": 116033,
+      "n_docs": 145,
+      "n_tokens": 28667
+    }
+  },
+  "stats": {
+    "chars_per_token": 4.098814814253308,
+    "length_percentiles": {
+      "test": {
+        "p50": 183,
+        "p90": 240,
+        "p95": 309,
+        "p99": 507
+      },
+      "train": {
+        "p50": 176,
+        "p90": 263,
+        "p95": 358,
+        "p99": 551
+      },
+      "val": {
+        "p50": 182,
+        "p90": 264,
+        "p95": 327,
+        "p99": 612
+      }
+    },
+    "train_unigram_entropy_nats": 5.827201994918418
+  },
+  "tokenizer": {
+    "n_training_stories": 6834,
+    "sha256": "4db2c8499d8710b0515b3d951cae28a00b37099b47418a9da99af4be0f233c55",
+    "source": "train split only"
+  },
+  "verify_shards": {
+    "autotokenizer_parity": {
+      "first_mismatch": null,
+      "n_checked": 145,
+      "n_mismatch": 0
+    },
+    "ok": true,
+    "splits": {
+      "test": {
+        "max_token_id": 8164,
+        "n_docs": 136,
+        "n_tokens": 26689
+      },
+      "train": {
+        "max_token_id": 8191,
+        "n_docs": 27140,
+        "n_tokens": 5331090
+      },
+      "val": {
+        "max_token_id": 8139,
+        "n_docs": 145,
+        "n_tokens": 28667
+      }
+    },
+    "tokenizer": {
+      "special_ids": {
+        "<|bos|>": 0,
+        "<|eos|>": 1,
+        "<|pad|>": 2
+      },
+      "vocab_size": 8192
+    },
+    "vocab_size": 8192
+  }
+}

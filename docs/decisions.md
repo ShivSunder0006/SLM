@@ -123,3 +123,82 @@ unchanged. For budgeting, count **1 quota-hour per session wall-clock hour**.
 lagged when it was read, billing starts later than the session, or rounding. The 1×-wall-time rule
 above is the conservative choice. Re-check against the meter after the first long session
 (the Phase 5 pilot).
+
+---
+
+## ADR-007: TinyStories source pinned; license recorded (2026-12-24, Phase 2)
+
+**Context.** The roadmap requires a pinned dataset revision and a recorded license.
+
+**Decision.** `configs/data_tinystories.yaml` pins `roneneldan/TinyStories` at commit
+`f54c09fd23315a6f9c86f9dc80f725de7d8f9c64` (the HF API's `sha` on 2026-12-24; repo last modified
+2024-08-12). `download_raw` refuses anything that isn't a full 40-hex commit sha, `PIN_ME` included.
+The HF API reports the license as **`cdla-sharing-1.0`** (CDLA-Sharing-1.0).
+
+| File | Size (bytes) | SHA-256 (HF LFS oid; matched after download) |
+|---|---|---|
+| `TinyStoriesV2-GPT4-train.txt` | 2,227,753,162 | `6418d412de72888f52b5142c761ac21a582f7d1166f0bfbdb5f03ccfdec90443` |
+| `TinyStoriesV2-GPT4-valid.txt` | 22,502,601 | `6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d` |
+
+**Consequences.** CDLA-Sharing-1.0 asks that data shared onward stays under the same terms. The
+private Kaggle Dataset and any published shards must carry this license. The valid file begins
+mid-story, so its first "story" is a fragment; it goes through the same filters as any other.
+
+---
+
+## ADR-008: tokenizers pinned below 1.0 (2026-12-24, Phase 2)
+
+**Context.** tokenizers v1 removes `pre_tokenizers.ByteLevel` (it becomes `BPE(byte_level=True)` +
+`Split` + piece normalizers) and rewrites legacy `tokenizer.json` files on load. The roadmap's
+llama.cpp compatibility (the GPT-2 pre-tokenizer mapping) is built on the 0.x `ByteLevel` layout.
+Kaggle and the local venv both have 0.23.3.
+
+**Decision.** `pyproject.toml` requires `tokenizers>=0.21,<1.0`. The Kaggle notebook asserts the
+major version is 0, because `--no-deps` doesn't enforce the pin.
+
+**Consequences.** Moving to v1 needs its own ADR and a re-run of the Phase 9 tokenizer-parity gate.
+
+---
+
+## ADR-009: Independent hash windows for split, tokenizer sample and dev sample (2026-12-24, Phase 2)
+
+**Context.** The split uses `int(key[:8], 16) % 10000`. Reusing those bits for the 25% tokenizer
+sample or the `--sample-frac` dev subsample would correlate them with the split. For example, a 1%
+dev sample on `key[:8]` would contain only val/test stories.
+
+**Decision.** `key[0:8]` drives the split, `key[8:16]` the tokenizer sample (train stories only),
+and `key[16:24]` the dev subsample. `tests/test_split.py` checks that the samples are unbiased with
+respect to the split.
+
+**Consequences.** The tokenizer sample is a function of the story alone, so it is input-order
+independent.
+
+---
+
+## ADR-010: Contamination coverage counts unique n-grams (2026-12-24, Phase 2)
+
+**Context.** The roadmap defines coverage as the fraction of an eval story's 13-grams present in
+train, but doesn't say how repeats are counted or what "strip punctuation" means.
+
+**Decision.**
+- ASCII punctuation is **deleted**, not replaced by a space, so `don't` becomes `dont`.
+- Coverage = |unique eval n-gram hashes found in train| / |unique eval n-gram hashes|, so a repeated
+  phrase is never double counted.
+- A story with fewer than 13 words is one gram of all its words, as the roadmap specifies. A story
+  with no words has coverage 0.
+
+**Consequences.** Coverage stays in [0, 1], and a repeated phrase counts once.
+
+---
+
+## ADR-011: Splits ordered by story key; train shuffled from that order (2026-12-24, Phase 2)
+
+**Context.** The shards must be byte-identical across runs and must not depend on input order.
+
+**Decision.** Each split is sorted by story key. val and test keep that order; train is permuted
+with `np.random.default_rng(shuffle_seed).permutation`. Dedup keeps the first occurrence (train file
+before valid file). `meta.json` holds no timestamps or absolute paths.
+
+**Consequences.** Re-running gives identical bytes (tested on a synthetic corpus, and on the 1% real
+sample run twice). Only dedup's "first occurrence" depends on file order, and only when two stories
+differ by case or whitespace.

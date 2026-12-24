@@ -9,6 +9,7 @@ from typing import Any
 
 import pytest
 import yaml
+from synthetic import make_story
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,6 +40,51 @@ def configs_dir() -> Path:
 def base_cfg_dict(configs_dir: Path) -> dict[str, Any]:
     """The 100M config as a plain dict (a fresh copy per test)."""
     return yaml.safe_load((configs_dir / "edgelm_100m.yaml").read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def synthetic_raw_dir(tmp_path: Path) -> Path:
+    """Two raw TinyStories-format files: ~600 stories incl. duplicates, a non-ASCII story,
+    too-short stories and mojibake."""
+    import random
+
+    rng = random.Random(0)
+    stories = [make_story(rng) for _ in range(600)]
+    stories[10] = "Too short."
+    stories[20] = stories[5].upper()  # exact dup after lowercasing
+    stories[30] = stories[6]  # exact dup
+    stories[40] = "A caf\u00e9 story " + stories[40]  # non-ASCII after mapping -> dropped
+    stories[50] = stories[50].replace(".", "\u00e2\u20ac\u2122", 1)  # mojibake apostrophe
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    for name, part in (("train.txt", stories[:550]), ("valid.txt", stories[550:])):
+        text = "".join(f"{s}  \n<|endoftext|>\n" for s in part)
+        (raw / name).write_text(text, encoding="utf-8", newline="")
+    return raw
+
+
+@pytest.fixture
+def tiny_prep_cfg():
+    """DataPrepConfig for the synthetic corpus (bigger eval fractions, small vocab)."""
+    from edgelm.utils.config import DataPrepConfig
+
+    return DataPrepConfig(
+        hf_repo="local/synthetic",
+        files=("train.txt", "valid.txt"),
+        revision="0" * 40,
+        val_frac=0.05,
+        test_frac=0.05,
+        vocab_size=400,
+        tokenizer_sample_frac=0.5,
+        shuffle_seed=1234,
+        ngram_n=13,
+        contamination_threshold=0.8,
+        min_chars=50,
+        max_chars_quantile=1.0,
+        max_charset_drop_frac=0.01,
+        tokenizer_min_frequency=2,
+        model_max_length=512,
+    )
 
 
 @pytest.fixture

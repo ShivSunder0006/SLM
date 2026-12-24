@@ -230,3 +230,35 @@ def test_config_hash_does_not_mutate_config(configs_dir):
     before = copy.deepcopy(to_dict(cfg))
     config_hash(cfg)
     assert to_dict(cfg) == before
+
+
+def test_data_prep_config_loads(configs_dir):
+    from edgelm.utils.config import load_data_prep_config
+
+    cfg = load_data_prep_config(configs_dir / "data_tinystories.yaml")
+    assert cfg.files == ("TinyStoriesV2-GPT4-train.txt", "TinyStoriesV2-GPT4-valid.txt")
+    assert len(cfg.revision) == 40 and cfg.revision != "PIN_ME"
+    assert (cfg.vocab_size, cfg.ngram_n, cfg.contamination_threshold) == (8192, 13, 0.8)
+    assert (cfg.val_frac, cfg.test_frac, cfg.tokenizer_sample_frac) == (0.005, 0.005, 0.25)
+
+
+@pytest.mark.parametrize(
+    ("key", "value", "match"),
+    [
+        ("bogus", 1, r"data_prep\.bogus"),
+        ("files", "train.txt", r"data_prep\.files"),
+        ("files", ["a.txt", 3], r"data_prep\.files\[1\]"),
+        ("vocab_size", 70000, "vocab_size"),
+        ("val_frac", 0.0, "val_frac"),
+        ("test_frac", 0.996, "val_frac"),
+    ],
+)
+def test_data_prep_config_rejects_bad_values(configs_dir, tmp_path, key, value, match):
+    from edgelm.utils.config import load_data_prep_config
+
+    raw = yaml.safe_load((configs_dir / "data_tinystories.yaml").read_text(encoding="utf-8"))
+    raw[key] = value
+    path = tmp_path / "d.yaml"
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    with pytest.raises(ValueError, match=match):
+        load_data_prep_config(path)

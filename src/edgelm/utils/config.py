@@ -31,8 +31,10 @@ __all__ = [
     "TrainConfig",
     "LogConfig",
     "ExperimentConfig",
+    "DataPrepConfig",
     "HASH_EXCLUDED",
     "load_config",
+    "load_data_prep_config",
     "config_hash",
     "to_dict",
 ]
@@ -116,6 +118,27 @@ class ExperimentConfig:
     log: LogConfig
 
 
+@dataclass(frozen=True)
+class DataPrepConfig:
+    """Flat schema of ``configs/data_tinystories.yaml`` (Phase 2 data preparation)."""
+
+    hf_repo: str
+    files: tuple[str, ...]
+    revision: str
+    val_frac: float
+    test_frac: float
+    vocab_size: int
+    tokenizer_sample_frac: float
+    shuffle_seed: int
+    ngram_n: int
+    contamination_threshold: float
+    min_chars: int = 50
+    max_chars_quantile: float = 0.999
+    max_charset_drop_frac: float = 0.01
+    tokenizer_min_frequency: int = 2
+    model_max_length: int = 512
+
+
 _SECTIONS: dict[str, type] = {
     "model": ModelConfig,
     "data": DataConfig,
@@ -169,6 +192,16 @@ def _coerce(value: Any, tp: Any, key: str) -> Any:
         if len(non_none) != 1:
             raise TypeError(f"unsupported annotation for {key}: {tp}")
         tp = non_none[0]
+
+    if typing.get_origin(tp) is tuple:
+        args = typing.get_args(tp)
+        if len(args) != 2 or args[1] is not Ellipsis:
+            raise TypeError(f"unsupported annotation for {key}: {tp}")
+        if not isinstance(value, (list, tuple)):
+            raise ValueError(
+                f"config key '{key}' must be a list, got {type(value).__name__} {value!r}"
+            )
+        return tuple(_coerce(v, args[0], f"{key}[{i}]") for i, v in enumerate(value))
 
     ok: bool
     if tp is bool:
@@ -281,7 +314,28 @@ def load_config(path: str | Path, overrides: list[str] | None = None) -> Experim
     return cfg
 
 
-def to_dict(cfg: ExperimentConfig) -> dict[str, Any]:
+def load_data_prep_config(path: str | Path) -> DataPrepConfig:
+    """Load the strict, flat data-preparation config (unknown/missing keys -> ValueError)."""
+    raw = _yaml_load(Path(path).read_text(encoding="utf-8"))
+    cfg = _build(DataPrepConfig, raw, "data_prep")
+    if not (cfg.val_frac > 0 and cfg.test_frac > 0 and cfg.val_frac + cfg.test_frac < 1):
+        raise ValueError("data_prep.val_frac and data_prep.test_frac must be > 0 and sum to < 1")
+    if not 0 < cfg.tokenizer_sample_frac <= 1:
+        raise ValueError("data_prep.tokenizer_sample_frac must be in (0, 1]")
+    if not 0 < cfg.contamination_threshold <= 1:
+        raise ValueError("data_prep.contamination_threshold must be in (0, 1]")
+    if not 0 < cfg.max_chars_quantile <= 1:
+        raise ValueError("data_prep.max_chars_quantile must be in (0, 1]")
+    if not 3 < cfg.vocab_size <= 65536:
+        raise ValueError("data_prep.vocab_size must be in (3, 65536] (uint16 shards)")
+    if cfg.ngram_n < 1 or cfg.min_chars < 0:
+        raise ValueError("data_prep.ngram_n must be >= 1 and data_prep.min_chars >= 0")
+    if not cfg.files:
+        raise ValueError("data_prep.files must not be empty")
+    return cfg
+
+
+def to_dict(cfg: Any) -> dict[str, Any]:
     """Plain nested dict of the config."""
     return dataclasses.asdict(cfg)
 

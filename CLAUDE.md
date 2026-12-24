@@ -5,10 +5,13 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
 **The plan is in `docs/EdgeLM-100M_ROADMAP.md`.** Work goes phase by phase, Phases 1–11. Before starting work, read the roadmap section for the current phase: Goal, Files, Coding-agent prompt and Acceptance criteria. Don't implement anything outside that phase.
 
 ## Current status
-- Phase: **2, Data engineering (not started)**
+- Phase: **2, Data engineering (code complete; the full Kaggle CPU run is pending)**
 - Last completed: **Phase 1, Project foundation**. P1-AC1 to AC6 all pass (see `docs/acceptance_criteria.md`).
 - Notes:
   - Repo: https://github.com/ShivSunder0006/SLM
+  - Phase 2: pipeline, tests and notebook are done; the 1% local run passed and is byte-identical across 2 runs (`benchmarks/results/phase2_dev_sample_1pct.json`). Next, the user runs `notebooks/kaggle/00_data_prep_cpu.ipynb`, publishes the private Dataset `edgelm-tinystories-v1`, and sends back `meta.json` + `verify_report.json`. Then render `docs/data_card.md` and close P2-AC1 to AC7.
+  - Data source pinned at `f54c09fd…` (ADR-007, CDLA-Sharing-1.0). `tokenizers` pinned below 1.0 (ADR-008).
+  - Raw TinyStories files are in `data/raw/` locally (gitignored).
   - Kaggle (ADR-006): Python 3.13.16, torch 2.11.0+cu130, 2× T4 (70 W cap), 19.5 GiB free in `/kaggle/working`. T4 ×2 is not charged per GPU; budget 1 quota-h per session-h. Re-check the meter after the Phase 5 pilot.
   - CI tests on Python 3.11, but Kaggle runs 3.13. Adding 3.13 to the CI matrix is an open suggestion, not done.
   - llama.cpp is pinned at `b13683` (`d5805a3`).

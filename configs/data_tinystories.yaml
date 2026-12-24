@@ -1,23 +1,28 @@
-# TinyStories data-preparation config (consumed by Phase 2; no dataclass schema yet).
+# TinyStories data-preparation config (Phase 2). Loaded strictly by
+# edgelm.utils.config.load_data_prep_config: unknown or missing keys are errors.
 #
 # Keys:
-#   hf_repo                 HF Hub dataset repo to download from.
+#   hf_repo                 HF Hub dataset repo to download from (license: CDLA-Sharing-1.0).
 #   files                   Raw text files in that repo. Both are pooled (the official valid split
 #                           overlaps train); our val/test splits are carved out of the pool.
-#   revision                HF dataset commit sha to pin. PIN_ME must be replaced in Phase 2 before
-#                           any data is prepared.
+#   revision                Full HF dataset commit sha. Pinned so the source can never change.
 #   val_frac                Fraction of stories assigned to val (by story-key hash bucket).
 #   test_frac               Fraction of stories assigned to test (by story-key hash bucket).
 #   vocab_size              Byte-level BPE vocabulary size (includes the 3 special tokens).
 #   tokenizer_sample_frac   Fraction of the TRAIN split used to train the tokenizer (train only).
-#   shuffle_seed            Seed for shuffling during data preparation (exact use set in Phase 2).
-#   ngram_n                 n for the n-gram train->eval contamination check.
+#   shuffle_seed            Seed for the train-story shuffle before packing (np.random.default_rng).
+#   ngram_n                 n for the word n-gram train->eval contamination check.
 #   contamination_threshold Eval stories whose n-gram coverage by train is >= this are dropped.
+#   min_chars               Stories shorter than this (after normalization) are dropped.
+#   max_chars_quantile      Stories longer than this quantile of character length are dropped.
+#   max_charset_drop_frac   Abort if the charset filter would drop more than this fraction.
+#   tokenizer_min_frequency BPE min_frequency for a merge.
+#   model_max_length        model_max_length written to tokenizer_config.json.
 hf_repo: roneneldan/TinyStories
 files:
   - TinyStoriesV2-GPT4-train.txt
   - TinyStoriesV2-GPT4-valid.txt
-revision: PIN_ME
+revision: f54c09fd23315a6f9c86f9dc80f725de7d8f9c64
 val_frac: 0.005
 test_frac: 0.005
 vocab_size: 8192
@@ -25,3 +30,8 @@ tokenizer_sample_frac: 0.25
 shuffle_seed: 1234
 ngram_n: 13
 contamination_threshold: 0.8
+min_chars: 50
+max_chars_quantile: 0.999
+max_charset_drop_frac: 0.01
+tokenizer_min_frequency: 2
+model_max_length: 512
