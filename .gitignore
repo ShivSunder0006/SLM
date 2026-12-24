@@ -1,8 +1,9 @@
-# Data, artifacts, checkpoints, logs
-data/
-artifacts/
-ckpt/
-wandb/
+# Data, artifacts, checkpoints, logs (anchored to the repo root: an unanchored `data/`
+# would also ignore the src/edgelm/data/ package)
+/data/
+/artifacts/
+/ckpt/
+/wandb/
 *.bin
 *.gguf
 
@@ -19,8 +20,8 @@ android/app/src/main/assets/*.gguf
 __pycache__/
 *.py[cod]
 *.egg-info/
-build/
-dist/
+/build/
+/dist/
 .pytest_cache/
 .ruff_cache/
 
