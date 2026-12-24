@@ -7,13 +7,12 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
 ## Current status
 - Phase: **4, Training engine (not started)**
 - Last completed: **Phase 3, Model implementation**. P3-AC1 to AC7 pass; P3-AC8 (`@gpu` FP16 autocast test) runs in Phase 5.
-- Still open from earlier phases: P2-AC1 (second full Kaggle data-prep run, then compare SHA-256s).
 - Notes:
   - Repo: https://github.com/ShivSunder0006/SLM
   - Phase 3: HF parity is max |Δlogit| ≤ 4.1e-6 on the tiny variants and 6.3e-5 on the 100M (`benchmarks/results/phase3_hf_parity.json`). `transformers==5.27.1` is pinned in `[dev]` for Python 3.11+ (ADR-013).
   - Torch tests locally: use the Docker container `edgelm-dev` (python:3.11 with CPU torch, repo mounted at `/repo`, `PYTHONPATH=/repo/src`). From Git Bash, set `MSYS_NO_PATHCONV=1` first.
+  - Phase 2 passes in full: P2-AC1 holds, since a second full Kaggle run (`phase2_full_meta_run2.json`) matched the first byte for byte.
   - Phase 2 full run (Kaggle CPU): `benchmarks/results/phase2_full_meta.json` and `phase2_full_verify_report.json`; `docs/data_card.md` is rendered from them. Train has 535,447,840 tokens (2,714,881 docs); val 2,717,811; test 2,671,990. Doc length p99 = 559 tokens, above the 512 context, so Phase 4 packing must handle docs longer than the context. Train unigram entropy is 5.8305 nats, the pilot's sanity bound.
-  - P2-AC1: rerun the Kaggle notebook once more and compare its `meta.json` SHA-256s with `phase2_full_meta.json`.
   - Kaggle Dataset `edgelm-tinystories-v1` mounts at `/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out/` (ADR-012); `data.data_dir` in both training configs points there.
   - Data source pinned at `f54c09fd…` (ADR-007, CDLA-Sharing-1.0). `tokenizers` pinned below 1.0 (ADR-008).
   - Raw TinyStories files are in `data/raw/` locally (gitignored).
