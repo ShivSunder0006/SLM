@@ -5,7 +5,8 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
 **The plan is in `docs/EdgeLM-100M_ROADMAP.md`.** Work goes phase by phase, Phases 1–11. Before starting work, read the roadmap section for the current phase: Goal, Files, Coding-agent prompt and Acceptance criteria. Don't implement anything outside that phase.
 
 ## Current status
-- Phase: **6, Architecture ablations** (next; not started).
+- Phase: **6, Architecture ablations**. Code is done; waiting for the Kaggle GPU run (`notebooks/kaggle/02_ablations.ipynb`, code tag `ablations-v1`). P6-AC1 to AC5 are pending until its `abl_metrics.zip` and the quota-meter reading come back. Then run `experiments/ablations/analyze.py` on the metrics (README there), commit `benchmarks/results/ablations.json` + `docs/ablation_report.md`, and apply its `config_changes` to `configs/edgelm_100m.yaml` with an ADR entry per decision.
+  - ADR-018: instability checks count only steps after warmup (pre-registered: a raw 10×-median grad-norm test would flag the stable Phase 5 runs); context length stays 512 (val p95 378).
 - Last completed: **Phase 5, Pilot training**. P5-AC1 to AC6 pass on Kaggle 2× T4 (attempt 2, 2026-12-24): `benchmarks/results/phase5_pilot/`, `benchmarks/results/throughput_t4x2.json`, `experiments/scaling/pilot_report.md`. The user confirmed the samples. Quota went from 0:11 to 1:33, so attempt 2 cost 1.37 GPU-h (phase ≤ 1.55 of the 3.0 budget). `configs/edgelm_100m.yaml` has micro_bs 16, grad_accum 16, compile on (ADR-017).
 - Still open from earlier phases: none. P3-AC8 passed on the Kaggle T4 (pilot attempt 1).
 - Pilot attempt 1 (2026-12-24) stopped after about 1 min, most likely because the dataset was not attached: attempt 2 found it at the ADR-012 path.

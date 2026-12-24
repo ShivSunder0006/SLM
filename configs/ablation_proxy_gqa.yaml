@@ -1,0 +1,54 @@
+# Phase 6 ablation proxy, GQA: d384 L9 H6 KV2 ffn1024, tied, 17,308,800 params.
+# Same data order (seed 1234), tokens (150M) and schedule as the other proxies; only the
+# architecture differs. Roadmap Phase 6; see docs/decisions.md ADR-018.
+model:
+  vocab_size: 8192
+  d_model: 384
+  n_layers: 9
+  n_heads: 6
+  n_kv_heads: 2
+  ffn_dim: 1024
+  max_seq_len: 512
+  rope_theta: 10000.0
+  norm_eps: 1.0e-5
+  tie_embeddings: true
+  init_std: 0.02
+
+data:
+  data_dir: /kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out
+  seq_len: 512
+  train_file: train.bin
+  val_file: val.bin
+  test_file: test.bin
+  meta_file: meta.json
+
+train:
+  seed: 1234
+  micro_batch_size: 64
+  grad_accum_steps: 2  # 64 x 512 x 2 GPUs x 2 = 131,072 tokens per step
+  total_tokens: 150000000  # 1,144 steps
+  lr_peak: 1.0e-3
+  lr_min: 1.0e-4
+  warmup_steps: 100
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-8
+  grad_clip: 1.0
+  amp_dtype: fp16
+  compile: false
+  eval_every: 50
+  eval_batches: 16
+  ckpt_every: 400
+  keep_local_ckpts: 2
+  ckpt_dir: /kaggle/working/ckpt
+  hub_repo_id: null
+  max_session_hours: 8.6
+
+log:
+  wandb_project: edgelm
+  wandb_entity: null
+  run_name: abl-proxy-gqa
+  # every step, so spikes and grad norms are seen (log.* is excluded from config_hash)
+  log_every: 1
+  wandb_enabled: true

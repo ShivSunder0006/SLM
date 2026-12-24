@@ -391,3 +391,67 @@ summarizes them.
     (2,141,791,360 tokens) at both the sweep and the smoke throughput.
   - That disagrees with CLAUDE.md's "2–3 epochs". Phase 7 decides.
   - Smoke throughput fell 3.9% over 100 steps. Watch it in the first full session.
+
+---
+
+## ADR-018: Phase 6 ablation harness and the pre-registered rules (2026-12-24, Phase 6)
+
+Written before any Phase 6 run. Nothing here is a result.
+
+**Runs.** `notebooks/kaggle/02_ablations.ipynb` runs six runs one after another, each in its own
+`torchrun` process with its own run directory and W&B run:
+- the proxies `gqa`, `mha` and `untied`, 150M tokens each;
+- the 100M LR probes `lr3e-4`, `lr6e-4` and `lr1.2e-3`, 100 steps each.
+
+The harness works like this:
+- A failed run is recorded in `runs.json` (exit code, attempts, minutes), and the notebook moves
+  on. P6-AC1 allows failures if they are documented.
+- A proxy that runs out of memory is retried once from scratch with micro_bs 32 × grad_accum 4.
+  That keeps 131,072 tokens per step and the same global data order. The micro_bs 64 layout
+  is untested at L9 [ESTIMATE: about 10 GB per GPU, scaled from the pilot's 8.31 GB at L6].
+- Checkpoints are deleted after each run; only `metrics.jsonl` is kept. Nothing is uploaded, so
+  no HF token is needed.
+- Following the roadmap's configs, the proxies run eager (`compile: false`). The LR probes copy
+  `configs/edgelm_100m.yaml` as of Phase 5, so they use micro_bs 16, grad_accum 16 and compile on.
+- All runs log every step (`log_every: 1`), so the stability checks see every step.
+
+**Analysis.** `experiments/ablations/analyze.py` writes `benchmarks/results/ablations.json` and
+renders `docs/ablation_report.md` from that file alone. A test checks that every number in the
+report comes from the JSON.
+- Final val loss is the mean of the last 3 val evals. For the proxies these are the evals at
+  steps 1,050, 1,100 and 1,144, the last one from the final save.
+- FLOPs per token count the lm_head once whether tied or not. The embedding lookup does no
+  matmul, so tied and untied have the same FLOPs (roadmap). The Phase 5 sweep helper would count
+  an untied head twice.
+- The spike check uses an EMA with decay 0.98 (roadmap Phase 6 prompt). Phase 5's P5-AC2 used
+  α = 0.1, which is a different check.
+
+**Clarification of the instability rule, fixed now, before any run.** The roadmap marks a probe
+unstable on a loss spike over 0.5 nats above the EMA, a loss scale below 1, or a max grad norm
+above 10× its median. Applied over the whole run, the grad-norm test would flag healthy runs:
+- Phase 5 pilot (stable, `benchmarks/results/phase5_pilot/pilot_metrics.jsonl`): over steps 1–100
+  the max grad norm was 25.30, at step 22, against a median of 1.154 (21.9×). Over steps 31–100 the
+  ratio was 2.0×.
+- Phase 5 100M smoke test (stable, `smoke_metrics.jsonl`): grad norm 24.56 at step 10, then
+  0.34–1.20 through step 100.
+
+So all three signals are measured only over the steps after `warmup_steps` (31–100 for the
+probes, 101–1,144 for the proxies). Non-finite grad norms, from steps GradScaler skipped, are left
+out of the grad-norm ratio and counted on their own. The loss-scale test covers fp16 overflow. A
+non-finite training loss after warmup counts as unstable. The thresholds themselves are the
+roadmap's.
+
+**Decisions the rules can produce.**
+- MHA → `model.n_layers: 13`, `model.n_kv_heads: 12` (98,324,736 params).
+- Untied → `model.tie_embeddings: false`.
+- A new peak LR → `train.lr_peak`, with `train.lr_min` keeping the config's ratio of 0.1. The
+  ratio is my choice; the roadmap doesn't specify `lr_min` for this case.
+- A missing or incomplete run keeps that question's default and is reported as no evidence.
+- The LR probe tests GQA L15. If the attention decision switches to MHA L13, the LR result
+  carries over untested.
+
+**Context length.** It is not ablated. The val p95 document length is 378 tokens (train 369;
+`benchmarks/results/phase2_full_meta.json`), at most 512, so the roadmap rule keeps
+`max_seq_len: 512`. The optional 256-vs-512 stretch run is not scheduled.
+
+**Code pin.** The notebook clones the git tag `ablations-v1`.
