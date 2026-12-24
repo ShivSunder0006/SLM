@@ -3,16 +3,15 @@
 Rendered by `edgelm.data.stats.render_data_card` from `meta.json`. Don't edit the
 measured values by hand; re-run `scripts/prepare_data.py --data-card docs/data_card.md`.
 
-> **Not measured yet.** These values come from the full run in the Kaggle CPU
-> notebook (`notebooks/kaggle/00_data_prep_cpu.ipynb`).
-
 ## Source
 
 | Field | Value |
 |---|---|
 | Dataset | `roneneldan/TinyStories` (HF Hub) |
 | License | CDLA-Sharing-1.0 (HF dataset card) |
-| Revision | `see configs/data_tinystories.yaml` |
+| Revision | `f54c09fd23315a6f9c86f9dc80f725de7d8f9c64` |
+| `TinyStoriesV2-GPT4-train.txt` SHA-256 | `6418d412de72888f52b5142c761ac21a582f7d1166f0bfbdb5f03ccfdec90443` |
+| `TinyStoriesV2-GPT4-valid.txt` SHA-256 | `6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d` |
 
 Both files are pooled before splitting, because the official valid split overlaps train.
 
@@ -34,24 +33,23 @@ Both files are pooled before splitting, because the official valid split overlap
 
 | Stage | Stories |
 |---|---|
-| Raw stories parsed | [TO MEASURE] |
-| After dev subsample | [TO MEASURE] |
-| Dropped: shorter than min_chars (50) | [TO MEASURE] |
-| Dropped: longer than max_chars | [TO MEASURE] |
-| Dropped: disallowed characters | [TO MEASURE] |
-| Dropped: exact duplicates | [TO MEASURE] |
-| Dropped: contaminated eval stories | [TO MEASURE] |
-| Final stories | [TO MEASURE] |
+| Raw stories parsed | 2,745,125 |
+| Dropped: shorter than min_chars (50) | 15 |
+| Dropped: longer than max_chars | 2,743 |
+| Dropped: disallowed characters | 227 |
+| Dropped: exact duplicates | 0 |
+| Dropped: contaminated eval stories | 0 |
+| Final stories | 2,742,140 |
 
-max_chars (the `max_chars_quantile` character length): [TO MEASURE]
+max_chars (the `max_chars_quantile` character length): 3,319
 
 ## Splits
 
 | Split | Documents | Tokens | p50 | p90 | p95 | p99 |
 |---|---|---|---|---|---|---|
-| train | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] |
-| val | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] |
-| test | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] |
+| train | 2,714,881 | 535,447,840 | 176 | 266 | 369 | 559 |
+| val | 13,722 | 2,717,811 | 177 | 271 | 378 | 568 |
+| test | 13,537 | 2,671,990 | 177 | 264 | 365 | 569 |
 
 Token lengths are per document, BOS and EOS included.
 
@@ -59,37 +57,37 @@ Token lengths are per document, BOS and EOS included.
 
 | Statistic | Value |
 |---|---|
-| Vocabulary size | [TO MEASURE] |
-| Characters per token (train, BOS/EOS excluded) | [TO MEASURE] |
-| Unigram entropy of train tokens (nats) | [TO MEASURE] |
-| Tokenizer training stories (train only) | [TO MEASURE] |
-| `tokenizer.json` SHA-256 | `[TO MEASURE]` |
-| Round-trip check (val stories, mismatches) | [TO MEASURE] checked, [TO MEASURE] mismatches |
+| Vocabulary size | 8,192 |
+| Characters per token (train, BOS/EOS excluded) | 4.1019 |
+| Unigram entropy of train tokens (nats) | 5.8305 |
+| Tokenizer training stories (train only) | 677,376 |
+| `tokenizer.json` SHA-256 | `71c981addd874e3972c05e6f985b8c65bca061e5fd18387d00174ac9d747c12a` |
+| Round-trip check (val stories, mismatches) | 10,000 checked, 0 mismatches |
 
 ## Contamination (word 13-grams, train -> eval)
 
-TinyStories is formulaic, so high *partial* overlap is expected and descriptive. Stories
-at or above the threshold are dropped from val/test, never moved to train.
+Partial overlap is descriptive, not a defect: TinyStories is formulaic. Stories at or
+above the threshold are dropped from val/test, never moved to train.
 
 | Split | Eval stories | Flagged (dropped) | Mean coverage |
 |---|---|---|---|
-| val | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] |
-| test | [TO MEASURE] | [TO MEASURE] | [TO MEASURE] |
+| val | 13,722 | 0 | 0.0742 |
+| test | 13,537 | 0 | 0.0735 |
 
 Coverage histogram (val + test, before dropping):
 
 | Coverage | Stories |
 |---|---|
-| [0.0, 0.1) | [TO MEASURE] |
-| [0.1, 0.2) | [TO MEASURE] |
-| [0.2, 0.3) | [TO MEASURE] |
-| [0.3, 0.4) | [TO MEASURE] |
-| [0.4, 0.5) | [TO MEASURE] |
-| [0.5, 0.6) | [TO MEASURE] |
-| [0.6, 0.7) | [TO MEASURE] |
-| [0.7, 0.8) | [TO MEASURE] |
-| [0.8, 0.9) | [TO MEASURE] |
-| [0.9, 1.0] | [TO MEASURE] |
+| [0.0, 0.1) | 19,151 |
+| [0.1, 0.2) | 6,447 |
+| [0.2, 0.3) | 1,417 |
+| [0.3, 0.4) | 198 |
+| [0.4, 0.5) | 40 |
+| [0.5, 0.6) | 5 |
+| [0.6, 0.7) | 1 |
+| [0.7, 0.8) | 0 |
+| [0.8, 0.9) | 0 |
+| [0.9, 1.0] | 0 |
 
 ## Output files
 

@@ -1,0 +1,316 @@
+{
+  "charset_drop_top_chars": [
+    [
+      "U+00E9",
+      115
+    ],
+    [
+      "U+00F1",
+      29
+    ],
+    [
+      "U+00B4",
+      26
+    ],
+    [
+      "U+00E0",
+      6
+    ],
+    [
+      "U+00F3",
+      5
+    ],
+    [
+      "U+00ED",
+      5
+    ],
+    [
+      "U+00EF",
+      5
+    ],
+    [
+      "U+2028",
+      4
+    ],
+    [
+      "U+00E1",
+      4
+    ],
+    [
+      "U+00A3",
+      4
+    ],
+    [
+      "U+00AD",
+      4
+    ],
+    [
+      "U+00A1",
+      3
+    ],
+    [
+      "U+FF0C",
+      2
+    ],
+    [
+      "U+00A7",
+      2
+    ],
+    [
+      "U+0092",
+      2
+    ],
+    [
+      "U+00BF",
+      2
+    ],
+    [
+      "U+00E2",
+      2
+    ],
+    [
+      "U+20AC",
+      2
+    ],
+    [
+      "U+3002",
+      1
+    ],
+    [
+      "U+4E00",
+      1
+    ]
+  ],
+  "config": {
+    "contamination_threshold": 0.8,
+    "files": [
+      "TinyStoriesV2-GPT4-train.txt",
+      "TinyStoriesV2-GPT4-valid.txt"
+    ],
+    "hf_repo": "roneneldan/TinyStories",
+    "max_chars_quantile": 0.999,
+    "max_charset_drop_frac": 0.01,
+    "min_chars": 50,
+    "model_max_length": 512,
+    "ngram_n": 13,
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+    "shuffle_seed": 1234,
+    "test_frac": 0.005,
+    "tokenizer_min_frequency": 2,
+    "tokenizer_sample_frac": 0.25,
+    "val_frac": 0.005,
+    "vocab_size": 8192
+  },
+  "contamination": {
+    "all": {
+      "histogram": [
+        19151,
+        6447,
+        1417,
+        198,
+        40,
+        5,
+        1,
+        0,
+        0,
+        0
+      ],
+      "histogram_bin_edges": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "mean_coverage": 0.07384364793988585,
+      "n_eval": 27259,
+      "n_flagged": 0,
+      "threshold": 0.8
+    },
+    "test": {
+      "histogram": [
+        9559,
+        3172,
+        682,
+        98,
+        24,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "histogram_bin_edges": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "mean_coverage": 0.07349968383049307,
+      "n_eval": 13537,
+      "n_flagged": 0,
+      "threshold": 0.8
+    },
+    "val": {
+      "histogram": [
+        9592,
+        3275,
+        735,
+        100,
+        16,
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "histogram_bin_edges": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "mean_coverage": 0.07418297472525603,
+      "n_eval": 13722,
+      "n_flagged": 0,
+      "threshold": 0.8
+    }
+  },
+  "document_format": "[BOS] story [EOS]",
+  "dtype": "uint16",
+  "filter_counts": {
+    "drop_charset": 227,
+    "drop_contaminated": 0,
+    "drop_duplicate": 0,
+    "drop_long": 2743,
+    "drop_short": 15,
+    "final": 2742140,
+    "raw": 2745125
+  },
+  "format_version": 1,
+  "max_chars": 3319,
+  "roundtrip_check": {
+    "n_checked": 10000,
+    "n_mismatch": 0
+  },
+  "sample_frac": null,
+  "seeds": {
+    "shuffle_seed": 1234
+  },
+  "source": {
+    "files_sha256": {
+      "TinyStoriesV2-GPT4-train.txt": "6418d412de72888f52b5142c761ac21a582f7d1166f0bfbdb5f03ccfdec90443",
+      "TinyStoriesV2-GPT4-valid.txt": "6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d"
+    },
+    "hf_repo": "roneneldan/TinyStories",
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64"
+  },
+  "special_tokens": {
+    "bos": {
+      "id": 0,
+      "token": "<|bos|>"
+    },
+    "eos": {
+      "id": 1,
+      "token": "<|eos|>"
+    },
+    "pad": {
+      "id": 2,
+      "token": "<|pad|>"
+    }
+  },
+  "splits": {
+    "test": {
+      "file": "test.bin",
+      "n_chars": 10844211,
+      "n_docs": 13537,
+      "n_tokens": 2671990,
+      "offsets_file": "test_doc_offsets.npy",
+      "offsets_sha256": "cdc8ff24c181da98ad0e42df17dcf630277af2f81080d709e957a6ccee68f3c4",
+      "order": "sorted by story key",
+      "sha256": "fa664812bb89a20a00704f226f057a26199c43c6121e9ead5753a8c322765686"
+    },
+    "train": {
+      "file": "train.bin",
+      "n_chars": 2174106252,
+      "n_docs": 2714881,
+      "n_tokens": 535447840,
+      "offsets_file": "train_doc_offsets.npy",
+      "offsets_sha256": "128eff87ea0a27c3ec06be38273578a3da00731a6cd9666e369f3e4b20519627",
+      "order": "shuffled(np.random.default_rng(1234))",
+      "sha256": "f31adc7d77f315bb782f4e00a16fdbb7200e50caa37bf461f7f536231b5dee42"
+    },
+    "val": {
+      "file": "val.bin",
+      "n_chars": 11032498,
+      "n_docs": 13722,
+      "n_tokens": 2717811,
+      "offsets_file": "val_doc_offsets.npy",
+      "offsets_sha256": "0ddf00f15bdb237af24aead0ed6f50e1fc26945ed334cb5aea15a021ba058d62",
+      "order": "sorted by story key",
+      "sha256": "b4c8e84b8b6f2612dfb33552bf0a4abab35ce02fa6f1ff8c5251b1a7189cf324"
+    }
+  },
+  "stats": {
+    "chars_per_token": 4.10194735282218,
+    "length_percentiles": {
+      "test": {
+        "p50": 177,
+        "p90": 264,
+        "p95": 365,
+        "p99": 569
+      },
+      "train": {
+        "p50": 176,
+        "p90": 266,
+        "p95": 369,
+        "p99": 559
+      },
+      "val": {
+        "p50": 177,
+        "p90": 271,
+        "p95": 378,
+        "p99": 568
+      }
+    },
+    "train_unigram_entropy_nats": 5.830521634732865
+  },
+  "test_txt": {
+    "file": "test.txt",
+    "n_docs": 13537,
+    "sha256": "61e2e69bab4085e8b18d71b05f35a641ac0f0d91cfe40bbed0bb5ece3cfdb248"
+  },
+  "tokenizer": {
+    "dir": "tokenizer",
+    "files_sha256": {
+      "special_tokens_map.json": "622416ea7a870fd29173724ded966edde73440e2abe3900be72394080e31e9a7",
+      "tokenizer.json": "71c981addd874e3972c05e6f985b8c65bca061e5fd18387d00174ac9d747c12a",
+      "tokenizer_config.json": "80f6548f232e0117bed8ecc3b43b1f85668ac428fe97172a3a46eb6cb9d365ca"
+    },
+    "n_training_stories": 677376,
+    "sample_rule": "train stories with int(key[8:16],16) % 10000 < 0.25 * 10000, in key order",
+    "sha256": "71c981addd874e3972c05e6f985b8c65bca061e5fd18387d00174ac9d747c12a",
+    "source": "train split only"
+  },
+  "vocab_size": 8192
+}
