@@ -1,0 +1,5 @@
+[analyze] attention: gqa (evidence: True)
+[analyze] embeddings: tied (evidence: True)
+[analyze] lr: 0.0006 (evidence: True)
+[analyze] config changes: none
+[analyze] wrote /kaggle/working/results/ablations.json and /kaggle/working/results/ablation_report.md

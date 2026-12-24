@@ -1,0 +1,56 @@
+[edgelm] config=configs/ablation_lrprobe_100m.yaml config_hash=4aefa745f7b1da562e99195b36abec9260bbeff7b67f7558df7a19a7a5d4fc74
+NCCL version 2.32.3+cuda12.9
+
+[2026-12-24 17:51:06] 51d0c60b5515:867:867 [0] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_socket requires GDRCopy; and GDR Copy is not available
+
+[2026-12-24 17:51:06] 51d0c60b5515:868:868 [1] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_socket requires GDRCopy; and GDR Copy is not available
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: shivsunder46 (shivsunder46-na) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /kaggle/working/abl/lr6e-4/wandb/run-20261224_175108-622perjq
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run abl-lr6e-4
+wandb: ⭐️ View project at https://wandb.ai/shivsunder46-na/edgelm
+wandb: 🚀 View run at https://wandb.ai/shivsunder46-na/edgelm/runs/622perjq
+[edgelm] config_hash=4aefa745f7b1 world=2 step=0/100 tokens/step=262144 resume=fresh
+[rank0]:W1224 17:51:10.368000 867 torch/_logging/_internal.py:1279] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+[rank1]:W1224 17:51:10.452000 868 torch/_logging/_internal.py:1279] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[edgelm] stopped (done) at step 100/100
+wandb: updating run metadata
+wandb: uploading history steps 100-100, summary, console lines 6-6
+wandb: 
+wandb: Run history:
+wandb:   ckpt_save_s ▁
+wandb:         epoch ▁▁▁▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▄▅▅▅▅▆▆▆▆▆▆▇▇▇▇▇▇▇▇▇██
+wandb:     grad_norm █▂▃▂▂▄▃▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:          loss █▇▆▆▅▅▅▄▃▃▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:    loss_scale ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:            lr ▁▁▂▂▃▃▄▄▅▅▆▆███▇▇▇▇▆▆▆▆▆▆▅▅▄▄▄▃▃▃▃▂▂▂▂▁▁
+wandb:    max_mem_gb ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:           mfu ▁▇▇████████████████████████▇▇▇██████████
+wandb:      n_params ▁
+wandb: skipped_steps ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:            +7 ...
+wandb: 
+wandb: Run summary:
+wandb: ckpt_save_s 4.53924
+wandb:       epoch 0.04896
+wandb:   grad_norm 0.32441
+wandb:     is_best True
+wandb:        loss 2.85923
+wandb:  loss_scale 65536
+wandb:          lr 6e-05
+wandb:  max_mem_gb 6.0737
+wandb:         mfu 0.22183
+wandb:    n_params 100687104
+wandb:          +9 ...
+wandb: 
+wandb: 🚀 View run abl-lr6e-4 at: https://wandb.ai/shivsunder46-na/edgelm/runs/622perjq
+wandb: ⭐️ View project at: https://wandb.ai/shivsunder46-na/edgelm
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /kaggle/working/abl/lr6e-4/wandb/run-20261224_175108-622perjq/logs
+[edgelm] summary {"stop_reason": "done", "step": 100, "total_steps": 100, "tokens_seen": 26214400, "steps_this_session": 100, "skipped_steps": 0, "best_val": 2.8818826898932457, "last_ckpt": "/kaggle/working/abl/lr6e-4/step_100", "resumed_from": null, "hub_errors": []}

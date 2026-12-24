@@ -1,0 +1,59 @@
+[edgelm] config=configs/ablation_proxy_mha.yaml config_hash=9e838a64dafe42d248adbd01eebb7b40c0be2d8126f520a6099f9398462c8b7b
+NCCL version 2.32.3+cuda12.9
+
+[2026-12-24 16:52:28] 51d0c60b5515:198:198 [0] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_socket requires GDRCopy; and GDR Copy is not available
+
+[2026-12-24 16:52:28] 51d0c60b5515:199:199 [1] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_socket requires GDRCopy; and GDR Copy is not available
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: shivsunder46 (shivsunder46-na) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run 6pdybkcg
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /kaggle/working/abl/mha/wandb/run-20261224_165229-6pdybkcg
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run abl-mha
+wandb: ⭐️ View project at https://wandb.ai/shivsunder46-na/edgelm
+wandb: 🚀 View run at https://wandb.ai/shivsunder46-na/edgelm/runs/6pdybkcg
+[edgelm] config_hash=9e838a64dafe world=2 step=0/1144 tokens/step=131072 resume=fresh
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[edgelm] stopped (done) at step 1144/1144
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:   ckpt_save_s █▃▁
+wandb:         epoch ▁▁▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▅▅▅▅▅▆▆▆▆▇▇▇▇▇▇▇▇▇█████
+wandb:     grad_norm █▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:          loss █▆▄▄▃▃▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:    loss_scale ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:            lr ▂▂▅▆██████▇▇▇▇▇▆▆▆▅▅▄▄▃▃▃▃▂▂▂▂▂▂▂▁▁▁▁▁▁▁
+wandb:    max_mem_gb ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁████████████████████████
+wandb:           mfu ▁▃▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▆█▇▇▆▇▇▇█▇▇▇▇▇▇▇▇▇
+wandb:      n_params ▁
+wandb: skipped_steps ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:            +7 ...
+wandb: 
+wandb: Run summary:
+wandb: ckpt_save_s 0.82509
+wandb:       epoch 0.28005
+wandb:   grad_norm 0.29118
+wandb:     is_best True
+wandb:        loss 1.44366
+wandb:  loss_scale 65536
+wandb:          lr 0.0001
+wandb:  max_mem_gb 9.86392
+wandb:         mfu 0.10917
+wandb:    n_params 17308032
+wandb:          +9 ...
+wandb: 
+wandb: 🚀 View run abl-mha at: https://wandb.ai/shivsunder46-na/edgelm/runs/6pdybkcg
+wandb: ⭐️ View project at: https://wandb.ai/shivsunder46-na/edgelm
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /kaggle/working/abl/mha/wandb/run-20261224_165229-6pdybkcg/logs
+[edgelm] summary {"stop_reason": "done", "step": 1144, "total_steps": 1144, "tokens_seen": 149946368, "steps_this_session": 1144, "skipped_steps": 0, "best_val": 1.4446751587092876, "last_ckpt": "/kaggle/working/abl/mha/step_1144", "resumed_from": null, "hub_errors": []}

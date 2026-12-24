@@ -455,3 +455,46 @@ roadmap's.
 `max_seq_len: 512`. The optional 256-vs-512 stretch run is not scheduled.
 
 **Code pin.** The notebook clones the git tag `ablations-v1`.
+
+## ADR-019: Phase 6 results keep GQA, tied embeddings and peak LR 6e-4 (2026-12-24, Phase 6)
+
+Kaggle 2× T4 run of `notebooks/kaggle/02_ablations.ipynb` at tag `ablations-v1` (`31b16cf`). All
+six runs finished on the first attempt, with no OOM retry (`benchmarks/results/phase6_ablations/runs.json`).
+The numbers below come from `benchmarks/results/ablations.json`; the full tables are in
+`docs/ablation_report.md`. The rules are the pre-registered ones in ADR-018. Every decision uses the
+val split, and each config has one seed.
+
+**Decision 1: attention stays GQA (L15, KV4).** The GQA proxy's final val loss was 1.4449 and the
+MHA proxy's 1.4498. The MHA advantage is −0.0049 nats against a threshold of 0.0200, so there is
+no detectable difference, and the rule keeps GQA. GQA also keeps the smaller KV cache on the
+phone. The proxies' parameter counts differ by 0.004% and their FLOPs per token by 1.9%. Both
+trained 149,946,368 tokens.
+
+**Decision 2: embeddings stay tied.** The untied proxy reached 1.4537. The untied advantage is
+−0.0088 nats against a threshold of 0.0300, so there is no detectable difference. Tied is also
+6,291,456 parameters smaller in the full model. At proxy scale the embedding is 18.2% of the
+parameters, but in the full model it is 6.2%.
+
+**Decision 3: peak LR stays 6e-4.** All three 100M probes were stable after warmup by the ADR-018
+rules (no spike above 0.5 nats over the EMA, minimum loss scale 65,536, no non-finite loss).
+- **6e-4:** final val 3.2127 (mean of the last 3 val evals).
+- **3e-4:** 3.3255.
+- **1.2e-3:** 3.8310. It is worse than 6e-4, so the 1e-3 option is not taken.
+
+The 1.2e-3 probe came closest to the grad-norm limit: max 5.1206 against a median of 0.5619
+after warmup, about 9.1× against the 10× limit. During warmup, its train loss jumped back to
+about 8.9 nats at step 10 (`experiments/ablations/plots/lr_probes_loss.png`). The rules exclude
+warmup, and the decision would be the same either way.
+
+**Context length stays 512.** It was not ablated (ADR-018): the val p95 document length is 378.
+
+**Config.** `analyze.py` reports `config_changes: none`. `configs/edgelm_100m.yaml` already has
+n_layers 15, n_kv_heads 4, tie_embeddings true, lr_peak 6.0e-4 and max_seq_len 512, so it is not
+edited. P6-AC4 is met by these values together with this entry.
+
+**Reproducibility.** `analyze.py`, re-run locally (Python 3.10) on the copied metrics, gave the
+same decisions and the same JSON as the Kaggle run (Python 3.13). The only differences were in
+the last digit of the float `mean_tok_per_s` and in the relative plot paths.
+
+**Cost.** Kaggle reported a runtime of 1 h 45 m 28 s (1.758 h), and `session.json` 1.753 h. T4 ×2
+is not billed per GPU (ADR-006), so this is within the 4.0 GPU-h Phase 6 budget.

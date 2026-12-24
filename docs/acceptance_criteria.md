@@ -71,11 +71,11 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P6-AC1 | 6 | All six runs complete, or failures are documented, within 4.0 GPU-h. | pending |
-| P6-AC2 | 6 | The GQA and MHA parameter counts match within 0.01%, and the token budgets are identical. | pending |
-| P6-AC3 | 6 | `ablations.json` contains every metric and the three decisions, and `docs/ablation_report.md` is rendered only from that JSON. | pending |
-| P6-AC4 | 6 | The final `edgelm_100m.yaml` reflects the decisions, and `decisions.md` has an entry for each. | pending |
-| P6-AC5 | 6 | No test-set data is used anywhere. | pending |
+| P6-AC1 | 6 | All six runs complete, or failures are documented, within 4.0 GPU-h. | pass (Kaggle 2×T4, 2026-12-24: 6/6 runs done on the first attempt, no OOM; runtime 1 h 45 m 28 s per Kaggle, `session.json` 1.753 h; `benchmarks/results/phase6_ablations/runs.json`) |
+| P6-AC2 | 6 | The GQA and MHA parameter counts match within 0.01%, and the token budgets are identical. | pass (17,308,800 vs 17,308,032, 0.004%; both trained 149,946,368 tokens with the same seed and tokens per step; `benchmarks/results/ablations.json` `matched`) |
+| P6-AC3 | 6 | `ablations.json` contains every metric and the three decisions, and `docs/ablation_report.md` is rendered only from that JSON. | pass (`analyze.py` renders the report from the JSON re-read from disk; `test_report_numbers_from_json`; a local re-run reproduced the Kaggle JSON) |
+| P6-AC4 | 6 | The final `edgelm_100m.yaml` reflects the decisions, and `decisions.md` has an entry for each. | pass (GQA, tied, LR 6e-4, ctx 512 all kept, so `config_changes: none` and the config is unchanged; ADR-019 has one entry per decision) |
+| P6-AC5 | 6 | No test-set data is used anywhere. | pass (training and every decision use train/val only; `analyze.py` and the run cells never open the test split, which a test checks. The notebook's shard-integrity check, cell 4, hashed test.bin and checked its counts, BOS/EOS and token range, which is an integrity check, not an evaluation, as in Phases 2 and 5) |
 
 ## Phase 7: Full pretraining
 

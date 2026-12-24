@@ -1,0 +1,86 @@
+{
+  "gqa": {
+    "config": "configs/ablation_proxy_gqa.yaml",
+    "returncode": 0,
+    "attempts": [
+      {
+        "overrides": [],
+        "returncode": 0,
+        "oom": false,
+        "minutes": 23.73
+      }
+    ],
+    "session_hours_at_end": 0.411
+  },
+  "mha": {
+    "config": "configs/ablation_proxy_mha.yaml",
+    "returncode": 0,
+    "attempts": [
+      {
+        "overrides": [],
+        "returncode": 0,
+        "oom": false,
+        "minutes": 23.02
+      }
+    ],
+    "session_hours_at_end": 0.795
+  },
+  "untied": {
+    "config": "configs/ablation_proxy_untied.yaml",
+    "returncode": 0,
+    "attempts": [
+      {
+        "overrides": [],
+        "returncode": 0,
+        "oom": false,
+        "minutes": 23.87
+      }
+    ],
+    "session_hours_at_end": 1.192
+  },
+  "lr3e-4": {
+    "config": "configs/ablation_lrprobe_100m.yaml",
+    "returncode": 0,
+    "attempts": [
+      {
+        "overrides": [
+          "train.lr_peak=3.0e-4"
+        ],
+        "returncode": 0,
+        "oom": false,
+        "minutes": 11.73
+      }
+    ],
+    "session_hours_at_end": 1.388
+  },
+  "lr6e-4": {
+    "config": "configs/ablation_lrprobe_100m.yaml",
+    "returncode": 0,
+    "attempts": [
+      {
+        "overrides": [
+          "train.lr_peak=6.0e-4"
+        ],
+        "returncode": 0,
+        "oom": false,
+        "minutes": 10.99
+      }
+    ],
+    "session_hours_at_end": 1.571
+  },
+  "lr1.2e-3": {
+    "config": "configs/ablation_lrprobe_100m.yaml",
+    "returncode": 0,
+    "attempts": [
+      {
+        "overrides": [
+          "train.lr_peak=1.2e-3"
+        ],
+        "returncode": 0,
+        "oom": false,
+        "minutes": 10.87
+      }
+    ],
+    "session_hours_at_end": 1.752
+  }
+}
