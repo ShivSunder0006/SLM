@@ -1,0 +1,69 @@
+{
+  "phase": 4,
+  "date": "2026-12-24",
+  "note": "CPU-only verification of the training engine. No GPU was used; tok/s figures from CPU smoke runs are not throughput measurements and are deliberately omitted.",
+  "environment": {
+    "ci_reproduction": "clean python:3.11 container, pip install torch (CPU index) + pip install -e .[dev], as .github/workflows/ci.yml",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "huggingface_hub": "2.8.0",
+    "wandb": "0.32.0",
+    "cpus": 16
+  },
+  "ci_suite": {
+    "command": "pytest -m \"not gpu and not llamacpp and not slow\" -q",
+    "passed": 216,
+    "deselected": 2,
+    "failed": 0,
+    "wall_seconds": 44.78,
+    "ci_budget_seconds": 300
+  },
+  "windows_venv_suite": {
+    "python": "3.10.0",
+    "passed": 119,
+    "skipped": 21,
+    "skip_reason": "torch cannot load on the dev machine (Application Control policy)"
+  },
+  "overfit_one_batch": {
+    "test": "tests/test_overfit.py",
+    "model": "d64 L2 H4 KV2 ffn128, vocab 512",
+    "batch": "4 x 32 tokens, FP32 CPU",
+    "initial_loss": 6.2288,
+    "first_step_below_0_05": 28,
+    "loss_at_that_step": 0.0398,
+    "final_loss_step_300": 3e-05,
+    "criterion": "loss < 0.05 within 300 steps"
+  },
+  "resume_equivalence": {
+    "test": "tests/test_resume_equivalence.py",
+    "world_size": 2,
+    "grad_accum_steps": 3,
+    "straight_steps": 12,
+    "split_at_step": 6,
+    "crosses_epoch_boundary": true,
+    "result": "torch.equal on every parameter and optimizer tensor; identical per-step losses and data state"
+  },
+  "grad_accum_equivalence": {
+    "test": "tests/test_grad_accum.py",
+    "compare": "accum 4 x micro 2 vs accum 1 x micro 8",
+    "tolerance": 1e-06,
+    "result": "pass"
+  },
+  "mutation_checks": {
+    "description": "each deliberate bug below made the named test fail",
+    "skip_optimizer_restore": "tests/test_resume_equivalence.py failed",
+    "data_cursor_saved_one_block_early": "tests/test_resume_equivalence.py failed",
+    "no_ddp_wrapper": "tests/test_ddp_cpu.py failed",
+    "no_sync_on_every_micro_step": "tests/test_ddp_cpu.py failed"
+  },
+  "definition_of_done_run": {
+    "command": "torchrun --standalone --nproc_per_node=2 scripts/train.py --config configs/pilot_10m.yaml --override train.total_tokens=262144 (+ micro 4, seq_len 128, amp fp32, warmup 10, eval/ckpt every 64) --device cpu --no-wandb",
+    "data": "tests/fixtures/make_tiny_shards.py, vocab 8192, 400 train docs (26,295 tokens)",
+    "backend": "gloo, 2 ranks",
+    "session_1": {"stop_reason": "stop_after_steps", "step": 100, "exit_code": 0},
+    "session_2": {"resumed_from": "step_100", "stop_reason": "done", "step": 256, "total_steps": 256, "exit_code": 0},
+    "verify_checkpoint": "ok (step_256, all COMPLETE hashes match, config hash reproduces, weights load and are finite)",
+    "local_checkpoints_kept": ["step_128", "step_192", "step_256"],
+    "kept_note": "keep_local_ckpts=2 plus the best-val checkpoint (step_128); val loss rises later because the synthetic tokens are random"
+  }
+}

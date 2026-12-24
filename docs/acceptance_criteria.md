@@ -45,16 +45,16 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P4-AC1 | 4 | Two-rank gloo DDP keeps parameters identical across ranks at every step. | pending |
-| P4-AC2 | 4 | Resume equivalence is bit-exact on CPU, including grad accumulation 3 and world size 2. | pending |
-| P4-AC3 | 4 | The loader has no repeats within an epoch, full coverage, and a state round trip that continues identically. | pending |
-| P4-AC4 | 4 | LR endpoints and monotonicity hold. | pending |
-| P4-AC5 | 4 | Grad-accumulation equivalence holds to ≤ 1e-6. | pending |
-| P4-AC6 | 4 | Checkpoints are atomic, and incomplete directories are never selected. | pending |
-| P4-AC7 | 4 | A graceful stop happens at the same step on all ranks, the upload is joined, and the exit code is 0. | pending |
-| P4-AC8 | 4 | A config-hash mismatch on resume is a hard error. | pending |
-| P4-AC9 | 4 | CPU overfit-one-batch reaches loss < 0.05 within 300 steps. | pending |
-| P4-AC10 | 4 | Every required metric key is present in `metrics.jsonl`. | pending |
+| P4-AC1 | 4 | Two-rank gloo DDP keeps parameters identical across ranks at every step. | pass: `tests/test_ddp_cpu.py::test_two_rank_params_identical_after_steps`. Two spawned gloo ranks, grad accum 2, 20 steps; the SHA-256 of all parameters matches on both ranks after every step. |
+| P4-AC2 | 4 | Resume equivalence is bit-exact on CPU, including grad accumulation 3 and world size 2. | pass: `tests/test_resume_equivalence.py`. World size 2, grad accum 3, FP32, deterministic algorithms. Running 12 steps straight equals running 6 steps, then a new process group resuming for 6 more (crossing an epoch boundary): `torch.equal` on every parameter and optimizer tensor, identical loss lists and data state. |
+| P4-AC3 | 4 | The loader has no repeats within an epoch, full coverage, and a state round trip that continues identically. | pass: `tests/test_loader.py` (no repeats across ranks, coverage of every full block, state round trip across an epoch boundary, epoch rollover, x/y shift). |
+| P4-AC4 | 4 | LR endpoints and monotonicity hold. | pass: `tests/test_lr_schedule.py` (warmup endpoints, cosine midpoint, `lr_min` at and after `total_steps`, monotone warmup and decay). |
+| P4-AC5 | 4 | Grad-accumulation equivalence holds to ≤ 1e-6. | pass: `tests/test_grad_accum.py`. Accum 4 × micro 2 vs accum 1 × micro 8: same 8 chunks, loss and every gradient within 1e-6 (FP32). |
+| P4-AC6 | 4 | Checkpoints are atomic, and incomplete directories are never selected. | pass: `tests/test_checkpoint.py::test_atomic_save_ignores_tmp`. A crash before `COMPLETE`, and a crash while writing `step_N.tmp`, both leave the previous checkpoint as latest; leftovers are pruned. `test_prune_keeps_n` covers pruning. |
+| P4-AC7 | 4 | A graceful stop happens at the same step on all ranks, the upload is joined, and the exit code is 0. | pass: `tests/test_ddp_cpu.py::test_graceful_stop_same_step_all_ranks` (rank 0 requests a stop and both ranks stop at step 7; `step_7` is saved, then submitted, then `wait()` joins it). `tests/test_train_cli.py`: `torchrun --nproc_per_node=2 scripts/train.py` exits 0 after a stop and after a resume. |
+| P4-AC8 | 4 | A config-hash mismatch on resume is a hard error. | pass: `tests/test_checkpoint.py::test_config_hash_mismatch_raises` and `tests/test_trainer.py::test_resume_config_hash_mismatch_is_hard_error` (`ConfigMismatchError`; with `--allow-config-change` it resumes and logs the change). World-size and data-hash changes are also hard errors. |
+| P4-AC9 | 4 | CPU overfit-one-batch reaches loss < 0.05 within 300 steps. | pass: `tests/test_overfit.py`. Loss went from 6.23 to below 0.05 at step 28 of 300 (`benchmarks/results/phase4_cpu_tests.json`). |
+| P4-AC10 | 4 | Every required metric key is present in `metrics.jsonl`. | pass: `tests/test_trainer.py::test_metrics_jsonl_has_required_keys` checks all 11 keys (loss, lr, grad_norm, loss_scale, skipped_steps, tokens_seen, tok_per_s, step_time_s, mfu, max_mem_gb, epoch) on every logged step, plus val_loss. |
 
 ## Phase 5: Pilot training
 

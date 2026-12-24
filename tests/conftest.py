@@ -99,3 +99,19 @@ def write_cfg(tmp_path: Path) -> Callable[[dict[str, Any]], Path]:
         return path
 
     return _write
+
+
+@pytest.fixture
+def tiny_data(tmp_path: Path) -> Path:
+    """Synthetic uint16 shards (vocab 512) in the Phase 2 layout, for the training tests."""
+    from fixtures.make_tiny_shards import make_tiny_shards
+
+    out = tmp_path / "data"
+    make_tiny_shards(out, vocab_size=512, n_train_docs=60, n_val_docs=20, seed=0)
+    return out
+
+
+@pytest.fixture(autouse=True)
+def _wandb_disabled(monkeypatch: pytest.MonkeyPatch) -> None:
+    """W&B never starts in tests (it would try the network)."""
+    monkeypatch.setenv("WANDB_MODE", "disabled")

@@ -253,3 +253,62 @@ transformers >= 5.21 requires Python 3.11.
   same as HF `generate`).
 - **Local torch:** torch can't load on the Windows dev machine (Application Control policy). Torch
   tests run in CI and in a local `python:3.11` Docker container with CPU torch.
+
+## ADR-015: Phase 4 training-engine design notes (2026-12-24, Phase 4)
+
+- **Data stream.** Chunks of `seq_len + 1` tokens are cut from the whole shard, so they cross
+  document boundaries and long documents (p99 559 tokens > 512 context) are split, never truncated.
+  Each epoch's permutation is truncated to whole `world × micro` blocks; the dropped remainder (fewer
+  than one block) is a different set of chunks each epoch. The cursor is global and identical on
+  every rank, so rank 0 saves it.
+- **Checkpoints.**
+  - `step_<N>` (unpadded). `COMPLETE` is written last and lists the SHA-256 of every other file;
+    `verify_checkpoint.py` re-checks them.
+  - Each checkpoint carries a copy of `metrics.jsonl`, so a Hub download brings the metrics with it.
+  - Re-saving an existing complete step is a no-op.
+- **Best checkpoint.** Every checkpoint runs an eval first (if none ran at that step), so every
+  checkpoint has a val loss. The best one is protected from local pruning, so up to
+  `keep_local_ckpts + 1` stay on disk. On the Hub its weights, config and meta are also copied to
+  `ckpt/best/`, which pruning never touches.
+- **Resume guards.** These are hard errors unless `--allow-config-change` is given; with the flag
+  the change is logged in the `start` event:
+  - a config-hash change
+  - a world-size change (it changes `tokens_per_step`, and with it the LR schedule)
+  - a change in the data `meta.json` SHA-256
+
+  `--resume none` refuses a checkpoint dir that already holds checkpoints. A Hub error other than
+  "repo or folder not found" propagates, so a network failure can never silently turn a resume
+  into a fresh start.
+- **Rank agreement.** Rank 0 makes these decisions and broadcasts them:
+  - the stop decision, every step
+  - the resume path, including any error, so other ranks don't hang
+  - whether a checkpoint already exists
+
+  Log, eval and checkpoint run on fixed step multiples, so all ranks issue the same collectives.
+- **Metrics.** `metrics.jsonl` is the source of truth. On resume, records after the resumed step are
+  dropped, because those steps are re-run. W&B resumes with `id` and `resume="allow"`; it may drop
+  re-logged steps, which is harmless because the JSONL is complete. Without `WANDB_API_KEY`, W&B
+  runs offline instead of prompting, so a missing secret can't hang a Kaggle job.
+- **Precision.** `amp_dtype: fp16` on a CPU device falls back to FP32 with a warning, because
+  autocast FP16 and GradScaler need CUDA. All CPU tests run in FP32.
+- **Metric definitions.**
+  - MFU = `tok/s × (6N + 12·L·d·T) / (world × 65e12)`, where 65 TFLOPS is the T4 dense FP16 peak.
+  - `tok_per_s` and `step_time_s` cover training steps only (eval and checkpoint time excluded).
+  - `max_mem_gb` is `torch.cuda.max_memory_allocated / 1e9`, and 0 on CPU.
+- **Session timer.** `max_session_hours` counts from the `Trainer`'s construction, not from the
+  start of the Kaggle session, so leave headroom for setup cells. SIGTERM/SIGINT set a flag, and
+  the run stops at the next step boundary. Under an external kill this is best effort, because
+  torchrun may SIGKILL workers after its own grace period; the time limit is the main mechanism.
+- **CLI additions beyond the roadmap interface.** `--stop-after-steps N` (graceful stop after N steps
+  this session, for the Phase 5 kill/resume check) and `--device {cuda,cpu}`.
+- **DDP buffers.** The RoPE tables are identical constants, so the per-forward buffer broadcast is
+  turned off. torch 2.16 renamed `broadcast_buffers` to `forward_sync_buffers`, and Kaggle's torch
+  2.11 is older, so the kwarg is feature-detected.
+- **Tests.** Multi-process tests use `torch.multiprocessing.spawn` with a `file://` rendezvous, and
+  each run gets a new process group. They are skipped on Windows (no torch locally); they run in CI
+  and in the `edgelm-dev` container. The tests were mutation-checked: each of these mutations makes
+  the resume or DDP tests fail.
+  - skipping the optimizer restore
+  - saving the data cursor one block early
+  - removing the DDP wrapper
+  - applying `no_sync` to every micro-step

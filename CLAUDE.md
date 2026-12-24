@@ -5,10 +5,12 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
 **The plan is in `docs/EdgeLM-100M_ROADMAP.md`.** Work goes phase by phase, Phases 1–11. Before starting work, read the roadmap section for the current phase: Goal, Files, Coding-agent prompt and Acceptance criteria. Don't implement anything outside that phase.
 
 ## Current status
-- Phase: **4, Training engine (not started)**
-- Last completed: **Phase 3, Model implementation**. P3-AC1 to AC7 pass; P3-AC8 (`@gpu` FP16 autocast test) runs in Phase 5.
+- Phase: **5, Pilot training (not started)**. This is the first phase that uses the GPU.
+- Last completed: **Phase 4, Training engine**. P4-AC1 to AC10 pass on CPU (`benchmarks/results/phase4_cpu_tests.json`).
+- Still open from earlier phases: P3-AC8 (`@gpu` FP16 autocast test), which runs in Phase 5.
 - Notes:
   - Repo: https://github.com/ShivSunder0006/SLM
+  - Phase 4: the trainer is `scripts/train.py` (`--resume auto`, `--stop-after-steps`, `--no-wandb`); ADR-015 has the design notes. CPU smoke: `tests/fixtures/make_tiny_shards.py` + torchrun with gloo. Checkpoints are `ckpt_dir/step_N/` with a `COMPLETE` marker; `metrics.jsonl` is the source of truth. A config-hash, world-size or data change on resume is a hard error unless `--allow-config-change` is given. `max_session_hours` counts from Trainer start.
   - Phase 3: HF parity is max |Δlogit| ≤ 4.1e-6 on the tiny variants and 6.3e-5 on the 100M (`benchmarks/results/phase3_hf_parity.json`). `transformers==5.27.1` is pinned in `[dev]` for Python 3.11+ (ADR-013).
   - Torch tests locally: use the Docker container `edgelm-dev` (python:3.11 with CPU torch, repo mounted at `/repo`, `PYTHONPATH=/repo/src`). From Git Bash, set `MSYS_NO_PATHCONV=1` first.
   - Phase 2 passes in full: P2-AC1 holds, since a second full Kaggle run (`phase2_full_meta_run2.json`) matched the first byte for byte.
