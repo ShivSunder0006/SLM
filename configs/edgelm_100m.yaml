@@ -25,7 +25,7 @@ train:
   seed: 1234
   micro_batch_size: 16  # Phase 5 sweep: fastest world-2 point within 13.5 GB (ADR-017)
   grad_accum_steps: 16  # 16 x 512 x 2 GPUs x 16 = 262,144 tokens per step
-  total_tokens: 1000000000  # placeholder; finalized in Phase 7 from measured pilot throughput
+  total_tokens: 2141716480  # Phase 7: min(4 epochs, 0.85 x tok/s x 16.5 h), scripts/compute_token_budget.py (ADR-020)
   lr_peak: 6.0e-4
   lr_min: 6.0e-5
   warmup_steps: 200
@@ -48,5 +48,5 @@ log:
   wandb_project: edgelm
   wandb_entity: null
   run_name: edgelm-100m
-  log_every: 10
+  log_every: 1  # Phase 7: every step, for the guard and spike checks (ADR-020; not in the config hash)
   wandb_enabled: true

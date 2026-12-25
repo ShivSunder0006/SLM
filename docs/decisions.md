@@ -498,3 +498,101 @@ the last digit of the float `mean_tok_per_s` and in the relative plot paths.
 
 **Cost.** Kaggle reported a runtime of 1 h 45 m 28 s (1.758 h), and `session.json` 1.753 h. T4 ×2
 is not billed per GPU (ADR-006), so this is within the 4.0 GPU-h Phase 6 budget.
+
+## ADR-020: Phase 7 token budget, frozen config and the unattended session guard (2026-12-25, Phase 7)
+
+Written before any Phase 7 run. The numbers here come from committed results; anything
+projected is marked `[ESTIMATE]`.
+
+**Token budget: 8,170 steps = 2,141,716,480 tokens = 3.9999 epochs.**
+`scripts/compute_token_budget.py` applies the roadmap formula to the measured inputs:
+- the Phase 5 sweep point that matches the config: world 2, micro_bs 16, grad_accum 16,
+  compile on, 45,280 tok/s (`benchmarks/results/throughput_t4x2.json`);
+- 535,447,840 train tokens (`benchmarks/results/phase2_full_meta.json`).
+
+The result is min(4 × 535,447,840 = 2,141,791,360, ⌊0.85 × 45,280 × 16.5 h × 3600⌋ =
+2,286,205,710), rounded down to whole steps of 262,144. **The 4-epoch cap binds.**
+
+This differs from the roadmap's and CLAUDE.md's "2–3 epochs". That figure was an `[ESTIMATE]`
+made before throughput was measured; the formula is the rule, and the measured rate is higher than
+assumed. Repeated data is protected by the early-stop rule (val loss rising across an epoch
+boundary → use the best-val checkpoint).
+
+At the sweep rate the run trains for about 13.1 h `[ESTIMATE]`:
+- Session A covers steps 0 → about 5,347, stopping at the 8.6 h cap.
+- Session B covers the remaining ~2,823 steps in about 4.5 h.
+- Including setup and checks, about 14 GPU-h `[ESTIMATE]`, within the 18 h budget.
+
+The loader's epoch is 32,681 micro-steps (2,042.56 steps), so the epoch boundaries fall in steps
+2,043, 4,086 and 6,128. The run ends at epoch 3.99988, without starting a fifth pass.
+
+**Frozen config** (`configs/edgelm_100m.yaml`, config hash `59f8679b…`, recorded in
+`docs/training_log.md`; tag `pretrain-v1`). This is the review prompt's audit:
+- **Batch:** micro_bs 16 × grad_accum 16 × 2 × 512 = 262,144 tokens per step (ADR-017).
+- **Model and LR:** GQA L15 KV4, tied embeddings, peak LR 6e-4 / min 6e-5, warmup 200 (ADR-019).
+- **total_tokens:** 2,141,716,480, written by `compute_token_budget.py --write` as a one-line
+  edit.
+- **ckpt_every 200:** about 19.3 min at 45,280 tok/s `[ESTIMATE]`, within the 30 min rule. The
+  Phase 5 smoke test measured a 5.04 s save and a 12.9 s upload of a 100M checkpoint
+  (`experiments/scaling/pilot_report.md`), and the upload runs in the background.
+- **max_session_hours 8.6:** counted from trainer start. That leaves about 3 h of the 12 h
+  Kaggle cap for setup, the final upload and the checks.
+- **eval_every 100, eval_batches 16:** 512 fixed val chunks per eval, 9.6% of the 5,308 val
+  chunks.
+- **log.log_every 10 → 1:** the stability and resume checks need every step. The `log` section
+  is not in the config hash.
+
+**The guard: `scripts/pretrain_guard.py` (not in the roadmap's file list).** Phase 7 runs as
+Kaggle commit runs that nobody watches. The roadmap's "check W&B after 10 minutes" and "stop
+immediately if a check fails" therefore need automation. The guard launches torchrun and polls
+`metrics.jsonl`. It only looks at the session it launched (the `start` event stamped after its
+launch). When a kill criterion is met, it SIGKILLs torchrun and its workers, so no checkpoint is
+saved and nothing bad becomes the newest Hub checkpoint.
+
+The kill criteria:
+- **Resume continuity (P7-AC2):** the resume step matches the checkpoint; the first record is
+  the next step; its LR equals `lr_at`; the W&B run id is unchanged; and the restored
+  `{epoch, cursor}` equals the one the data order implies for that step. The expected state is
+  computed independently, mirroring `PackedDataStream`, and tested against it.
+- **Resume loss:** within ±0.05 of the pre-stop EMA. This uses alpha 0.1, the same as P5-AC3.
+- **Fresh start:** the step-0 loss is within ±0.3 of ln(8192).
+- **Loss scale below 1, or 3 non-finite losses in a row** ("persistent NaN").
+- **An unrecovered spike.** A spike is a loss more than 0.5 nats above an EMA with decay 0.98,
+  seeded after warmup (as ADR-018). It is unrecovered if the mean loss over steps s+91..s+100 is
+  still more than 0.5 above the pre-spike EMA.
+
+Warn only:
+- **Throughput** more than 10% below the previous session's median (steps 21–60 of the
+  session), or below the sweep rate for session A.
+- **Val loss rising across an epoch boundary.** The eval at epoch_float == k counts as the end
+  of epoch k, since the loader wraps lazily. The early-stop rule is applied at the review between
+  sessions, and the best-val checkpoint is always kept (locally protected, and on the Hub as
+  `ckpt/best/`).
+
+**Rollback procedure.** A rollback after an unrecovered spike (resume from an earlier step with
+lr_peak × 0.7) is set in notebook cell 1. The notebook first deletes the remote checkpoints newer
+than the rollback step. Otherwise HubSync's keep-newest-2 pruning, which orders by step number,
+would delete the new run's checkpoints.
+
+**Session labels.** Session `A` must start fresh, and every later letter must resume. This
+stops a mistyped repo or a stale Hub repo from silently turning a resume into a fresh start, or
+the other way round.
+
+**Full-val loss: `scripts/eval_val_loss.py` (not in the roadmap's file list).** Roadmap step 8
+asks for the val loss on the full val set. The script uses the trainer's packed-chunk protocol
+over all 5,308 val chunks (batch 4, so none are dropped). It is not Phase 8's per-document
+perplexity, which stays in Phase 8.
+
+**Summary.** `scripts/summarize_pretrain.py` writes `pretrain_summary.json` from `metrics.jsonl`,
+using the GPU-h and incidents from the session table in `docs/training_log.md`. On Kaggle the
+GPU-h is unknown, so the committed summary is regenerated locally once the quota readings are
+in.
+
+**Rehearsal (CPU, `edgelm-dev`, real trainer via torchrun/gloo, tiny model on `data/dev01_a`).**
+- Session A ran with `--stop-after-steps 30`; session B resumed. The guard passed all six resume
+  checks, including restored data state {epoch 0, cursor 240} = expected.
+- A resume with an LR the guard did not expect was killed on the first record (exit 3, 3
+  processes killed, no new checkpoint).
+- The rehearsal found one bug, now fixed with a regression test. A 120 s clock slack let the
+  guard take the previous session's start event as its own, which skipped the resume checks
+  when sessions were less than 2 min apart.
