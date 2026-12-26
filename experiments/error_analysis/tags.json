@@ -1,0 +1,306 @@
+{
+  "tagger": "Claude Opus 5.5 drafted the tags. OpenAI Codex reviewed all 60 prompts and full continuations and revised the tags on 2026-12-26 (AI review). A contradiction requires a conflict with an established fact. A continuation that abandons the central premise for an unrelated plot counts as ignoring the prompt. Verified by the project owner on 2026-12-26 (all 60 samples, the examples per category and the loss plot)",
+  "samples": {
+    "h01/s0": {
+      "tags": [],
+      "note": "Sam offers to help Pip reach the top. Their flight leaves the means of transport open and fits the talking-animal story."
+    },
+    "h02/s0": {
+      "tags": [],
+      "note": "The cupboard appears without explanation. Finding the key under the bed leaves its usual storage place unknown."
+    },
+    "h03/s0": {
+      "tags": [
+        "name_inconsistency",
+        "no_eos_abrupt_end"
+      ],
+      "note": "The girl reports a broken stick. Her mother accuses Rufus of breaking a boy's ball. The text cuts off after 'Rufus' at 300 tokens."
+    },
+    "h04/s0": {
+      "tags": [],
+      "note": "The closing moral about 'different opinions' has little connection to the visit from the bird."
+    },
+    "h05/s0": {
+      "tags": [],
+      "note": "Coherent, if vague."
+    },
+    "h06/s0": {
+      "tags": [
+        "logical_contradiction"
+      ],
+      "note": "After the seed sprouts and dies, Leo 'forgot all about the seed and went back to planting the seed' in the same sentence."
+    },
+    "h07/s0": {
+      "tags": [
+        "prompt_ignored"
+      ],
+      "note": "Zoe's shyness carries over, but a shopping trip replaces the first day of school. The story ends at home without connecting the trip to school."
+    },
+    "h08/s0": {
+      "tags": [],
+      "note": "The girl's reference to 'the squirrel' is ambiguous. She could have seen another squirrel take Sam's nuts."
+    },
+    "h09/s0": {
+      "tags": [
+        "prompt_ignored"
+      ],
+      "note": "The truck's dislike of getting dirty never enters the plot. The story follows its attempt to greet a passing car and its regret over unspecified advice."
+    },
+    "h10/s0": {
+      "tags": [
+        "name_inconsistency"
+      ],
+      "note": "A third girl 'Jen' replaces Anna, then 'Jen and Kim got out of the fort'."
+    },
+    "h11/s0": {
+      "tags": [
+        "prompt_ignored"
+      ],
+      "note": "The story drops the moon and the one remaining light. Sarah's search for a friend never connects to either."
+    },
+    "h12/s0": {
+      "tags": [],
+      "note": "The mouse still tries to get across, though the route shifts to a wall. The cat can wake up and help during the attempt."
+    },
+    "h13/s0": {
+      "tags": [
+        "logical_contradiction"
+      ],
+      "note": "The robot is already alive and speaking to Tim. The next exchange treats it as lifeless and the fairy brings it to life again."
+    },
+    "h14/s0": {
+      "tags": [],
+      "note": "The instructions circle back to the eggs. Mom says they need to put the cake in the oven, but the story never says they have already done so."
+    },
+    "h15/s0": {
+      "tags": [
+        "name_inconsistency",
+        "grammar_error"
+      ],
+      "note": "The fish's name changes from Debby to Deep. The mother's sentence starts with the malformed phrase 'D deep into the ocean'."
+    },
+    "h16/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "h17/s0": {
+      "tags": [],
+      "note": "Odd content (a cow eating beef) but no contradiction of an earlier fact."
+    },
+    "h18/s0": {
+      "tags": [
+        "name_inconsistency",
+        "no_eos_abrupt_end"
+      ],
+      "note": "The only bird becomes both the subject and a separate target in 'It pecked the bird's head'. The text cuts off at 'I am proud' at 300 tokens."
+    },
+    "h19/s0": {
+      "tags": [],
+      "note": "The frogs cooperate to clean the pond. The final comparison to 'one person' is awkward."
+    },
+    "h20/s0": {
+      "tags": [
+        "name_inconsistency",
+        "repetition_loop",
+        "no_eos_abrupt_end"
+      ],
+      "note": "The narration uses Max for both the child and his dog, obscuring who speaks. 'Max was a loyal dog' repeats verbatim one sentence later. The text cuts off at 300 tokens."
+    },
+    "h21/s0": {
+      "tags": [],
+      "note": "Rosa finds her shoe and then sees 'something else' in the sand. The plastic shoe is a second object. Her mother's reassurance is confusing, but Rosa keeps the original."
+    },
+    "h22/s0": {
+      "tags": [],
+      "note": "Coherent, repetitive phrasing ('the little train')."
+    },
+    "h23/s0": {
+      "tags": [
+        "no_eos_abrupt_end"
+      ],
+      "note": "Ollie can feel tired while unable to sleep. The text cuts off after 'Ollie' at 300 tokens."
+    },
+    "h24/s0": {
+      "tags": [],
+      "note": "Minor redundancy ('saw zebras and giraffes. They even saw a giraffe!')."
+    },
+    "h25/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v01/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v02/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v03/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v04/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v05/s0": {
+      "tags": [],
+      "note": "Fantastical (playing with a comet) but internally consistent."
+    },
+    "v06/s0": {
+      "tags": [
+        "logical_contradiction"
+      ],
+      "note": "Mom is 'too old to read', then they read the book together."
+    },
+    "v07/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v08/s0": {
+      "tags": [
+        "name_inconsistency"
+      ],
+      "note": "Mark the fireman 'was a big, red fire truck', then climbs a tree."
+    },
+    "v09/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v10/s0": {
+      "tags": [
+        "logical_contradiction"
+      ],
+      "note": "Mom tells Tim to leave the pie alone. He eats it with his friends, and the narrator concludes that he listened to his mom."
+    },
+    "v11/s0": {
+      "tags": [
+        "name_inconsistency"
+      ],
+      "note": "The girl is Amy, the voice is Sarah, then 'Sarah had to go home' and the friend is 'the velvet blanket'."
+    },
+    "v12/s0": {
+      "tags": [
+        "repetition_loop",
+        "logical_contradiction"
+      ],
+      "note": "The narrator says Lizzie 'wanted to go home' immediately before she cries 'I don't want to go home!' Her mother repeats 'We have to go now' twice in succession."
+    },
+    "v13/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v14/s0": {
+      "tags": [
+        "logical_contradiction"
+      ],
+      "note": "Tim tells Sam about 'the rocks on his back', but he could not load them."
+    },
+    "v15/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v16/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v17/s0": {
+      "tags": [
+        "grammar_error"
+      ],
+      "note": "The elephant 'decided to lay down' and says 'I was just laying here'. Standard English uses 'lie down' and 'lying here' for reclining."
+    },
+    "v18/s0": {
+      "tags": [
+        "repetition_loop"
+      ],
+      "note": "'adventure' phrases repeat ('went on their adventure', 'on their adventure') well beyond need."
+    },
+    "v19/s0": {
+      "tags": [
+        "repetition_loop"
+      ],
+      "note": "The parrot hears a noise, discovers another parrot and gets scared twice in quick succession. It can enjoy the trip and still leave for good."
+    },
+    "v20/s0": {
+      "tags": [
+        "grammar_error"
+      ],
+      "note": "A comma alone joins two independent clauses in 'Ella and her friends didn't mind, they let Max stay and play.'"
+    },
+    "v21/s0": {
+      "tags": [
+        "name_inconsistency"
+      ],
+      "note": "The narrator credits the rabbit with saying 'Thank you, little rabbit!' after guiding the bear to water. 'There is no bigger river' could refer to the river they reached."
+    },
+    "v22/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v23/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v24/s0": {
+      "tags": [],
+      "note": "Coherent."
+    },
+    "v25/s0": {
+      "tags": [],
+      "note": "The cat and mouse start playing hide-and-seek and switch to a race when a dog interrupts them."
+    },
+    "h01/s1": {
+      "tags": [
+        "logical_contradiction"
+      ],
+      "note": "Pip reaches the top and takes in the view. Several exchanges later, the narrator still has him walking up the same hill."
+    },
+    "h02/s1": {
+      "tags": [],
+      "note": "Mia unlocks a door that appears without introduction."
+    },
+    "h03/s1": {
+      "tags": [
+        "repetition_loop"
+      ],
+      "note": "The story repeats 'couldn't keep up' three times across two nearly identical rabbit chases, then restates the same outcome in the final sentence."
+    },
+    "h04/s1": {
+      "tags": [
+        "logical_contradiction",
+        "no_eos_abrupt_end"
+      ],
+      "note": "Mom explicitly lets them play outside in rain gear. Ben later claims she told them to stay inside. The text cuts off after 'cookies and' at 300 tokens."
+    },
+    "h05/s1": {
+      "tags": [],
+      "note": "Coherent, if vague."
+    },
+    "h06/s1": {
+      "tags": [],
+      "note": "Leo grows the seed outdoors. The story leaves its distance from the window unspecified."
+    },
+    "h07/s1": {
+      "tags": [],
+      "note": "Odd (the teacher teaches chewing cereal) but consistent."
+    },
+    "h08/s1": {
+      "tags": [],
+      "note": "Sam finds another nut while looking for his missing ones and gives it to a hungry bird."
+    },
+    "h09/s1": {
+      "tags": [],
+      "note": "The truck can play in mud and dislike the resulting mess. The driver spends the story trying to wash it off."
+    },
+    "h10/s1": {
+      "tags": [
+        "logical_contradiction",
+        "no_eos_abrupt_end"
+      ],
+      "note": "Anna packs her fort to take it to the doctor, then waves goodbye to the fort as if leaving it behind. Kim is present in the prompt. The text cuts off at 300 tokens."
+    }
+  },
+  "worst_docs_notes": "The 20 highest-loss test stories range from 2.19 to 2.52 nats per token, compared with 0.94 across the test set. All 20 read as stories. Some contain unusual phrasing, such as 'loved to visit the truth' (10880) and 'The pond was so dependable' (3568). Others contain grammatical errors, such as 'Joe and his father he caught' (7372). The document scores alone cannot identify which phrases drove the loss. Mean loss falls from 1.34 at token position 0 to 0.22 at position 2, then rises to 2.23 at position 8. Only 244 of 13,537 stories contribute at position 511, so the later values describe a subset of longer stories."
+}

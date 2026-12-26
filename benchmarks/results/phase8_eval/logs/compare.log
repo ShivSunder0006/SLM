@@ -1,0 +1,27 @@
+{
+  "identical": true,
+  "compared_sections": [
+    "val",
+    "generations",
+    "prompts",
+    "checkpoint",
+    "settings"
+  ],
+  "sections_in_one_file_only": [],
+  "ignored_keys": [
+    "seconds",
+    "timestamp_utc"
+  ],
+  "ignored_paths": [
+    "checkpoint.path",
+    "prompts.prompts_in_test",
+    "settings.protocols",
+    "settings.split"
+  ],
+  "n_differences": 0,
+  "differences": [],
+  "files": [
+    "/kaggle/working/results/eval_100m.json",
+    "/kaggle/working/results/rerun/eval_100m.json"
+  ]
+}

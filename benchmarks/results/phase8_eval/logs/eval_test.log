@@ -1,0 +1,25 @@
+[eval] val doc: {"ppl": 2.550040655912611, "bpb": 0.3310154190149795, "nll_per_token": 0.9361093025383801, "nll_sum": 2531322.8677917058, "n_targets": 2704089, "n_bytes": 11032498, "n_docs": 13722, "n_windows": 13969, "seconds": 212.8}
+[eval] test doc: {"ppl": 2.5505109002771458, "bpb": 0.33114458972553495, "nll_per_token": 0.936293692152204, "nll_sum": 2489092.7747831033, "n_targets": 2658453, "n_bytes": 10844211, "n_docs": 13537, "n_windows": 13795, "seconds": 223.4}
+[eval] test llamacpp: {"ppl": 3.677203690388542, "nll_per_token": 1.3021525965935308, "n_scored": 1330590, "n_chunks": 5218, "n_tokens": 2671989, "n_ctx": 512, "first": 256, "add_bos": true, "seconds": 223.6, "test_txt_sha256": "61e2e69bab4085e8b18d71b05f35a641ac0f0d91cfe40bbed0bb5ece3cfdb248", "bos_in_ids": true}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 56/56 [00:00<00:00, 19447.01it/s]
+[transformers] [1mGPTNeoForCausalLM LOAD REPORT[0m from: roneneldan/TinyStories-33M
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+transformer.h.{0, 1, 2, 3}.attn.attention.masked_bias | UNEXPECTED |  | 
+transformer.h.{0, 1, 2, 3}.attn.attention.bias        | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[eval] baseline: {"bpb": 0.47503081096329725, "nll_per_token": 1.331520826129472, "n_targets": 2681620, "n_bytes": 10844211, "n_texts": 13537, "repo_id": "roneneldan/TinyStories-33M", "label": "baseline may have seen these stories in training: not a clean comparison", "n_params": 68514048, "seconds": 151.7}
+[eval] generation 25/200
+[eval] generation 50/200
+[eval] generation 75/200
+[eval] generation 100/200
+[eval] generation 125/200
+[eval] generation 150/200
+[eval] generation 175/200
+[eval] generation 200/200
+[eval] wrote /kaggle/working/results/eval_100m.json

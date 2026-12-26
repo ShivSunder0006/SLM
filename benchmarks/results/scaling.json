@@ -1,0 +1,59 @@
+{
+  "format_version": 1,
+  "timestamp_utc": "2026-12-26T06:46:48Z",
+  "env": {
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "git_commit": "1411ce40278eef50b74a7804ff4c858df2096874",
+    "cublas_workspace_config": ":4096:8",
+    "deterministic_algorithms": true,
+    "seed": 1234
+  },
+  "label": "different token budgets: confounded",
+  "protocol": "doc (per story, sliding window 512/256), test split",
+  "points": [
+    {
+      "name": "pilot",
+      "n_params": 12587904,
+      "tokens_seen": 199950336,
+      "step": 3051,
+      "ckpt_sha256": "3200697f12fafb12980b444ed62e7802eff619dd58b9577a6d22061ad8b205a4",
+      "model": {
+        "d_model": 384,
+        "n_layers": 6,
+        "n_heads": 6,
+        "n_kv_heads": 2,
+        "ffn_dim": 1024,
+        "max_seq_len": 512
+      },
+      "test_ppl": 3.754364022488868,
+      "test_bpb": 0.4678846401981319,
+      "source": "evaluated"
+    },
+    {
+      "name": "100m",
+      "n_params": 100687104,
+      "tokens_seen": 2141716480,
+      "step": 8170,
+      "ckpt_sha256": "017d19552f71a3bd5877019f2f02203f3626475b0638802e896d274625a14162",
+      "model": {
+        "d_model": 768,
+        "n_layers": 15,
+        "n_heads": 12,
+        "n_kv_heads": 4,
+        "ffn_dim": 2048,
+        "max_seq_len": 512
+      },
+      "test_ppl": 2.5505109002771458,
+      "test_bpb": 0.33114458972553495,
+      "source": "test_access_log (/kaggle/working/results/eval_100m.json)"
+    }
+  ],
+  "notes": [
+    "The Phase 6 17.3M GQA proxy is not included: its checkpoint was deleted after the ablation run to free disk (only metrics.jsonl was kept), and Phase 8 does not retrain."
+  ]
+}

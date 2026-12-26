@@ -1,0 +1,8 @@
+{
+  "start_utc": "2026-12-26T05:59:17Z",
+  "end_utc": "2026-12-26T06:46:49Z",
+  "session_hours_since_cell_1": 0.792,
+  "force_retest": false,
+  "baseline_hf": "roneneldan/TinyStories-33M",
+  "note": "done"
+}

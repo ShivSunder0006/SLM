@@ -92,11 +92,11 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P8-AC1 | 8 | Two runs produce identical JSON apart from timestamps, on the same GPU type. | pending |
-| P8-AC2 | 8 | The test access log shows exactly one test evaluation of the final checkpoint, and all earlier decisions used val. | pending |
-| P8-AC3 | 8 | `eval_100m.json` includes val and test PPL and BPB (doc protocol), test PPL (llamacpp protocol), generation metrics for each mode, efficiency metrics, and environment and SHA-256 metadata. | pending |
-| P8-AC4 | 8 | `error_analysis.md` has at least 60 tagged samples with a count per category, three examples per category, and the per-position loss plot. | pending |
-| P8-AC5 | 8 | The unit tests pass, including the uniform-logits PPL test (PPL = V). | pending |
+| P8-AC1 | 8 | Two runs produce identical JSON apart from timestamps, on the same GPU type. | pass (2026-12-26, `benchmarks/results/eval_determinism.json`: identical, 0 differences; test run vs val-only rerun on one T4, code `1411ce4`) |
+| P8-AC2 | 8 | The test access log shows exactly one test evaluation of the final checkpoint, and all earlier decisions used val. | pass (2026-12-26, `benchmarks/results/test_access_log.json`: one completed, unforced test entry for `step_8170`; the second entry is the pilot, for scaling) |
+| P8-AC3 | 8 | `eval_100m.json` includes val and test PPL and BPB (doc protocol), test PPL (llamacpp protocol), generation metrics for each mode, efficiency metrics, and environment and SHA-256 metadata. | pass (2026-12-26, `benchmarks/results/eval_100m.json`, status complete) |
+| P8-AC4 | 8 | `error_analysis.md` has at least 60 tagged samples with a count per category, three examples per category, and the per-position loss plot. | pass (2026-12-26, Codex reviewed all 60 samples in `experiments/error_analysis/tags.json`. Verified counts, three examples for each of six categories and the linked PNG in the rendered report. Verified by the project owner the same day.) |
+| P8-AC5 | 8 | The unit tests pass, including the uniform-logits PPL test (PPL = V). | pass (2026-12-26, 351 CPU tests pass in `edgelm-dev`) |
 
 ## Phase 9: Export and quantization
 

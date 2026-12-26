@@ -341,7 +341,29 @@ def render_evaluation(ev, sc, det, log, docs_dir: Path) -> str:
             )
         lines.append("")
 
-    lines += ["## Scaling", ""]
+    lines += [
+        "## Reading these numbers",
+        "",
+        "- **Doc protocol vs the Phase 7 full-val loss.** Phase 7's full-val number came from "
+        "`scripts/eval_val_loss.py`, which scores packed 512-token chunks cut without regard to "
+        "story boundaries, so many targets have little or cross-story context. The doc protocol "
+        "scores every story from its own BOS in FP32. The two are different protocols and their "
+        "numbers are not comparable.",
+        "- **llama.cpp protocol vs doc protocol.** `test.txt` joins the stories with blank lines "
+        "and no BOS/EOS between them, a layout the model never saw in training, and chunks cut "
+        "across story boundaries. Its higher PPL is expected; it exists to match the GGUF model "
+        "in Phase 9 with the same tool, not to be compared with the doc protocol.",
+        "- **Baseline.** Besides possibly having seen these stories, the baseline was trained on "
+        "the original TinyStories release, a different mix from the GPT-4-only V2 used here, so "
+        "the comparison is not clean in either direction.",
+        "- **Peak memory.** The efficiency section runs after the batched perplexity scoring; "
+        "resetting the peak statistics does not release memory the caching allocator already "
+        "holds, so *reserved* reflects that earlier scoring. *Allocated* is the measure of what "
+        "the prefill and decode benchmarks needed.",
+        "",
+        "## Scaling",
+        "",
+    ]
     if sc:
         lines.append(f"See `experiments/scaling/scaling_report.md` (**{sc['label']}**).")
     else:

@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "entries": [
+    {
+      "timestamp_utc": "2026-12-26T06:05:56Z",
+      "name": "100m",
+      "purpose": "evaluate",
+      "ckpt": "/kaggle/working/ckpt_100m/step_8170",
+      "ckpt_step": 8170,
+      "ckpt_sha256": "017d19552f71a3bd5877019f2f02203f3626475b0638802e896d274625a14162",
+      "config_hash": "59f8679b4868828a80663b886b0213f67fdec6676025f7b3552a076207f9cedf",
+      "git_commit": "1411ce40278eef50b74a7804ff4c858df2096874",
+      "out": "/kaggle/working/results/eval_100m.json",
+      "forced": false,
+      "status": "completed",
+      "metrics": {
+        "test_doc_ppl": 2.5505109002771458,
+        "test_doc_bpb": 0.33114458972553495,
+        "test_llamacpp_ppl": 3.677203690388542
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-26T06:46:14Z",
+      "name": "pilot",
+      "purpose": "scaling",
+      "ckpt": "/kaggle/working/ckpt_pilot/step_3051",
+      "ckpt_step": 3051,
+      "ckpt_sha256": "3200697f12fafb12980b444ed62e7802eff619dd58b9577a6d22061ad8b205a4",
+      "config_hash": "e0bb26121cbe5abb41bac0aeeb23ec7858438186bec3552bffd8ad0a6f820ce7",
+      "git_commit": "1411ce40278eef50b74a7804ff4c858df2096874",
+      "out": "/kaggle/working/results/scaling.json",
+      "forced": false,
+      "status": "completed",
+      "metrics": {
+        "test_doc_ppl": 3.754364022488868,
+        "test_doc_bpb": 0.4678846401981319,
+        "test_llamacpp_ppl": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[eval] val doc: {"ppl": 2.550040655912611, "bpb": 0.3310154190149795, "nll_per_token": 0.9361093025383801, "nll_sum": 2531322.8677917058, "n_targets": 2704089, "n_bytes": 11032498, "n_docs": 13722, "n_windows": 13969, "seconds": 228.2}
+[eval] generation 25/200
+[eval] generation 50/200
+[eval] generation 75/200
+[eval] generation 100/200
+[eval] generation 125/200
+[eval] generation 150/200
+[eval] generation 175/200
+[eval] generation 200/200
+[eval] wrote /kaggle/working/results/rerun/eval_100m.json

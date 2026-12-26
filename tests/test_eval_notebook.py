@@ -28,7 +28,7 @@ def test_eval_notebook_code_parses_and_stays_torch_free():
     joined = "\n".join(code)
     assert "import torch\n" not in joined and "from edgelm" not in joined
     for needle in (
-        'EDGELM_REF = "eval-v1"',
+        'EDGELM_REF = "1411ce4"',
         "pip install -q -e . --no-deps",
         "scripts/verify_shards.py",
         "scripts/fetch_checkpoint.py",

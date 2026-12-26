@@ -1,0 +1,493 @@
+{
+  "taxonomy": {
+    "name_inconsistency": "Name or entity inconsistency: a character's name, kind or role changes.",
+    "repetition_loop": "Repetition loop: a phrase or sentence repeats beyond what the story needs.",
+    "logical_contradiction": "Logical contradiction: an event contradicts an earlier fact.",
+    "grammar_error": "Grammar error: an ungrammatical sentence (agreement, missing words, etc.).",
+    "no_eos_abrupt_end": "No EOS or abrupt end: the 300-token limit was hit, or the story stops mid-thought.",
+    "prompt_ignored": "Prompt ignored: the continuation does not follow from the prompt."
+  },
+  "selection": "sampled seed 0 for all 50 prompts, then sampled seed 1 for prompts 1-10",
+  "samples": [
+    {
+      "id": "h01/s0",
+      "prompt": "Once upon a time, a small turtle named Pip wanted to see the top of the hill.",
+      "text": " He climbed up and up, but it was hard. He was getting tired.\nJust then, Pip heard a voice. It was a bird named Sam.\n\"Hey Pip! Why don't you sit and relax?\" said Sam.\n\"I'm tired,\" said Pip.\n\"What about the top of the hill? I can help you see it,\" said Sam.\n\"How?\" asked Pip.\n\"Come with me and I'll show you,\" said Sam.\nSo Pip followed Sam and they flew to the top of the hill. When they arrived, Pip saw the most beautiful view. He smiled and felt so happy.\n\"Thank you, Sam!\" said Pip.\n\"You're welcome,\" said Sam. \"Now let's relax and enjoy the view together.\"\nAnd so they did, and they had a wonderful time.",
+      "hit_eos": true,
+      "n_tokens": 175,
+      "rep_4": 0.016949152542372836
+    },
+    {
+      "id": "h02/s0",
+      "prompt": "Mia found a shiny blue key under her bed one morning.",
+      "text": " She was so excited, she couldn't wait to find out what it opened. She ran outside to the backyard and looked around. Suddenly, she saw a big door. It was locked, so she wanted to see what was behind it.\nMia walked up to the door and put the key in the lock. It fit perfectly! She turned the key and the door opened. Mia was so excited to see what was inside.\nMia opened the door and there was a garden full of flowers and trees. It was so pretty! She ran around the garden, exploring and smiling. She was so happy she had unlocked the door and discovered the garden.\nMia smiled and thanked the key for helping her find this wonderful place. She put the key back in the cupboard and went home, full of joy.",
+      "hit_eos": true,
+      "n_tokens": 163,
+      "rep_4": 0.007352941176470562
+    },
+    {
+      "id": "h03/s0",
+      "prompt": "The old dog Rufus could not run fast anymore, but he still loved the park.",
+      "text": " He liked to chase balls and sticks and play with the kids. Sometimes, he met other dogs who were friendly and wagged their tails. He was happy.\nOne day, Rufus saw a little girl in the park. She was playing with a ball and a stick. She looked happy too. Rufus wanted to play with her, so he ran towards her. He barked and jumped and tried to catch the ball and the stick.\nThe little girl was scared of Rufus. She screamed and ran away. She dropped her stick and ran to her mom. She hugged her mom and cried. She said, \"Mommy, Rufus was bad. He took my stick and broke it. He was mean.\"\nHer mom was sad and angry. She said, \"Rufus, you were bad. You took the boy's ball and broke it. You hurt his feelings. You have to say sorry and give him a new ball.\"\nRufus felt sorry. He did not mean to be bad. He just liked the ball. He whimpered and walked to the girl. He dropped the ball and licked her hand. He wanted to say sorry and give her a hug.\nThe girl was surprised. She looked at Rufus. He was cute and soft. She smiled and petted him. She said, \"It's okay, Rufus. I forgive you. You are my friend. Let's play together.\"\nRufus",
+      "hit_eos": false,
+      "n_tokens": 300,
+      "rep_4": 0.008968609865470878
+    },
+    {
+      "id": "h04/s0",
+      "prompt": "It was raining, and Ben and his sister had to stay inside all day.",
+      "text": " They were sad and bored. They wanted to play outside, but they couldn't.\nSuddenly, they heard a loud noise outside. Ben and his sister looked out the window and saw a big, fat, wet bird. The bird was singing and flying in the sky.\n\"Wow, look at that bird!\" Ben said.\n\"It's so fat and pretty!\" his sister said.\nThe bird had a message for Ben and his sister. He said, \"Hello, Ben and sister. I'm looking for a friend. Do you want to be my friends?\"\nBen and his sister were surprised and happy. They nodded and smiled. They wanted to be friends with the fat bird.\n\"Thank you, bird!\" they said.\nThey opened the window and invited the bird in. The bird was very happy and flew around the room. He made funny noises and faces. He also sang a song. Ben and his sister laughed and clapped.\nThey played games and told stories with the bird. The bird was very good at singing and flying. He made Ben and his sister laugh more.\nThey forgot about the rain and the cold. They had a lot of fun with their new friend. They learned that they could have different opinions on what they liked, but they could still find joy in each other.",
+      "hit_eos": true,
+      "n_tokens": 270,
+      "rep_4": 0.028301886792452824
+    },
+    {
+      "id": "h05/s0",
+      "prompt": "A little cloud lived high in the sky and wished it could be a rainbow.",
+      "text": " One day, the cloud decided it wanted to be special. It stretched out its big, fluffy arms and started to move. As it moved, it felt a warm breeze. Suddenly, the cloud saw a bright rainbow and it was so happy.\nThe cloud flew down and asked the rainbow, \"Will you be my friend?\" The rainbow said, \"Yes! I will be your friend.\" The cloud was so happy. They hugged and the cloud spun around, letting the rainbow move too.\nThe little cloud was so happy. It wanted to share its happiness with others. So, it asked the rainbow if it could come too. The rainbow was happy to oblige. It gave the little cloud a gentle push and the two of them flew away.\nThe little cloud and the rainbow became best friends and enjoyed each other's company. They were so happy to be together. From that day on, they were always seen flying together in the sky.",
+      "hit_eos": true,
+      "n_tokens": 195,
+      "rep_4": 0.0064102564102563875
+    },
+    {
+      "id": "h06/s0",
+      "prompt": "Grandma gave Leo a seed and told him to plant it by the window.",
+      "text": " Every day, Leo watered it and waited for it to grow. He wanted to see what kind of plant it would be.\nOne morning, Leo woke up early and ran to the window. He saw a small green sprout poking out of the dirt. He was so excited he jumped and shouted, \"Look, Grandma! It's growing!\"\nGrandma smiled and said, \"Yes, it is. Now go outside and take it with you.\"\nSo, Leo grabbed the seed and ran outside. He was so excited he couldn't stop smiling. He dug a hole and planted the seed in it.\nBut when it was finished, Leo was very miserable. He had planted the seed and it had died.\nGrandma saw him and said, \"Oh, Leo. It's ok. Maybe next time you'll have to find a bigger seed.\"\nLeo nodded sadly and looked away. Grandma said, \"Come on, let's go have some breakfast.\"\nLeo followed Grandma into the kitchen and they had some pancakes. After eating, Leo forgot all about the seed and went back to planting the seed.",
+      "hit_eos": true,
+      "n_tokens": 226,
+      "rep_4": 0.011627906976744207
+    },
+    {
+      "id": "h07/s0",
+      "prompt": "On the first day of school, Zoe felt shy and held her mom's hand tight.",
+      "text": " Her mom said, \"Let's go pick out a new dress for you.\" Zoe felt nervous and started to shake.\nWhen they arrived at the store, Zoe's mom showed her a pretty pink dress. Zoe smiled and said, \"I like it!\"\nHer mom said, \"That's great! Let's go home and try it on.\"\nThey went back home and Zoe put on the dress. She felt embarrassed but also excited. She twirled around and said, \"Look at me!\"\nHer mom smiled and said, \"I knew you would feel better in that dress!\"\nZoe was happy and no longer felt shy. She had a new dress to wear and a smile came to her face.",
+      "hit_eos": true,
+      "n_tokens": 146,
+      "rep_4": 0.00917431192660545
+    },
+    {
+      "id": "h08/s0",
+      "prompt": "Sam the squirrel hid his nuts in a hole, but one day the nuts were gone.",
+      "text": " He looked around, but he could not find them anywhere. He was so sad and he felt helpless.\nHe asked a rabbit, \"Have you seen my nuts?\"\nThe rabbit shook his head and said, \"No, I haven't seen them. I'm sorry.\"\nSam was so disappointed. He was about to give up, when he heard a voice. It was a little girl. She said, \"I saw the squirrel take your nuts. He went to the park to look for them.\"\nSam thanked the girl and went to the park. When he arrived he was so happy to see all the nuts. He picked them up, and the squirrel thanked the little girl.\nThe moral of this story is that it's better to be kind and help others than to be helpless. When you are kind to others, they will be kind to you too.",
+      "hit_eos": true,
+      "n_tokens": 179,
+      "rep_4": 0.0071428571428571175
+    },
+    {
+      "id": "h09/s0",
+      "prompt": "There was a big red truck that did not like to get dirty.",
+      "text": " One day, the truck saw a small blue car on the road. The truck wanted to say hi, but the car was very fast. The truck felt sad and did not know what to do.\nThe truck tried to reverse and go back, but it was too late. The truck got stuck on the road. The small blue car came and went past the truck. The truck felt very ashamed. It wished it had listened to the small blue car.\nThe truck waited for the small blue car to stop. But the small blue car did not stop. It kept going and the truck could not follow. The truck stayed stuck and felt more ashamed. The truck never learned to be careful and always listened to its friends.",
+      "hit_eos": true,
+      "n_tokens": 147,
+      "rep_4": 0.03200000000000003
+    },
+    {
+      "id": "h10/s0",
+      "prompt": "Anna and her friend Kim built a fort out of pillows and blankets.",
+      "text": " They made it nice and cozy inside.\n\"Let's go inside!\" said Jen.\n\"Yes!\" said Kim.\nAnna and Kim ran into the fort. It was so cozy inside.\n\"Can we stay here for a while?\" asked Anna.\n\"Yes, of course!\" said Kim.\nThe two girls sat around a table and ate pretend snacks. They had lots of fun.\nSuddenly, they heard a loud noise outside. It was Jen's dad. He was in his car.\n\"Oh no!\" said Jen. \"What are they doing?\"\n\"They are driving away,\" said Jen's dad. \"We have to go back.\"\nJen and Kim got out of the fort and ran back home. They said goodbye to the fort and hugged each other. They had had a great day!",
+      "hit_eos": true,
+      "n_tokens": 170,
+      "rep_4": 0.0
+    },
+    {
+      "id": "h11/s0",
+      "prompt": "The moon looked down at the sleepy town and saw one light still on.",
+      "text": " It seemed so lonely and quiet.\nOne day, a little girl named Sarah decided she wanted to find a friend. She decided to go out and explore.\nShe wandered around the town, but she didn't find anything. She felt so lonely and sad.\nSuddenly, Sarah heard a voice.\n\"Hey! What's wrong?\"\nSarah looked around and saw an old man sitting on a bench. He was holding a book and seemed to be looking at something in the darkness.\nSarah was excited to meet someone new. She said, \"Hi! I'm Sarah. What's your name?\"\nThe old man smiled and said, \"I'm Mr. Bob. What are you doing here?\"\nSarah told him she was just looking around. Mr. Bob said, \"Well, why don't you come and sit with me and we can talk?\"\nSarah smiled and said, \"That sounds wonderful!\"\nFrom then on, Sarah and Mr. Bob talked and talked together every night. They became good friends and were never lonely again.",
+      "hit_eos": true,
+      "n_tokens": 215,
+      "rep_4": 0.0
+    },
+    {
+      "id": "h12/s0",
+      "prompt": "A brave little mouse wanted to cross the kitchen while the cat was asleep.",
+      "text": " He was determined to succeed and make it to the other side. He took a deep breath and started to climb the wall.\nSuddenly, a big spider appeared! The mouse was scared and jumped back. The spider said to him, \"You can't cross the wall! It's too dangerous!\" The mouse was afraid and didn't know what to do.\nSuddenly, the cat opened the door and shouted, \"Jump! I'm here to help!\" The mouse was so relieved and quickly hopped onto the cat's back. The cat quickly crossed the wall and the mouse was able to cross the wall safely.\nThe mouse thanked the cat and they both went on their way. The mouse was so proud of himself for being brave and for succeeding.",
+      "hit_eos": true,
+      "n_tokens": 153,
+      "rep_4": 0.008264462809917328
+    },
+    {
+      "id": "h13/s0",
+      "prompt": "Every night, Tim's toy robot came to life when the lights went off.",
+      "text": " Tim loved his robot very much. But one night, the robot had a terrible secret. It could not go back to its old home.\n\"Sit, Tim,\" the robot said. \"I want to go home.\"\nTim was sad, but he sat down. Just then, a magic fairy appeared. She saw Tim's sad face and asked, \"Why are you sad, Tim?\"\n\"My robot is not moving,\" Tim said.\nThe fairy waved her wand, and the robot came to life! It was not terrible anymore. Tim and the robot played and laughed all night. The robot was so happy, and so was Tim. They became best friends, and the robot never had a terrible secret again.",
+      "hit_eos": true,
+      "n_tokens": 149,
+      "rep_4": 0.009090909090909038
+    },
+    {
+      "id": "h14/s0",
+      "prompt": "Lucy wanted to bake a cake for her dad, but she did not know how.",
+      "text": " She asked her mom for help. Her mom said, \"First, we need to find some ingredients. Then, we need to measure the flour, the sugar, and the milk. Can you help me?\"\nLucy nodded and followed her mom to the kitchen. Her mom gave her a small bowl and a wooden spoon. She said, \"Now, we need to crack the eggs and stir the flour and the sugar and the milk. Can you do that, Lucy?\"\nLucy took the spoon and did as her mom said. She cracked the eggs and stirred the ingredients. She felt proud and happy. She said, \"I did it, mom! I can bake a cake!\"\nHer mom smiled and said, \"Good job, Lucy! You are a great baker. Now, we need to put the cake in the oven and wait for it to bake. Do you want to help me with the eggs?\"\nLucy said, \"Yes, mom! I want to help you!\" She took a teaspoon and scooped some flour from the bowl. She added it to the bowl and stirred with the spoon. She said, \"I like to bake with you, mom. You are the best baker in the world!\"\nHer mom hugged her and said, \"I love you, Lucy. You are the best daughter in the world!\"",
+      "hit_eos": true,
+      "n_tokens": 271,
+      "rep_4": 0.028436018957345932
+    },
+    {
+      "id": "h15/s0",
+      "prompt": "Deep in the sea, a tiny fish was afraid of the dark water below.",
+      "text": " She was so small that she could fit through the tiny cracks and openings of the coral. She was in a dark part of the ocean and she was trying to stay away.\nSuddenly, she heard a voice calling to her. It was her mom, who said, \"Debby, come and see what I found!\"\nDeep down she saw a bright shining star twinkling above. It was so beautiful. Her mom said, \"D deep into the ocean can be your special place, so don't worry, I'll be there to look after you.\"\nDeep smiled and swam closer to the star. It was warm and comforting and Deep was no longer scared of the dark. She felt safe and happy in the light of the star, and she knew her mom was there to keep her safe.",
+      "hit_eos": true,
+      "n_tokens": 169,
+      "rep_4": 0.0
+    },
+    {
+      "id": "h16/s0",
+      "prompt": "Jack got a new kite for his birthday, and the wind was strong that day.",
+      "text": " He ran outside, trying to fly the kite, but it didn't go up in the sky. He felt sad, but his mum said, \"Don't worry, Jack. You'll get it if you try hard.\"\nJack took a deep breath and tried again. This time, the wind blew harder and the kite flew up in the sky. He ran after it, with his hands on the kite and laughed in delight.\nJack's mum watched from the sidelines. She smiled and said, \"I'm so proud of you, Jack!\"\nJack felt so happy that he had succeeded in flying his kite. He kept running and laughing, feeling proud of himself.",
+      "hit_eos": true,
+      "n_tokens": 140,
+      "rep_4": 0.01941747572815533
+    },
+    {
+      "id": "h17/s0",
+      "prompt": "The farmer had a cow named Daisy who liked to sing in the morning.",
+      "text": " Every morning, Daisy would sing a happy tune to the farmer. The farmer would always smile and clap his hands.\nOne day, Daisy found a big piece of beef on the ground. She didn't know what it was, but she thought it looked tasty. Daisy started to eat the beef, but it tasted a bit bitter. She wasn't sure if it was okay to eat.\nBut then Daisy remembered her singing. She started to sing again and this time she made a melody with her sweet voice. The farmer heard Daisy's singing and came running.\nThe farmer was happy to see Daisy singing again. He picked up the beef and gave it to Daisy. Daisy was so happy she started to sing again.\nThe farmer was glad to see Daisy so happy. He thanked Daisy for her singing and gave her a big hug. From that day on, Daisy and the farmer were always together.",
+      "hit_eos": true,
+      "n_tokens": 184,
+      "rep_4": 0.013157894736842146
+    },
+    {
+      "id": "h18/s0",
+      "prompt": "Ella saw a sad bird with a hurt wing sitting on the fence.",
+      "text": " She asked her mom what happened. Her mom said, \"The bird's wing is hurt, but it will heal soon. Then you can go and play with her again.\"\nElla felt sorry for the bird and wanted to help. She asked, \"Mommy, can we help the bird?\"\nHer mom said, \"Yes, we can. We can give it some food and water and a soft bed. The bird will get better soon.\"\nElla was happy. She said, \"I want to be helpful. I want the bird to be happy too.\"\nHer mom said, \"You are very kind, Ella. You can be like the bird. You can talk to animals and learn from them. You can be useful and kind.\"\nElla nodded. She said, \"Yes, I can. I want to be like the bird. I want to be useful and kind.\"\nThe next day, Ella and her mom took the bird to the vet. The vet fixed the bird's wing and gave it some medicine. The bird looked at Ella and chirped. Ella smiled. She said, \"Hello, bird. I am your friend. I want to help you.\"\nThe bird chirped back. It looked at Ella and smiled. It flew to a nearby tree and perched on a branch. It pecked the bird's head and chirped again. Ella watched the bird and clapped. She said, \"You are doing great, bird. You are doing great. I am proud",
+      "hit_eos": false,
+      "n_tokens": 300,
+      "rep_4": 0.02608695652173909
+    },
+    {
+      "id": "h19/s0",
+      "prompt": "Two frogs lived in a pond and argued about who could jump the highest.",
+      "text": " They wanted to show off how much they could do. One frog said to the other, \"I can jump the highest and beat you!\"\nThe other frog replied, \"Let's see who can jump higher!\"\nThey both jumped, but the first frog jumped the highest. He was so proud of himself and smiled. The other frog was not happy, so he tried to make the first frog feel bad. He said, \"I can do a better jump than you!\"\nThe first frog laughed and said, \"No way! I can jump higher than you!\"\nThe two frogs kept jumping, trying to make the first frog better. The second frog jumped even higher, and the first frog was very surprised. The two frogs started arguing again.\nSuddenly, the pond was filled with a bitter smell. The frogs stopped arguing and looked around. There was a sour smell coming from the other side of the pond. They realized that the pond was full of weeds and mud. The frogs realized they had made a mistake.\nThe two frogs decided to work together and clean the pond. They worked hard to make the pond beautiful again. After they were done, the pond was filled with green and blue plants.\nThe frogs had learnt a valuable lesson: when you work together, things can turn out better than one person.",
+      "hit_eos": true,
+      "n_tokens": 269,
+      "rep_4": 0.018181818181818188
+    },
+    {
+      "id": "h20/s0",
+      "prompt": "When the snow fell, Max ran outside to make the biggest snowman ever.",
+      "text": " He wanted to give him a nose, a hat and a scarf. He rolled a big ball for the body, a smaller one for the head, a carrot for the nose and two rocks for the eyes. He was very proud of his snowman.\nBut then he saw a big, scary dog coming towards him. The dog had sharp teeth and a loud bark. It looked angry and hungry. Max was afraid of the dog. He ran to the door and tried to open it, but it was locked. The dog was getting closer and closer.\n\"Help! Help!\" Max cried. He looked around for his mom, but she was in the house. He didn't know what to do. He wished he had a friend to help him.\nBut then he heard a bark. It was his dog, Max. Max was a loyal dog. He always stayed with Max and protected him. Max was a loyal dog. He ran to the door and opened it with his paw. He let Max in and licked his face. He was happy to see Max.\n\"Max, you're here! How did you get in?\" Max asked.\n\"I saw your snowman and wanted to make it bigger. But the dog was mean and scary. He tried to bite me. He was angry with me.\" Max said.\n\"I'm sorry, Max. That was a bad dog. He shouldn't have done that. He shouldn't have bothered you. You're safe",
+      "hit_eos": false,
+      "n_tokens": 300,
+      "rep_4": 0.029535864978902926
+    },
+    {
+      "id": "h21/s0",
+      "prompt": "A girl named Rosa lost her favorite red shoe at the beach.",
+      "text": " She was so sad and started to cry. Her mom saw her and said, \"Don't worry, we will find it\".\nRosa and her mom searched everywhere, but the shoe was nowhere to be found. Then, Rosa noticed something shiny in the sand. She picked it up and it was her red shoe!\nRosa was so happy, she jumped up and down and said, \"My shoe!\" But then she saw something else in the sand - it was a fake shoe! It was made of plastic and was very light.\nRosa looked at her mom, and her mom said, \"It looks like you lost your shoe, but it doesn't mean that you lost it. You can always find it again\".\nRosa smiled and hugged her mom. She was so glad to have her red shoe back.",
+      "hit_eos": true,
+      "n_tokens": 171,
+      "rep_4": 0.0
+    },
+    {
+      "id": "h22/s0",
+      "prompt": "The little train had to climb a very tall mountain to bring toys to the town.",
+      "text": " It was a hard climb, but the little train was determined to get to the town. The mountain was very high and the little train had to carry a lot of heavy things up the mountain.\nWhen the little train finally reached the town, it was tired and frustrated. But the people in the town were very happy to see the little train. They said it was very brave to be so strong. The little train smiled and thanked the people for their kindness.\nThe little train was able to take all the toys to the town. Everyone was happy and the little train felt proud. The little train learned an important lesson that day. Even if you are strong, it is important to never give up and always be kind.",
+      "hit_eos": true,
+      "n_tokens": 147,
+      "rep_4": 0.015625
+    },
+    {
+      "id": "h23/s0",
+      "prompt": "Ollie the owl could not sleep during the day like the other owls.",
+      "text": " He was too sleepy and tired. He tried to stay awake, but his eyes felt heavy. He yawned and stretched his wings, but he could not reach his head.\nOne day, he saw a shiny star in the sky. It was bright and round and made him curious. He wondered what it was and how it got there. He wanted to touch it and play with it. He flew up and up, but the star was still far away. He felt more and more sleepy.\nHe looked down and saw his friend, Ben the turtle. Ben was slow and strong and wise. He knew many things about the forest. He stopped to talk to Ollie.\n\"Ollie, you look very tired. What is wrong with you?\" Ben asked.\n\"I don't know. I just can't reach my head. Can you help me?\" Ollie asked.\n\"Of course, I can help you. Come on, follow me.\" Ben said.\nOllie followed Ben to the edge of the forest. He saw a big rock with a hole in it. He heard a soft sound inside the hole. He went closer and looked inside. He saw a small animal with big ears and a fluffy tail. It was a rabbit.\n\"Hello, I'm Ravi. I'm sorry I scared you. I was sleeping in my cave and I heard you trying to touch the star. But I fell asleep too. Can you help me?\" Ravi asked.\nOllie",
+      "hit_eos": false,
+      "n_tokens": 300,
+      "rep_4": 0.004255319148936176
+    },
+    {
+      "id": "h24/s0",
+      "prompt": "Mom said they would go to the zoo if Nina cleaned her room first.",
+      "text": " Nina was very excited and quickly cleaned her room. She put away her toys and made sure the bed was tidy.\nMom said they were going to the zoo and it would be easy to get there. Nina got excited and hopped around the room.\nAt the zoo, they saw all sorts of animals. They saw monkeys, elephants and even tigers! They saw zebras and giraffes. They even saw a giraffe!\nNina was so excited that she wanted to take a closer look. Mom said she could, so she carefully walked up to the giraffe. The giraffe was very tall, but it was also very friendly.\nNina was so excited that she said to the giraffe, \"Hello! What are you doing here?\" The giraffe just looked at her and waved its long neck. Nina waved back, and Mom said, \"We're going to have a great time today!\"",
+      "hit_eos": true,
+      "n_tokens": 177,
+      "rep_4": 0.02083333333333337
+    },
+    {
+      "id": "h25/s0",
+      "prompt": "One sunny day, a bee and a butterfly met in a field of yellow flowers.",
+      "text": " They wanted to discuss who was the best flyer in the world.\n\"I am the best flyer because I am so pretty!\" said the butterfly. The bee did not like this. \"I am the best flyer because I am fast!\" said the bee. They could not agree, and this made them sad.\nThe butterfly and the bee talked more and more. They decided to have a race. The one who wins will be the best flyer in the field. They raced from flower to flower, trying to see who was the fastest flyer.\nIn the end, the butterfly won the race. The bee was sad, but the butterfly said, \"We can both be the best flyers. Let's be friends and fly together in the yellow flowers.\"\nThe butterfly and the bee became friends and flew together in the big field of yellow flowers. They were happy and had lots of fun.",
+      "hit_eos": true,
+      "n_tokens": 187,
+      "rep_4": 0.060810810810810856
+    },
+    {
+      "id": "v01/s0",
+      "prompt": "Once upon a time, there was a big pear tree.",
+      "text": " The tree had many sweet pears. A little girl named Lily loved to eat the pears. She was very happy when she saw the big pear tree.\nOne day, Lily went to the pear tree. She wanted to eat a pear. She reached up and received a big, round pear. She was so excited! She took a big bite of the pear.\nBut the pear was not good. It was very bad. Lily felt sick. She did not like the bad pear. She cried and cried. Her mom and dad came to see what happened. They were sad too. The big pear tree had made Lily sick.",
+      "hit_eos": true,
+      "n_tokens": 128,
+      "rep_4": 0.009615384615384581
+    },
+    {
+      "id": "v02/s0",
+      "prompt": "Once upon a time, there were two friends, a dog and a cat.",
+      "text": " They liked to play together. One day, they saw a big ball in the yard. They both wanted the ball, so they started to fight. They pushed and pulled, but no one could have the ball.\nThen, the dog had a good idea. He said, \"Let's both try to get the ball together!\" The cat agreed. They both jumped high and tried to grab the ball. But the ball was too big for them. They tried and tried, but they couldn't get it.\nFinally, they decided to surrender. They sat down and thought about what to do. Then, they had a new idea. They could share the ball and play together. The dog and the cat were happy, and they played with the ball all day. They learned that sharing is better than fighting.",
+      "hit_eos": true,
+      "n_tokens": 165,
+      "rep_4": 0.0
+    },
+    {
+      "id": "v03/s0",
+      "prompt": "One day, a wise old fish named Finny lived in a big blue sea.",
+      "text": " Finny loved to swim and play with his friends. They played a game called \"quiz\". In this game, they would ask each other questions and learn new things.\nOne sunny day, while Finny was swimming with his friends, he saw a big red ball. He swam up to it and asked, \"What is this?\" His friend, a small crab named Cally, said, \"It's a ball! You can play with it!\" Finny was very happy and wanted to play the quiz game with the ball.\nCally asked, \"What is your favorite color?\" Finny replied, \"My favorite color is blue!\" They played the quiz game all day and had lots of fun. At the end of the day, Finny and Cally were tired but very happy. They knew they had a wise friend in the big blue sea.",
+      "hit_eos": true,
+      "n_tokens": 172,
+      "rep_4": 0.0
+    },
+    {
+      "id": "v04/s0",
+      "prompt": "Once upon a time, there was a dirty farmer who lived on a big farm.",
+      "text": " He had many animals like cows, pigs, and chickens. The farmer liked to take care of his animals and play with them.\nOne day, the dirty farmer decided to go for a walk in the woods. He walked and walked until he found a big tree. He sat under the tree and took out his food. As he ate, he heard a voice say, \"Hello, dirty farmer!\"\nThe dirty farmer looked around and saw a little bird. The bird said, \"I am a magic bird. I can make your animals clean if you want.\" The dirty farmer was surprised but happy. He said, \"Yes, please! I want my animals to be clean.\"\nThe magic bird waved its wings, and all the dirty farm became clean. The farmer was very happy and thanked the magic bird. From that day on, the farmer and the magic bird were best friends. They played together and took care of the animals on the farm. And they all lived happily ever after.",
+      "hit_eos": true,
+      "n_tokens": 202,
+      "rep_4": 0.0
+    },
+    {
+      "id": "v05/s0",
+      "prompt": "One day, a little boy named Tim saw a purple comet in the sky.",
+      "text": " He was very happy and wanted to show his friend, Sue. He ran to her house and said, \"Sue, come see the purple comet in the sky!\"\nSue and Tim went outside to look at the comet. They saw it and were very excited. But then, they saw a big, mean bird. The bird wanted to eat the comet. Tim and Sue were scared.\nTim said, \"We need to save the comet!\" Sue had an idea. She said, \"Let's give the bird some food!\" They gave the bird some bread. The bird ate the bread and became their friend. The bird did not want to eat the comet anymore. Tim and Sue were happy and they played with the purple comet all day.",
+      "hit_eos": true,
+      "n_tokens": 151,
+      "rep_4": 0.01666666666666672
+    },
+    {
+      "id": "v06/s0",
+      "prompt": "One day, a little boy named Tim found a book.",
+      "text": " The book was big and old. Tim thought the book was fun. He wanted to read the book, but he was too small to hold it.\nTim asked his mom, \"Can you read this book to me?\" His mom said, \"I am sorry, Tim. I am too old to read. But we can read it together.\"\nSo, Tim and his mom sat down and read the book. They read about a cat and a dog who were friends. The cat and dog helped each other find food. They were happy.\nWhen they finished the book, Tim said, \"I want to read more books!\" His mom smiled and said, \"We can read more books together.\"\nFrom that day, Tim and his mom read many books. They were happy to read together.",
+      "hit_eos": true,
+      "n_tokens": 163,
+      "rep_4": 0.007874015748031482
+    },
+    {
+      "id": "v07/s0",
+      "prompt": "One day, a nosy cat named Kitty went to the park.",
+      "text": " She saw a big red ball. Kitty loved to play with balls. She ran to the ball and gave it a big kick. The ball went flying and rolled far away.\nKitty ran to find the ball. She saw a big tree with a hole in it. She thought, \"Maybe the ball is in the hole!\" Kitty put her paw in the hole to look for the ball. But instead of a ball, she found a surprise!\nInside the hole, Kitty found a little bird. The bird was scared and lost. Kitty said, \"I will help you find your home.\" The bird was happy. Kitty and the bird went to look for the bird's home together. In the end, they found the bird's home and Kitty made a new friend.",
+      "hit_eos": true,
+      "n_tokens": 157,
+      "rep_4": 0.015748031496062964
+    },
+    {
+      "id": "v08/s0",
+      "prompt": "One day, a fireman named Mark went to work.",
+      "text": " Mark was a big, red fire truck. He had a big, shiny hat and a long, shiny hose. Mark loved to help people and put out fires.\nOne sunny day, Mark saw a small, harmless cat stuck in a tree. The cat was scared and crying. Mark said, \"Don't worry, little cat. I will help you.\" He climbed the tree and saved the cat. The cat was very happy and said, \"Thank you, Mark!\"\nJust then, something unexpected happened. The cat turned into a fairy! The fairy said, \"Thank you, Mark, for being so kind and helpful. I will give you a wish for saving me.\" Mark was very surprised and happy. He wished for a big, shiny fire truck that could make everyone's wishes come true. The fairy waved her wand, and Mark's fire truck became the most special fire truck in the world.",
+      "hit_eos": true,
+      "n_tokens": 185,
+      "rep_4": 0.007042253521126751
+    },
+    {
+      "id": "v09/s0",
+      "prompt": "Once upon a time, there was a friendly frog named Fred.",
+      "text": " Fred lived in a small pond. He liked to jump and play with his friends.\nOne day, Fred saw a big stick in the water. He wanted to make it a toy. So, he picked it up with his mouth. He tried to snap the stick in half.\nFred tried and tried, but the stick would not snap. His friends came to help. Together, they all snapped the stick. They were so happy and played with the stick all day long.",
+      "hit_eos": true,
+      "n_tokens": 98,
+      "rep_4": 0.0
+    },
+    {
+      "id": "v10/s0",
+      "prompt": "Once upon a time, in a small town, there lived a little bunny named Tim.",
+      "text": " Tim loved to spring and play with his friends in the green grass. One day, Tim's mom made a big, yummy pie for a party. She told Tim to be careful and not touch the pie.\nTim wanted to be a good bunny, so he did not touch the pie. But when his mom went inside, Tim felt helpless. He wanted to eat the pie so badly. He thought about what he could do.\nTim decided to be a good bunny and not touch the pie. He went outside and played with his friends. They had lots of fun, and when they got tired, they all sat down and ate the pie together. Tim was happy because he was a good bunny who listened to his mom.",
+      "hit_eos": true,
+      "n_tokens": 148,
+      "rep_4": 0.040322580645161255
+    },
+    {
+      "id": "v11/s0",
+      "prompt": "Once there was a brave girl who loved the sea.",
+      "text": " She wanted to explore it and see what new things she could find.\nOne day, she put on her special swimming suit and went to the beach. As she walked along the shore, she saw something special. It was a big, soft, velvet blanket. She was so excited that she ran over to it.\n\"Hello?\" She called out.\n\"Who are you?\" asked a voice from behind her.\n\"My name is Sarah,\" said a friendly voice.\nThe girl was so happy to find a friend. She couldn't believe it. \"My name is Amy,\" she said.\nThe two of them spent the day playing in the sand, jumping in the waves and swimming in the sea.\nAt the end of the day, Sarah had to go home. But she knew she would always remember her special day with her new friend, the velvet blanket.",
+      "hit_eos": true,
+      "n_tokens": 180,
+      "rep_4": 0.0
+    },
+    {
+      "id": "v12/s0",
+      "prompt": "Once upon a time, there was an alert little girl named Lizzie.",
+      "text": " She was so excited to go to the park with her family. She put on her favourite dress and ran to the door. But before she could get there, her mom said, \"Lizzie, wait until we get to the park. We'll get there quickly and then you can come back and play!\"\nSo Lizzie and her family went to the park, but it was already getting dark. Lizzie got a bit scared and wanted to go home. She started to cry and said, \"Mom, I don't want to go home! Please can we stay a bit longer?\"\nHer mom said, \"No, Lizzie. We have to go now. We have to go now.\" So they started to go home. Lizzie was so sad because she wanted to stay at the park. She tried to be brave and kept repeating, \"Please, can we stay a bit longer? Please, please, please?!\"\nHer mom said, \"No, we have to go home now. We can come back another day, okay?\"\nLizzie was a bit disappointed, but she understood. She stopped complaining and said, \"OK, Mom. I guess we can come back another day.\"\nAnd with that, the family went home. But Lizzie still felt a bit sad about the park, because she knew that next time they would come back again.",
+      "hit_eos": true,
+      "n_tokens": 274,
+      "rep_4": 0.05164319248826288
+    },
+    {
+      "id": "v13/s0",
+      "prompt": "Once upon a time, there was a little square.",
+      "text": " The square had a friend named Tim. Tim was a little boy. They liked to play together every day.\nOne day, Tim and the square went to the park. They saw a big hill. Tim said, \"Let's race to the top!\" The square agreed. They both started to run up the hill. Tim was very fast, but the square was faster.\nAs they reached the top of the hill, they saw a big, disgusting bug. Tim was scared, but the square said, \"Don't worry, I will help you!\" The square gave the bug a little push, and it fell down the hill. Tim and the square laughed and continued to play. They had a fun day at the park.",
+      "hit_eos": true,
+      "n_tokens": 149,
+      "rep_4": 0.017241379310344862
+    },
+    {
+      "id": "v14/s0",
+      "prompt": "Once upon a time, there was a little truck named Tim.",
+      "text": " Tim loved to load things onto his back. One day, Tim saw a big pile of rocks. He wanted to load the rocks onto his back.\nTim tried to load the rocks, but they were too heavy. Tim felt embarrassed. He didn't know what to do. Then, his friend, a strong truck named Sam, came by. Sam saw Tim was sad and asked, \"Why are you sad, Tim?\"\nTim told Sam about the rocks on his back. Sam wanted to help Tim. Together, they loaded the rocks onto Tim's back. Tim was happy again. They drove away, looking for more things to load.",
+      "hit_eos": true,
+      "n_tokens": 131,
+      "rep_4": 0.010000000000000009
+    },
+    {
+      "id": "v15/s0",
+      "prompt": "One day, a little girl named Lily was playing outside.",
+      "text": " It was a perfect sunny day. Lily loved to play in the sun and feel the warm air on her skin. She liked to run, jump, and laugh with her friends.\nAs Lily was playing, she saw a big puddle. She thought it would be fun to jump in it. So, she ran as fast as she could and jumped high in the air. But, she did not see a big rock in her way.\nLily stumbled on the rock and fell down. She was sad and her knee hurt. Her friend, Tom, came over to help her. He said, \"Are you okay, Lily?\" Lily nodded and said, \"Yes, I am fine. But my knee hurts a little.\"\nTom helped Lily stand up and they walked back to her house. They found Lily's mom in the kitchen. She saw Lily's knee and said, \"Oh, you must be careful when you run in the sun. Watch out for rocks!\" Lily's mom gave her a hug and a band-aid for her knee.\nAfter Lily's knee felt better, she and Tom went back outside to play. They had a perfect day playing in the sun and having fun. They were very careful, so they did not stumble again.",
+      "hit_eos": true,
+      "n_tokens": 255,
+      "rep_4": 0.004950495049504955
+    },
+    {
+      "id": "v16/s0",
+      "prompt": "Once upon a time, a little girl named Lily went to the park with her mom.",
+      "text": " Lily saw a big, red ball. She wanted to play with it. \"Can I play with the ball, mom?\" she asked. Her mom said, \"Yes, but be careful. It might be dangerous.\"\nLily started to play with the ball. She kicked it high in the sky. Then, the ball got stuck in a tree. Lily was sad. She wanted to get the ball down. Her mom said, \"Don't worry, we can get it down. Just wait here.\"\nLily waited and waited. She was very patient. Finally, a nice man came to the park. He saw Lily and her mom. \"Can I help you?\" he asked. Lily's mom said, \"Yes, please. We need help to get the ball down.\" The nice man got the ball down from the tree. Lily was happy. She said, \"Thank you!\" The nice man smiled and said, \"You're welcome. Have fun playing!\" And Lily played with her ball all day long.",
+      "hit_eos": true,
+      "n_tokens": 207,
+      "rep_4": 0.019736842105263164
+    },
+    {
+      "id": "v17/s0",
+      "prompt": "Once upon a time there was an enormous zoo.",
+      "text": " A big elephant lived inside the zoo and was very happy there.\nOne day the elephant decided to go for a walk and explore the zoo. He found a beautiful place with a grassy patch. He decided to lay down in the grass and rest.\nSuddenly he heard a voice say, \"What are you doing here?\" The elephant was startled and looked up. He saw a little girl standing near him.\nThe elephant said, \"I was just laying here, it's so nice and cool.\"\nThe little girl smiled and said, \"Well, you can stay here for a while if you'd like!\"\nThe elephant was very happy and thanked the girl. They both lay in the grass together and enjoyed the day.",
+      "hit_eos": true,
+      "n_tokens": 148,
+      "rep_4": 0.0
+    },
+    {
+      "id": "v18/s0",
+      "prompt": "Once upon a time, there was a bright red tomato.",
+      "text": " It lived in a big garden with many other tomatoes. They all liked to play and laugh together.\nOne day, the bright red tomato decided to go on an adventure. It rolled and rolled, looking for something fun to do. The tomato met a butterfly and asked, \"Do you want to come with me on an adventure?\"\nThe butterfly said, \"Yes, I would love to go with you!\" So, the bright red tomato and the butterfly went on their adventure together. They played in the sun and had lots of fun. They laughed and talked as they went on their adventure.\nAt the end of the day, the bright red tomato and the butterfly were very happy. They had a great time on their adventure. They went back to their garden and told all their friends about their fun day. From that day on, the bright red tomato and the butterfly were best friends. They went on many more adventures together, always having fun.",
+      "hit_eos": true,
+      "n_tokens": 193,
+      "rep_4": 0.07453416149068326
+    },
+    {
+      "id": "v19/s0",
+      "prompt": "Once upon a time there was a parrot.",
+      "text": " It was very fancy. One day, the parrot wanted to go on an adventure. So, it flew away!\nThe parrot flew very high and then it saw a big, fancy house. It flew inside and saw a lot of things it had never seen before. The parrot was so excited!\nThe parrot flew around the house and looked at all the fancy things. But then it heard something. It was another parrot! The parrot was bigger and it had something in its beak.\nThe parrot was scared. It flew away as fast as it could. But then the parrot heard a noise and it turned around. It saw that it was another parrot!\nThe parrot was scared but it stayed brave. It knew that it was safe and that its adventure was just for fun! So, it flew away and never came back. The parrot had a great adventure and it was very happy.",
+      "hit_eos": true,
+      "n_tokens": 181,
+      "rep_4": 0.039735099337748325
+    },
+    {
+      "id": "v20/s0",
+      "prompt": "Once upon a time, there was a big gray elephant named Ella.",
+      "text": " Ella lived in a jungle with many other animals. One day, Ella wanted to create something new for her friends to play with. She thought and thought, and then she had a great idea.\nElla decided to create a big, fun playground for all her friends to enjoy. She used sticks, leaves, and mud to build it. All her friends came to play and had so much fun! They played on the swings, slides, and even a seesaw.\nBut then, something unexpected happened. A little monkey named Max came to play too! Max loved the playground so much that he didn't want to leave. Ella and her friends didn't mind, they let Max stay and play. They all learned that sharing and playing together was the best way to have fun. And from that day on, Max joined them, and they all lived happily ever after.",
+      "hit_eos": true,
+      "n_tokens": 175,
+      "rep_4": 0.0
+    },
+    {
+      "id": "v21/s0",
+      "prompt": "Once upon a time, in a small town, there was a cold creek.",
+      "text": " Many animals lived near the creek. One day, a big bear came to the creek to drink water. He saw a little rabbit and said, \"I want to eat you, little rabbit!\"\nThe rabbit was scared and wanted to escape. He thought fast and said, \"Wait, big bear! If you let me go, I will help you find a bigger river to drink water from.\" The big bear liked this idea and agreed.\nThe rabbit led the bear to a big river. The bear drank and drank until he was not cold anymore. The rabbit said, \"Thank you, little rabbit! I was wrong. There is no bigger river. You are smart and kind.\" The big bear and the rabbit became good friends and lived happily near the cold creek.\nThe moral of the story is: Do not judge others by their size.",
+      "hit_eos": true,
+      "n_tokens": 173,
+      "rep_4": 0.0
+    },
+    {
+      "id": "v22/s0",
+      "prompt": "One day, a fat cat named Bob saw a big wheel.",
+      "text": " The wheel was red and blue. Bob wanted to play with the wheel. He pushed the wheel with his paw. The wheel rolled down the hill.\n\"Stop!\" said a little girl named Sue. \"That is my wheel! Please give it back!\" But Bob did not listen. He wanted to play with the wheel. Sue was sad.\nThen, something unexpected happened. A big wind came and blew the wheel away. Bob and Sue ran after the wheel. They ran and ran until they caught it. They were both happy. They decided to play together with the wheel, and they became good friends.",
+      "hit_eos": true,
+      "n_tokens": 125,
+      "rep_4": 0.030612244897959218
+    },
+    {
+      "id": "v23/s0",
+      "prompt": "Once upon a time, there was a rare bird named Blue.",
+      "text": " Blue was very fast. He liked to speed through the sky. One day, Blue saw a little girl named Lily. Lily was sad.\nBlue flew down and said, \"Why are you sad, Lily?\" Lily looked up and said, \"I lost my toy. It is in the tree, but I can't reach it.\" Blue wanted to help Lily.\nBlue used his speed to fly up to the tree. He looked for the toy. He found it and gave it to Lily. Lily was happy. She said, \"Thank you, Blue!\" Blue and Lily became best friends.",
+      "hit_eos": true,
+      "n_tokens": 122,
+      "rep_4": 0.0
+    },
+    {
+      "id": "v24/s0",
+      "prompt": "Once upon a time there was a young girl named Joanna.",
+      "text": " She had long, curly hair and loved to dress in fancy clothes. One day, Joanna was playing in the garden when she found a large, black box. She asked her dad what it was, but he said it was a mystery and she had to find out.\nJoanna was curious, so she carefully opened the box. Inside, she found a big, shiny dress and some old clothes. She put on the dress and a pair of shoes, and then she went outside to show her dad.\nHe smiled and said, \"Wow, you look so fancy!\" Joanna was so happy that she had solved the mystery. She twirled around and around and laughed. From then on, Joanna always knew she could solve any mystery!",
+      "hit_eos": true,
+      "n_tokens": 152,
+      "rep_4": 0.0
+    },
+    {
+      "id": "v25/s0",
+      "prompt": "One day, a little cat and a tiny mouse played a game of hide and seek.",
+      "text": " The cat was very good at hiding, but the mouse was persistent. He wanted to find the best hiding spot.\n\"Let's hide under the big tree,\" said the cat. The mouse agreed, and they both ran to the tree. The cat hid first and the mouse closed his eyes. But then, a big dog came and wanted to play too.\n\"You can't hide here,\" said the dog. \"You're too small!\" The cat and the mouse were sad. They didn't know what to do.\nThe cat had an idea. \"Let's play a new game,\" he said. \"We can race to the big tree and back.\" The mouse agreed, and they both raced to the tree. The dog tried to catch them, but he couldn't.\nIn the end, the cat, the mouse, and the dog all became friends. They learned that playing together was more fun than playing a game alone.",
+      "hit_eos": true,
+      "n_tokens": 193,
+      "rep_4": 0.03424657534246578
+    },
+    {
+      "id": "h01/s1",
+      "prompt": "Once upon a time, a small turtle named Pip wanted to see the top of the hill.",
+      "text": " He was very excited to get there and he started walking up the hill.\nWhen Pip reached the top of the hill, he saw a beautiful view. But when he looked around, he noticed that something was wrong. All of the trees around the hill were dead.\nPip was very sad and he asked the tree, \"Why did all the trees die?\"\nThe tree said, \"They were very sick and couldn't stand the strength. They have lost all their leaves and plants.\"\nPip was sad too, but he still wanted to see the view. He looked around, and saw a beautiful lake. He thought it was the perfect place to watch the view, and he knew that he could also feel that the lake was very sad.\nSo, Pip decided to stop walking up the hill and take a moment to watch the view. Then he could feel the sadness slowly coming back to him.\nThe moral of this story is that we should always try to appreciate the beauty of nature, even when it is dead.",
+      "hit_eos": true,
+      "n_tokens": 211,
+      "rep_4": 0.011494252873563204
+    },
+    {
+      "id": "h02/s1",
+      "prompt": "Mia found a shiny blue key under her bed one morning.",
+      "text": " She was so excited and couldn't wait to find out what it opened. She ran to her mum and dad to show them the key.\n\"What is it?\" Mia asked.\nMum and dad smiled. \"It's a surprise,\" they said. \"But you'll have to wait until tomorrow to find out.\"\nMia was so curious, but she couldn't wait any longer. She grabbed the key and ran outside to the garden. She put the key in the lock and twisted it. Suddenly, the door opened!\nMia gasped. Outside the garden, there was a big blue box. She had solved the mystery.\nMia grabbed the box and opened it carefully. Inside, she found a toy car. She was so happy and she ran to show her parents.\n\"I solved the mystery!\" she shouted.\nMum and dad smiled. They were proud of Mia for solving the mystery.",
+      "hit_eos": true,
+      "n_tokens": 186,
+      "rep_4": 0.0071428571428571175
+    },
+    {
+      "id": "h03/s1",
+      "prompt": "The old dog Rufus could not run fast anymore, but he still loved the park.",
+      "text": " Every day he would run and play in the park.\nOne day, Rufus saw a small rabbit. The rabbit hopped away and Rufus chased after it.\nThe rabbit was so fast that Rufus couldn't keep up. He stopped and watched as the rabbit hopped away. Then Rufus saw something in the distance. It was a rabbit that was even faster than the one he chased. It was running so quickly that Rufus couldn't keep up.\nHe was so sad he couldn't keep up with the rabbit. He wanted to go home, but he was too slow. As he watched the rabbit run away, Rufus cried. He knew he would never be able to catch up with the rabbit.",
+      "hit_eos": true,
+      "n_tokens": 152,
+      "rep_4": 0.04347826086956519
+    },
+    {
+      "id": "h04/s1",
+      "prompt": "It was raining, and Ben and his sister had to stay inside all day.",
+      "text": " The rain was loud and made them feel bored. They looked out the window and saw the raindrops falling on the glass.\n\"I want to play in the rain!\" said Ben.\n\"Me too!\" said Lily.\nTheir mom smiled and said, \"Okay, but you have to wear your raincoats and boots. And don't go too far in the house. And don't get your boots wet and dirty.\"\nBen and Lily put on their raincoats and boots and ran outside. They splashed in the puddles and laughed. They saw a hose on the grass and picked it up. They tried to spray each other with the hose. They had fun.\nBut then they heard a loud thunder. They stopped and looked at the sky. It was dark and gray. They felt drops of water on their faces. It was raining!\n\"Oh no!\" said Ben. \"We have to go back inside. Mom will be mad if we are wet and dirty.\"\n\"But I want to play!\" said Lily. \"It's not raining. It's just rain.\"\n\"I know, but we have to listen to mom. She said we have to stay inside. Come on, let's go.\" said Ben.\nThey dropped the hose and ran to the house. They knocked on the door and their mom opened it. She smiled and said, \"You two are wet and dirty. Come in and change your clothes. Then you can have some cookies and",
+      "hit_eos": false,
+      "n_tokens": 300,
+      "rep_4": 0.012931034482758674
+    },
+    {
+      "id": "h05/s1",
+      "prompt": "A little cloud lived high in the sky and wished it could be a rainbow.",
+      "text": " So every day it would try and grow taller, but it just wasn't getting any better. One day, it started to rain and the cloud became very wet. Then the rain made a rainbow. The little cloud was so happy and it flew around in the sky.\nBut then it got a terrible cold and it started to rain again. The little cloud was scared and started to cry. Suddenly a big, bright rainbow appeared in the sky and the cloud was happy again. It flew around in the sky, looking for more rainbows. And every day it was happier and brighter than before.",
+      "hit_eos": true,
+      "n_tokens": 120,
+      "rep_4": 0.04950495049504955
+    },
+    {
+      "id": "h06/s1",
+      "prompt": "Grandma gave Leo a seed and told him to plant it by the window.",
+      "text": " Every morning he went outside to find a nice spot to plant the seed and make sure it had enough water and sunshine.\nOne day, he noticed that the seed was starting to grow and he noticed a small green sprout poking out from the soil. He was so excited and he ran to tell Grandma.\n\"Grandma! Grandma! I'm growing a plant from a seed!\" he said.\n\"That's wonderful, Leo,\" Grandma said. \"You are so persistent and you will grow a beautiful plant.\"\nLeo smiled, proud of his hard work. He continued to look for more seeds and planted them in the soil. Every morning he would go out to the garden to watch as the plant grew taller and taller.\nAnd, each day, when the sun was shining, Leo was happy to see that he had grown a beautiful plant.",
+      "hit_eos": true,
+      "n_tokens": 173,
+      "rep_4": 0.0
+    },
+    {
+      "id": "h07/s1",
+      "prompt": "On the first day of school, Zoe felt shy and held her mom's hand tight.",
+      "text": " Zoe was nervous but she was determined to do her best.\nWhen Zoe arrived at school, she saw a new teacher who was very friendly and smiled at her. The teacher gave Zoe a box of cereal and said it was for her to try.\nWhen Zoe looked in the box, she saw that the cereal was very yummy. She was excited to try it and asked her teacher how she could eat it.\nThe teacher said, \"First, let's try the cereal.\" She showed Zoe how to put the cereal in her mouth and chew it.\nZoe felt a little scared, but she was brave and tried the cereal. It was yummy and she liked it.\nThe teacher said, \"Good job, Zoe! You were so brave and you tried the cereal.\" Zoe smiled and said, \"I'm proud of myself!\"",
+      "hit_eos": true,
+      "n_tokens": 171,
+      "rep_4": 0.007352941176470562
+    },
+    {
+      "id": "h08/s1",
+      "prompt": "Sam the squirrel hid his nuts in a hole, but one day the nuts were gone.",
+      "text": " He was so sad! He was about to give up, when he saw something else in the grass. It was a big juicy nut!\nSam hopped over and grabbed the nut, but he heard a loud noise. It was a bird, flying above him. The bird was looking for something to eat.\nSam said to the bird, \"I have a nut. Do you want it?\"\nThe bird replied, \"Yes, I would like it!\"\nSo, Sam gave the bird the nut. The bird ate it and said, \"Thank you, Sam. Now I am happy!\"\nSam smiled and said, \"You're welcome! I am glad I could help.\"\nAnd they both went their separate ways, happy and full.",
+      "hit_eos": true,
+      "n_tokens": 153,
+      "rep_4": 0.0
+    },
+    {
+      "id": "h09/s1",
+      "prompt": "There was a big red truck that did not like to get dirty.",
+      "text": " The truck was always filthy because it played in the mud all day. The truck's driver, Tom, knew that it was time to get dirty.\nOne day, Tom had an idea. He would put soap on the truck to make it clean. But when he tried to put soap on the truck, it did not work. The truck was still dirty and smelly.\nTom was sad that the truck did not get clean. He tried to wash the truck with water, but the soap did not come out. In the end, the truck stayed filthy and Tom was not happy.",
+      "hit_eos": true,
+      "n_tokens": 119,
+      "rep_4": 0.020618556701030966
+    },
+    {
+      "id": "h10/s1",
+      "prompt": "Anna and her friend Kim built a fort out of pillows and blankets.",
+      "text": " They were very proud of their fort. They liked to pretend they were in a different world. They had a lot of fun with their fort.\nOne day, Anna's mom said they had to go to the doctor. Anna did not like the doctor. She was scared of the needles and the cold stethoscope. She did not want to go. She begged her mom to let them stay home.\n\"Please, mom, can we stay home?\" Anna asked.\n\"No, sweetie, we have to go. The doctor will check if you are healthy and strong. It won't hurt, I promise. You can bring your fort with you, okay?\" Mom said.\nAnna nodded, but she was still worried. She packed her fort in a big bag and got in the car. She waved goodbye to her fort and hoped Kim would be okay.\nWhen they got to the doctor's office, Anna saw many other kids who were waiting in line. Some of them were crying, some of them were smiling, and some of them were quiet. Anna felt shy and hid behind her mom.\n\"Hi, Anna, I'm Lily, your friend. Don't worry, you'll be fine. Do you want to play with me in the car?\" Lily said.\nAnna shook her head. She did not want to play with Lily. She thought Lily was silly and loud. She wanted to go home.\n\"No, thank you, Lily. I have to",
+      "hit_eos": false,
+      "n_tokens": 300,
+      "rep_4": 0.02155172413793105
+    }
+  ]
+}
