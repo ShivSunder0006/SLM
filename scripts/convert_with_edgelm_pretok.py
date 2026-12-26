@@ -25,8 +25,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 LLAMA = REPO / "third_party" / "llama.cpp"
-# The converter's check-string hash for the EdgeLM tokenizer (measured with --print-hash).
-EDGELM_PRETOK_HASH = "TO_PIN"
+# The converter's check-string hash for the EdgeLM tokenizer (sha 71c981…), measured with
+# --print-hash on 2026-12-26 (ADR-024).
+EDGELM_PRETOK_HASH = "9b8646b2081b39104b34bf7453eb7e658094329274084f5403bca8eee21c0b0b"
 PRE_NAME = "gpt-2"
 
 

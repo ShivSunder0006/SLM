@@ -122,3 +122,17 @@ def test_pin_check_passes():
     r = subprocess.run([sys.executable, str(REPO / "scripts/check_llamacpp_pin.py")],
                        capture_output=True, text=True)  # fmt: skip
     assert r.returncode == 0, r.stdout
+
+
+def test_harness_modes_agree(tiny_gguf):
+    from edgelm.export.logit_parity import llamacpp_last_logits, run_tool
+
+    rng = np.random.default_rng(3)
+    seqs = [[0, *rng.integers(3, 8192, size=n).tolist()] for n in (5, 17, 9)]
+    last = llamacpp_last_logits(tiny_gguf["gguf"], seqs)
+    for s, row in zip(seqs, last, strict=True):
+        full = run_tool("all", tiny_gguf["gguf"], [s]).reshape(len(s), -1)
+        np.testing.assert_allclose(row, full[-1], rtol=0, atol=1e-4)
+    gen = run_tool("greedy", tiny_gguf["gguf"], seqs, max_new=4)
+    assert [g[0] for g in gen] == [int(np.argmax(r)) for r in last]
+    assert all(1 <= len(g) <= 4 for g in gen)

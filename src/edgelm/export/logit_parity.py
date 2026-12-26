@@ -31,20 +31,50 @@ def torch_logits_fp16_weights(model: torch.nn.Module, tokens: np.ndarray) -> np.
     return logits.float().numpy()
 
 
+def write_ragged(path: Path, seqs) -> None:
+    lens = np.array([len(x) for x in seqs], dtype=np.int32)
+    flat = np.concatenate([np.asarray(x, dtype=np.int32) for x in seqs]) if len(seqs) else []
+    with open(path, "wb") as f:
+        np.array([len(seqs)], dtype=np.int32).tofile(f)
+        lens.tofile(f)
+        np.asarray(flat, dtype=np.int32).tofile(f)
+
+
+def read_ragged(path: Path) -> list[list[int]]:
+    a = np.fromfile(path, dtype=np.int32)
+    n = int(a[0])
+    lens, flat = a[1 : 1 + n], a[1 + n :]
+    out, i = [], 0
+    for ln in lens:
+        out.append(flat[i : i + ln].tolist())
+        i += ln
+    return out
+
+
+def run_tool(mode: str, gguf, seqs, tool=DEFAULT_TOOL, threads: int = 4, max_new: int = 300):
+    """Run ``tools/edgelm_logits`` in ``mode`` (all | last | greedy) on token sequences."""
+    with tempfile.TemporaryDirectory() as d:
+        inp, out = Path(d) / "in.bin", Path(d) / "out.bin"
+        write_ragged(inp, seqs)
+        cmd = [str(tool), mode, str(gguf), str(inp), str(out), str(threads), str(max_new)]
+        subprocess.run(cmd, check=True, capture_output=True)
+        if mode == "greedy":
+            return read_ragged(out)
+        return np.fromfile(out, dtype=np.float32)
+
+
 def llamacpp_logits(
     gguf: str | Path, tokens: np.ndarray, tool: str | Path = DEFAULT_TOOL, threads: int = 4
 ) -> np.ndarray:
+    """All-position logits ``[n, T, V]`` for a rectangular batch of token ids."""
     n, t = tokens.shape
-    with tempfile.TemporaryDirectory() as d:
-        tok_path, out_path = Path(d) / "tokens.bin", Path(d) / "logits.bin"
-        tokens.astype(np.int32).tofile(tok_path)
-        subprocess.run(
-            [str(tool), str(gguf), str(tok_path), str(n), str(t), str(out_path), str(threads)],
-            check=True,
-            capture_output=True,
-        )
-        out = np.fromfile(out_path, dtype=np.float32)
-    return out.reshape(n, t, -1)
+    flat = run_tool("all", gguf, list(tokens), tool, threads)
+    return flat.reshape(n, t, -1)
+
+
+def llamacpp_last_logits(gguf, seqs, tool=DEFAULT_TOOL, threads: int = 4) -> np.ndarray:
+    """Last-position logits ``[n, V]`` for sequences of any lengths."""
+    return run_tool("last", gguf, seqs, tool, threads).reshape(len(seqs), -1)
 
 
 def _log_softmax(x: np.ndarray) -> np.ndarray:

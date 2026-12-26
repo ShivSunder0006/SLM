@@ -1,0 +1,20 @@
+{
+  "llama_cpp_commit": "d5805a310531ead22814f7be4c148252bb0bcb4b",
+  "files": {
+    "F16": {
+      "path": "edgelm-100m-f16.gguf",
+      "bytes": 201705312,
+      "sha256": "ace4ce1d3bfcec6d037d4e238e35c284b445a4adef7b0fa6cf41b82a3d91b66c"
+    },
+    "Q8_0": {
+      "path": "edgelm-100m-q8_0.gguf",
+      "bytes": 107335904,
+      "sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23"
+    },
+    "Q4_K_M": {
+      "path": "edgelm-100m-q4_k_m.gguf",
+      "bytes": 61819616,
+      "sha256": "4163bb7e5b71ba153aa84c54f82a6db72fe2a8b4078b42d0712783263131395f"
+    }
+  }
+}

@@ -792,3 +792,21 @@ Exploratory, read after the result and not a criterion: in 34 of 40 items the cl
 6. **Desktop CPU benchmark (step 9).** It runs in the container, which is Docker on WSL2, not native Windows. `cpu_bench.json` records that, and the README must say so.
 
 **Part A result** (`benchmarks/results/phase9_part_a.json`, random-init tiny and 100M, dev tokenizer): HF parity max |Δ| 0.0, GGUF metadata all pass, 6/6 stress strings identical, F16 logit parity within the AC4 thresholds (100M: top-1 100%, mean KL 1.7e-8, max |Δ| 9.9e-4), quantization to Q8_0 and Q4_K_M with no fallback, pin check ok. Random weights check the pipeline only; Part B measures quality on `step_8170`.
+
+## ADR-025: Phase 9 result, and Q8_0 as the app's single model file (2026-12-26, Phase 9)
+
+**Status: accepted by the owner (2026-12-26).**
+
+**Result.** Phase 9 Part B ran on `step_8170` (sha `017d1955…`) in `edgelm-dev` (ADR-024). P9-AC1 to AC8 pass; **P9-AC9 fails for Q4_K_M**. Results are in `benchmarks/results/{export_parity,quant_files,quant_quality,cpu_bench}.json` and rendered in `experiments/quantization/report.md`.
+
+- P9-AC5: GGUF-F16 test.txt PPL 3.6773 vs PyTorch llama.cpp protocol 3.6772 (Phase 8), 5,218 chunks each.
+- P9-AC6: Q8_0 107.3 MB, PPL 3.6801 (+0.0028), mean KLD 0.000171, same top token 99.40%, greedy output matches F16 for 101.8 tokens on average. Q4_K_M 61.8 MB, PPL 3.7157 (+0.0384), mean KLD 0.007969, same top token 96.09%, 24.4 tokens.
+- P9-AC9 (87 pool triples, 1,827 clue contexts, relative scoring): same winner as FP32 for F16 100.00%, **Q8_0 99.12% (pass)**, **Q4_K_M 97.10% (fail; threshold 98%)**. Mean |Δ log-odds| is 0.032 for Q8_0 and 0.205 for Q4_K_M. The threshold is not changed.
+- The pre-tokenizer hash for the real tokenizer is pinned in `scripts/convert_with_edgelm_pretok.py` (`9b8646b2…` → "gpt-2").
+
+**Decision.** The Android app ships **one model file, Q8_0** (`edgelm-100m-q8_0.gguf`, sha `04ad8072…`), for both story continuation and Tug of Words. Q8_0 passes every Phase 9 criterion, including the game check, and 107 MB is acceptable on a phone. Q4_K_M is not used in the app. It stays a measured result in the reports, where the README shows its failed P9-AC9.
+
+**Consequences.**
+- Phase 10 bundles Q8_0 only. On-device speed and memory are measured for Q8_0. If Q8_0 is too slow on the target phone, that is a new decision recorded in an ADR, not a silent switch to Q4_K_M.
+- The README and MODEL_CARD (Phase 11) report all three formats from the results JSON, including the Q4_K_M P9-AC9 failure.
+- Desktop numbers are from Docker on WSL2 (AMD Ryzen 7 7435HS, 16 logical CPUs). At 4 threads, Q8_0 generates 218.7 tok/s.

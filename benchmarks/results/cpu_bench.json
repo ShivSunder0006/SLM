@@ -1,0 +1,188 @@
+{
+  "env": {
+    "where": "edgelm-dev Docker container on WSL2 (ADR-024), not native Windows",
+    "cpu": "AMD Ryzen 7 7435HS",
+    "logical_cpus": 16,
+    "ram_gib_visible": 7.7,
+    "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "python": "3.11.18",
+    "torch": "2.16.0+cpu",
+    "git_commit": "6bd3cc325da3d6b87830c0e0341833031199d635",
+    "llama_cpp": {
+      "pinned_commit": "d5805a3",
+      "pinned_build": 13683,
+      "errors": [],
+      "submodule_commit": "d5805a310531ead22814f7be4c148252bb0bcb4b",
+      "binaries": {
+        "llama-tokenize": {
+          "build": 13683,
+          "commit": "d5805a310"
+        },
+        "llama-perplexity": {
+          "build": 13683,
+          "commit": "d5805a310"
+        },
+        "llama-quantize": {
+          "build": 13683,
+          "commit": "d5805a310"
+        },
+        "llama-bench": {
+          "build": 13683,
+          "commit": "d5805a310"
+        },
+        "llama-completion": {
+          "build": 13683,
+          "commit": "d5805a310"
+        }
+      },
+      "android_cmake": "absent (checked again in Phase 10)",
+      "ok": true
+    }
+  },
+  "settings": "-p 128 -n 128 -t 4,8 -r 5 -o json",
+  "runs": {
+    "F16": [
+      {
+        "n_threads": 4,
+        "n_prompt": 128,
+        "n_gen": 0,
+        "avg_ts": 1577.521534,
+        "stddev_ts": 112.511882,
+        "model_size": 201421824,
+        "model_type": "llama ?B F16",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      },
+      {
+        "n_threads": 4,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "avg_ts": 121.77068,
+        "stddev_ts": 5.891232,
+        "model_size": 201421824,
+        "model_type": "llama ?B F16",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      },
+      {
+        "n_threads": 8,
+        "n_prompt": 128,
+        "n_gen": 0,
+        "avg_ts": 2612.51415,
+        "stddev_ts": 124.53086,
+        "model_size": 201421824,
+        "model_type": "llama ?B F16",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      },
+      {
+        "n_threads": 8,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "avg_ts": 117.085097,
+        "stddev_ts": 4.790957,
+        "model_size": 201421824,
+        "model_type": "llama ?B F16",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      }
+    ],
+    "Q8_0": [
+      {
+        "n_threads": 4,
+        "n_prompt": 128,
+        "n_gen": 0,
+        "avg_ts": 1445.659787,
+        "stddev_ts": 131.074556,
+        "model_size": 107049984,
+        "model_type": "llama ?B Q8_0",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      },
+      {
+        "n_threads": 4,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "avg_ts": 218.677684,
+        "stddev_ts": 0.642979,
+        "model_size": 107049984,
+        "model_type": "llama ?B Q8_0",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      },
+      {
+        "n_threads": 8,
+        "n_prompt": 128,
+        "n_gen": 0,
+        "avg_ts": 1730.831988,
+        "stddev_ts": 24.81937,
+        "model_size": 107049984,
+        "model_type": "llama ?B Q8_0",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      },
+      {
+        "n_threads": 8,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "avg_ts": 193.36963,
+        "stddev_ts": 17.443197,
+        "model_size": 107049984,
+        "model_type": "llama ?B Q8_0",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      }
+    ],
+    "Q4_K_M": [
+      {
+        "n_threads": 4,
+        "n_prompt": 128,
+        "n_gen": 0,
+        "avg_ts": 1613.29864,
+        "stddev_ts": 97.455671,
+        "model_size": 61533696,
+        "model_type": "llama ?B Q4_K - Medium",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      },
+      {
+        "n_threads": 4,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "avg_ts": 310.347811,
+        "stddev_ts": 2.947384,
+        "model_size": 61533696,
+        "model_type": "llama ?B Q4_K - Medium",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      },
+      {
+        "n_threads": 8,
+        "n_prompt": 128,
+        "n_gen": 0,
+        "avg_ts": 2500.116976,
+        "stddev_ts": 20.676049,
+        "model_size": 61533696,
+        "model_type": "llama ?B Q4_K - Medium",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      },
+      {
+        "n_threads": 8,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "avg_ts": 315.048655,
+        "stddev_ts": 9.040353,
+        "model_size": 61533696,
+        "model_type": "llama ?B Q4_K - Medium",
+        "build_commit": "d5805a310",
+        "cpu_info": "AMD Ryzen 7 7435HS"
+      }
+    ]
+  },
+  "P9-AC7": {
+    "formats": 3,
+    "rows": 12,
+    "pass": true
+  }
+}

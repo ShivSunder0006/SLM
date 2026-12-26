@@ -1,0 +1,128 @@
+{
+  "files": {
+    "llama_cpp_commit": "d5805a310531ead22814f7be4c148252bb0bcb4b",
+    "files": {
+      "F16": {
+        "path": "edgelm-100m-f16.gguf",
+        "bytes": 201705312,
+        "sha256": "ace4ce1d3bfcec6d037d4e238e35c284b445a4adef7b0fa6cf41b82a3d91b66c"
+      },
+      "Q8_0": {
+        "path": "edgelm-100m-q8_0.gguf",
+        "bytes": 107335904,
+        "sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23"
+      },
+      "Q4_K_M": {
+        "path": "edgelm-100m-q4_k_m.gguf",
+        "bytes": 61819616,
+        "sha256": "4163bb7e5b71ba153aa84c54f82a6db72fe2a8b4078b42d0712783263131395f"
+      }
+    }
+  },
+  "perplexity": {
+    "settings": {
+      "ctx": 512,
+      "batch": 512,
+      "threads": 16,
+      "file": "test.txt"
+    },
+    "F16": {
+      "ppl": 3.6773,
+      "ppl_err": 0.00685,
+      "n_chunks": 5218
+    },
+    "Q8_0": {
+      "ppl": 3.680057,
+      "ppl_err": 0.006863,
+      "mean_kld": 0.000171,
+      "mean_kld_err": 0.0,
+      "same_top_p_pct": 99.404,
+      "same_top_p_pct_err": 0.007,
+      "ppl_base": 3.673343,
+      "ppl_base_err": 0.006821,
+      "delta_ppl_vs_f16": 0.0027570000000003425
+    },
+    "Q4_K_M": {
+      "ppl": 3.715656,
+      "ppl_err": 0.006934,
+      "mean_kld": 0.007969,
+      "mean_kld_err": 1.1e-05,
+      "same_top_p_pct": 96.09,
+      "same_top_p_pct_err": 0.017,
+      "ppl_base": 3.673343,
+      "ppl_base_err": 0.006821,
+      "delta_ppl_vs_f16": 0.03835600000000028
+    },
+    "P9-AC5": {
+      "pytorch_llamacpp_protocol_ppl": 3.677203690388542,
+      "pytorch_n_chunks": 5218,
+      "gguf_f16_ppl": 3.6773,
+      "gguf_f16_n_chunks": 5218,
+      "rel_diff": 2.6190991733646568e-05,
+      "max_rel": 0.005,
+      "pass": true
+    }
+  },
+  "generations": {
+    "settings": {
+      "decoding": "greedy (argmax, first max on ties)",
+      "max_new": 300,
+      "n_prompts": 50,
+      "stop": "after EOS (id 1)"
+    },
+    "F16": {
+      "distinct_1": 0.1223508191793176,
+      "distinct_2": 0.5290019688020596,
+      "distinct_3": 0.8032962002136426,
+      "mean_rep_4": 0.02697427194542625,
+      "mean_tokens": 165.08,
+      "eos_rate": 0.92
+    },
+    "Q8_0": {
+      "distinct_1": 0.11743929359823399,
+      "distinct_2": 0.5242401779095627,
+      "distinct_3": 0.8052277819268111,
+      "mean_rep_4": 0.02355575908989973,
+      "mean_tokens": 168.6,
+      "eos_rate": 0.92,
+      "mean_tokens_until_divergence_vs_f16": 101.78,
+      "identical_to_f16": 16
+    },
+    "Q4_K_M": {
+      "distinct_1": 0.10738345459444894,
+      "distinct_2": 0.5090884427563754,
+      "distinct_3": 0.7892652280797596,
+      "mean_rep_4": 0.03412222018033435,
+      "mean_tokens": 184.48,
+      "eos_rate": 0.9,
+      "mean_tokens_until_divergence_vs_f16": 24.4,
+      "identical_to_f16": 0
+    }
+  },
+  "game_P9_AC9": {
+    "n_triples": 87,
+    "n_contexts_scored": 1827,
+    "rule": "winner = sign of the relative score s - s0 (ADR-023)",
+    "min_agreement": 0.98,
+    "pool_sha256": "0de6d9eb99702d1a078b4c184e3772b022d179abcf03672358922d6e3566f3ea",
+    "F16": {
+      "winner_agreement": 1.0,
+      "mean_abs_delta_log_odds": 0.0009669775801127857,
+      "max_abs_delta_log_odds": 0.0048409104347229,
+      "pass": true
+    },
+    "Q8_0": {
+      "winner_agreement": 0.9912424740010947,
+      "mean_abs_delta_log_odds": 0.032205685785345835,
+      "max_abs_delta_log_odds": 0.17495298385620117,
+      "pass": true
+    },
+    "Q4_K_M": {
+      "winner_agreement": 0.9709906951286261,
+      "mean_abs_delta_log_odds": 0.20494612466053436,
+      "max_abs_delta_log_odds": 1.1689539551734924,
+      "pass": false
+    },
+    "P9-AC9": false
+  }
+}

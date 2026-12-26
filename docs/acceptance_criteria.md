@@ -102,14 +102,15 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P9-AC1 | 9 | HF export logits match EdgeLM with max \|Δ\| ≤ 1e-4 in FP32. | pending |
-| P9-AC2 | 9 | The GGUF metadata assertions all pass. | pending |
-| P9-AC3 | 9 | Tokenizer parity is 100% on 2,000 stories plus the stress strings, including BOS. | pending |
-| P9-AC4 | 9 | F16 logit parity meets all three thresholds: top-1 ≥ 99%, mean KL ≤ 1e-3, max \|Δ\| ≤ 0.1. | pending |
-| P9-AC5 | 9 | \|PPL_PyTorch − PPL_GGUF-F16\| / PPL_PyTorch ≤ 0.5% under the llamacpp protocol. | pending |
-| P9-AC6 | 9 | For Q8_0 and Q4_K_M, `quant_quality.json` stores measured PPL, ΔPPL vs F16, mean KLD, same-top-token %, size and SHA-256, distinct-n, rep-4 and tokens until divergence. | pending |
-| P9-AC7 | 9 | `cpu_bench.json` covers 3 formats × 2 thread counts. | pending |
-| P9-AC8 | 9 | `check_llamacpp_pin.py` passes. | pending |
+| P9-AC1 | 9 | HF export logits match EdgeLM with max \|Δ\| ≤ 1e-4 in FP32. | pass (2026-12-26): max \|Δ\| 0.0 on step_8170 (`export_parity.json`) |
+| P9-AC2 | 9 | The GGUF metadata assertions all pass. | pass (2026-12-26): 0 mismatches (`export_parity.json`) |
+| P9-AC3 | 9 | Tokenizer parity is 100% on 2,000 stories plus the stress strings, including BOS. | pass (2026-12-26): 2,000 test stories + 10 stress strings, 0 mismatches, BOS included |
+| P9-AC4 | 9 | F16 logit parity meets all three thresholds: top-1 ≥ 99%, mean KL ≤ 1e-3, max \|Δ\| ≤ 0.1. | pass (2026-12-26): top-1 99.95%, mean KL 9.9e-8, max \|Δ\| 0.0064 (2,048 positions) |
+| P9-AC5 | 9 | \|PPL_PyTorch − PPL_GGUF-F16\| / PPL_PyTorch ≤ 0.5% under the llamacpp protocol. | pass (2026-12-26): 3.6772 (PyTorch) vs 3.6773 (GGUF-F16), 5,218 chunks each |
+| P9-AC6 | 9 | For Q8_0 and Q4_K_M, `quant_quality.json` stores measured PPL, ΔPPL vs F16, mean KLD, same-top-token %, size and SHA-256, distinct-n, rep-4 and tokens until divergence. | pass (2026-12-26): all measured in `quant_quality.json` |
+| P9-AC7 | 9 | `cpu_bench.json` covers 3 formats × 2 thread counts. | pass (2026-12-26): 12 rows (`cpu_bench.json`; Docker on WSL2, ADR-024) |
+| P9-AC8 | 9 | `check_llamacpp_pin.py` passes. | pass (2026-12-26) for the submodule and binaries; the Android CMake check runs in Phase 10 |
+| P9-AC9 | 9 | On the game-pool contexts (ADR-023: 87 triples, relative scoring), Q8_0 and Q4_K_M pick the same winner as PyTorch FP32 in at least 98% of contexts; mean \|Δ log-odds\| recorded. | **fail** (2026-12-26): Q8_0 99.12% pass, Q4_K_M 97.10% fail (1,827 contexts); ADR-025 ships Q8_0 |
 
 ## Phase 10: Android deployment
 

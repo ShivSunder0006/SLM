@@ -1,0 +1,112 @@
+{
+  "env": {
+    "where": "edgelm-dev Docker container on WSL2 (ADR-024), not native Windows",
+    "cpu": "AMD Ryzen 7 7435HS",
+    "logical_cpus": 16,
+    "ram_gib_visible": 7.7,
+    "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "python": "3.11.18",
+    "torch": "2.16.0+cpu",
+    "git_commit": "6bd3cc325da3d6b87830c0e0341833031199d635",
+    "llama_cpp": {
+      "pinned_commit": "d5805a3",
+      "pinned_build": 13683,
+      "errors": [],
+      "submodule_commit": "d5805a310531ead22814f7be4c148252bb0bcb4b",
+      "binaries": {
+        "llama-tokenize": {
+          "build": 13683,
+          "commit": "d5805a310"
+        },
+        "llama-perplexity": {
+          "build": 13683,
+          "commit": "d5805a310"
+        },
+        "llama-quantize": {
+          "build": 13683,
+          "commit": "d5805a310"
+        },
+        "llama-bench": {
+          "build": 13683,
+          "commit": "d5805a310"
+        },
+        "llama-completion": {
+          "build": 13683,
+          "commit": "d5805a310"
+        }
+      },
+      "android_cmake": "absent (checked again in Phase 10)",
+      "ok": true
+    }
+  },
+  "checkpoint_sha256": "017d19552f71a3bd5877019f2f02203f3626475b0638802e896d274625a14162",
+  "P9-AC1": {
+    "hf_parity_max_abs": 0.0,
+    "tolerance": 0.0001,
+    "pass": true
+  },
+  "pretok": {
+    "chkhsh": "9b8646b2081b39104b34bf7453eb7e658094329274084f5403bca8eee21c0b0b",
+    "mapped_to": "gpt-2"
+  },
+  "P9-AC2": {
+    "errors": [],
+    "pass": true,
+    "metadata": {
+      "general.architecture": "llama",
+      "general.type": "model",
+      "general.name": "Hf",
+      "general.size_label": "101M",
+      "llama.block_count": 15,
+      "llama.context_length": 512,
+      "llama.embedding_length": 768,
+      "llama.feed_forward_length": 2048,
+      "llama.attention.head_count": 12,
+      "llama.attention.head_count_kv": 4,
+      "llama.rope.freq_base": 10000.0,
+      "llama.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+      "llama.attention.key_length": 64,
+      "llama.attention.value_length": 64,
+      "general.file_type": 1,
+      "llama.vocab_size": 8192,
+      "llama.rope.dimension_count": 64,
+      "general.quantization_version": 2,
+      "tokenizer.ggml.model": "gpt2",
+      "tokenizer.ggml.pre": "gpt-2",
+      "tokenizer.ggml.tokens": 8192,
+      "tokenizer.ggml.token_type": 8192,
+      "tokenizer.ggml.merges": 7933,
+      "tokenizer.ggml.bos_token_id": 0,
+      "tokenizer.ggml.eos_token_id": 1,
+      "tokenizer.ggml.padding_token_id": 2,
+      "tokenizer.ggml.add_bos_token": true,
+      "tokenizer.ggml.add_eos_token": false,
+      "tokenizer.ggml.clean_spaces": false
+    }
+  },
+  "P9-AC3": {
+    "n_stories": 2000,
+    "n_stress": 10,
+    "story_mismatches": 0,
+    "stress_mismatches": 0,
+    "mismatch_indices": [],
+    "bos_included": true,
+    "pass": true
+  },
+  "P9-AC4": {
+    "n_positions": 2048,
+    "top1_agreement": 0.99951171875,
+    "mean_kl": 9.902850260414907e-08,
+    "max_kl": 2.2790951210919737e-06,
+    "max_abs": 0.006392538547515869,
+    "mean_abs": 0.0006096441327658915,
+    "pass": true,
+    "thresholds": {
+      "min_top1": 0.99,
+      "max_mean_kl": 0.001,
+      "max_abs": 0.1
+    },
+    "reference_logit_std": 2.838261842727661,
+    "data": "first 16 test stories with >= 128 tokens, first 128 tokens each (BOS first)"
+  }
+}
