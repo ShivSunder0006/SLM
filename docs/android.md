@@ -35,7 +35,7 @@ JNI calls in `EdgeLmNative`:
 
 Native code always builds in Release, in every variant: a debug ggml build is far slower, and its timings would be meaningless.
 
-**The native build downloads one dependency.** llama.cpp's `GGML_CPU_KLEIDIAI` pulls KleidiAI with CMake `FetchContent` the first time it configures, even with Gradle in `--offline` mode. The app never goes online, but the build is not reproducible without network access until KleidiAI is vendored or the option is turned off.
+**The native build needs no network.** llama.cpp's `GGML_CPU_KLEIDIAI` would download KleidiAI with CMake `FetchContent`. Instead, the app's `CMakeLists.txt` uses the release tarball committed in [`third_party/kleidiai/`](../third_party/kleidiai/README.md). It checks the tarball's MD5 against the value llama.cpp pins, extracts it into the build tree, and turns FetchContent's downloads off. A clean native build with Gradle `--offline` and a dead proxy succeeded, and a corrupted archive stops the configure step. Gradle still needs its Maven dependencies (AGP, Compose, AndroidX) once; after that, `--offline` works.
 
 ## Build and install
 
@@ -117,7 +117,6 @@ The in-app "How it works" note says this, and the README must say it too (ADR-02
 
 ## Known gaps
 
-- KleidiAI is downloaded at build time (see Toolchain).
 - AC6 and AC10 need re-measuring on the ADR-027 interface, along with checks of the new criteria P10-AC13 to AC15.
 - The clean-clone build check has not been run.
 - **Warning for whoever builds next:** do not build in a git worktree whose `third_party/llama.cpp` is a junction to the main checkout. `git worktree remove --force` follows the junction and deletes the submodule's files. If that happens, `git submodule update --init --force third_party/llama.cpp` restores them from local objects.
