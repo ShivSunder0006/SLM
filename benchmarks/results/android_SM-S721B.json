@@ -402,5 +402,178 @@
       }
     ],
     "source": "android/app/src/androidTest/java/dev/edgelm/story/ClueLatencyTest.kt (am instrument, release variant)"
+  },
+  "profile": {
+    "protocol": "roadmap Phase 10 step 9: release, airplane mode, screen on; 1 warm-up + 5 runs; greedy, 256 new tokens (EOS ignored); 2 and 4 threads; short and 128-token prompts",
+    "n_warmup": 1,
+    "n_runs": 5,
+    "build_type": "release",
+    "model_file": "edgelm-100m-q8_0.gguf",
+    "model_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+    "pss_mb": {
+      "before_load": 19.3798828125,
+      "model_loaded_max": 249.33203125,
+      "source": "Debug.getMemoryInfo totalPss of the app process (instrumentation runs in it)"
+    },
+    "device": {
+      "manufacturer": "samsung",
+      "model": "SM-S721B",
+      "soc": "s5e9945",
+      "android": "17",
+      "sdk": 37,
+      "abi": "arm64-v8a"
+    },
+    "conditions": {
+      "airplane_mode": true,
+      "screen_interactive": true,
+      "battery_temp_c_start": 32.6,
+      "thermal_status_start": 0,
+      "battery_temp_c_end": 34.5,
+      "thermal_status_end": 0
+    },
+    "configs": [
+      {
+        "threads": 2,
+        "prompt": "short",
+        "n_prompt_tokens": 12,
+        "n_new_tokens": 256,
+        "prefill_tok_s": {
+          "median": 1373.6263736263736,
+          "p25": 1346.650207608574,
+          "p75": 1413.0946773433818,
+          "iqr": 66.44446973480785,
+          "runs": [
+            1413.0946773433818,
+            1442.4810674359899,
+            1339.5847287340923,
+            1346.650207608574,
+            1373.6263736263736
+          ]
+        },
+        "decode_tok_s": {
+          "median": 233.07582703224367,
+          "p25": 232.63802432157846,
+          "p75": 238.1125118823724,
+          "iqr": 5.474487560793932,
+          "runs": [
+            241.42516291483165,
+            238.1125118823724,
+            233.07582703224367,
+            232.63802432157846,
+            230.12228842233193
+          ]
+        }
+      },
+      {
+        "threads": 2,
+        "prompt": "long_128",
+        "n_prompt_tokens": 128,
+        "n_new_tokens": 256,
+        "prefill_tok_s": {
+          "median": 816.6859140820898,
+          "p25": 807.6270277432503,
+          "p75": 817.499600830273,
+          "iqr": 9.872573087022715,
+          "runs": [
+            819.782373398062,
+            817.499600830273,
+            816.6859140820898,
+            800.896002402688,
+            807.6270277432503
+          ]
+        },
+        "decode_tok_s": {
+          "median": 188.48920015785973,
+          "p25": 188.42995889135466,
+          "p75": 189.34070973181662,
+          "iqr": 0.910750840461958,
+          "runs": [
+            189.36129765746762,
+            189.34070973181662,
+            188.48920015785973,
+            188.42995889135466,
+            187.22017531414227
+          ]
+        }
+      },
+      {
+        "threads": 4,
+        "prompt": "short",
+        "n_prompt_tokens": 12,
+        "n_new_tokens": 256,
+        "prefill_tok_s": {
+          "median": 1838.5169296767274,
+          "p25": 1716.4926333857818,
+          "p75": 1843.0348640761788,
+          "iqr": 126.54223069039699,
+          "runs": [
+            1884.1262364578429,
+            1843.0348640761788,
+            1716.4926333857818,
+            1838.5169296767274,
+            1714.040851306956
+          ]
+        },
+        "decode_tok_s": {
+          "median": 244.34825353040276,
+          "p25": 243.40639645387307,
+          "p75": 245.83331732856007,
+          "iqr": 2.4269208746869992,
+          "runs": [
+            259.05896829765874,
+            245.83331732856007,
+            244.34825353040276,
+            243.40639645387307,
+            240.83464255811546
+          ]
+        }
+      },
+      {
+        "threads": 4,
+        "prompt": "long_128",
+        "n_prompt_tokens": 128,
+        "n_new_tokens": 256,
+        "prefill_tok_s": {
+          "median": 1217.0308251088672,
+          "p25": 1214.6171583652012,
+          "p75": 1241.2361936716347,
+          "iqr": 26.61903530643349,
+          "runs": [
+            1276.7952439377164,
+            1214.6171583652012,
+            1217.0308251088672,
+            1205.0688207271837,
+            1241.2361936716347
+          ]
+        },
+        "decode_tok_s": {
+          "median": 210.14335717147043,
+          "p25": 209.32818734872768,
+          "p75": 211.1199169375077,
+          "iqr": 1.791729588780015,
+          "runs": [
+            210.14335717147043,
+            213.00264672429384,
+            211.1199169375077,
+            209.32818734872768,
+            208.64643882910227
+          ]
+        }
+      }
+    ],
+    "source": "android/app/src/androidTest/java/dev/edgelm/story/ProfileTest.kt (am instrument, release variant)",
+    "sizes_bytes": {
+      "apk_release": 140188100,
+      "model_q8_0": 107335904,
+      "note": "the APK carries the model as an uncompressed asset; the first run copies it to app storage"
+    },
+    "getprop": {
+      "ro.product.model": "SM-S721B",
+      "ro.soc.manufacturer": "Samsung",
+      "ro.soc.model": "s5e9945",
+      "ro.board.platform": "erd9945",
+      "ro.build.version.release": "17",
+      "ro.build.fingerprint": "samsung/r12sxins/r12s:17/CP2A.260605.016/S721BXXSGEZK1:user/release-keys"
+    }
   }
 }

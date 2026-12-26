@@ -16,10 +16,10 @@ object EdgeLmNative {
     /** 0 on failure. */
     external fun loadModel(path: String, nCtx: Int, nThreads: Int): Long
 
-    /** Tokens generated, or < 0 on error. */
+    /** Tokens generated, or < 0 on error. [ignoreEos] is for profiling only (fixed-length runs). */
     external fun generate(
         handle: Long, prompt: String, maxTokens: Int, temperature: Float, topK: Int, topP: Float,
-        seed: Int, greedy: Boolean, cb: TokenCallback,
+        seed: Int, greedy: Boolean, ignoreEos: Boolean, cb: TokenCallback,
     ): Int
 
     /** Safe from any thread. */

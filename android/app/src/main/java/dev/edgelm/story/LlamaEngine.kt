@@ -47,7 +47,7 @@ class LlamaEngine(
         }
         launch(native) {
             val n = EdgeLmNative.generate(
-                h, prompt, p.maxTokens, p.temperature, p.topK, p.topP, p.seed, p.greedy,
+                h, prompt, p.maxTokens, p.temperature, p.topK, p.topP, p.seed, p.greedy, false,
             ) { piece -> trySend(GenEvent.Token(piece)).isSuccess }
             if (n < 0) {
                 trySend(GenEvent.Error(errorText(n)))

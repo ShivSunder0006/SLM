@@ -181,7 +181,7 @@ JNIEXPORT jlong JNICALL Java_dev_edgelm_story_EdgeLmNative_loadModel(
 
 JNIEXPORT jint JNICALL Java_dev_edgelm_story_EdgeLmNative_generate(
         JNIEnv * env, jobject, jlong handle, jstring jprompt, jint maxTokens, jfloat temperature,
-        jint topK, jfloat topP, jint seed, jboolean greedy, jobject cb) {
+        jint topK, jfloat topP, jint seed, jboolean greedy, jboolean ignoreEos, jobject cb) {
     auto * e = reinterpret_cast<Engine *>(handle);
     if (!e) return -1;
     e->stop = false;
@@ -214,7 +214,8 @@ JNIEXPORT jint JNICALL Java_dev_edgelm_story_EdgeLmNative_generate(
     t0 = Clock::now();
     while (keep && e->n_gen < maxTokens && pos < e->n_ctx && !e->stop.load()) {
         const llama_token id = llama_sampler_sample(smpl, e->ctx, -1);
-        if (llama_vocab_is_eog(e->vocab, id)) break;
+        // ignoreEos: profiling only (roadmap step 9: a fixed 256 new tokens per run)
+        if (!ignoreEos && llama_vocab_is_eog(e->vocab, id)) break;
         ++e->n_gen;
         pending += piece(e->vocab, id);
         const size_t n = complete_prefix(pending);
