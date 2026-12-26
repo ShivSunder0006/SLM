@@ -36,8 +36,8 @@ import dev.edgelm.story.GameViewModel
 import dev.edgelm.story.Team
 import kotlin.math.abs
 
-private val TEAM_A = Color(0xFF4FC3F7)
-private val TEAM_B = Color(0xFFFFB74D)
+private val TEAM_A = Storybook.Bear
+private val TEAM_B = Storybook.Fox
 private const val BAR_RANGE = 6.0 // nats shown from centre to either end
 
 @Composable
@@ -109,8 +109,8 @@ private fun Rope(relative: Double) {
     Canvas(Modifier.fillMaxWidth().height(36.dp)) {
         val mid = size.width / 2
         val half = size.width / 2
-        drawRect(Color(0xFF263238), size = size)
-        drawRect(Color(0xFF37474F), topLeft = Offset(mid - (zone * half).toFloat(), 0f),
+        drawRect(Color(0xFFE3E8F0), size = size)
+        drawRect(Color(0xFFB4BECF), topLeft = Offset(mid - (zone * half).toFloat(), 0f),
                  size = Size((2 * zone * half).toFloat(), size.height))
         val r = size.height * 0.35f
         val x = (relative.coerceIn(-BAR_RANGE, BAR_RANGE) / BAR_RANGE * (half - r)).toFloat()
@@ -118,7 +118,7 @@ private fun Rope(relative: Double) {
         val pos = mid - x
         drawRect(if (x >= 0) TEAM_A else TEAM_B, topLeft = Offset(minOf(mid, pos), size.height * 0.3f),
                  size = Size(abs(x), size.height * 0.4f))
-        drawCircle(Color.White, radius = r, center = Offset(pos, size.height / 2))
+        drawCircle(Storybook.Ink, radius = r, center = Offset(pos, size.height / 2))
     }
 }
 

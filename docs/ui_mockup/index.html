@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tug of Words mockup</title>
+<meta name="claude:search" content="A playable phone mockup of Tug of Words, a two-team word game drawn as a sunny storybook. Bears and Foxes take turns typing clue sentences that pull a rope toward their word, and a frog referee explains what happened. Buttons beside the phone jump to each screen, including the story mode. Also called a UI prototype or clickable wireframe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d2c4d;--sky:#8ed4f5;--grass:#69b84a;--paper:#fffef9;--bear:#1c5cab;--fox:#c93517;--sun:#ffcb3d;--mud:#7b5136}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.word,.frame{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+p{margin:0}
+button{font-size:18px;color:var(--ink);border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:center;min-height:100vh;padding:28px 20px;max-width:1040px;margin:auto}
+#phone{position:relative;width:390px;height:800px;border-radius:44px;border:10px solid var(--ink);background:var(--sky);overflow:hidden;flex:none;isolation:isolate}
+#side{flex:1 1 280px;max-width:440px}
+#side h1{font-size:40px;margin-bottom:10px}
+#side h2{font-size:20px;margin:24px 0 10px}
+#jumps{display:flex;flex-wrap:wrap;gap:8px}
+#jumps button,#motion{background:var(--paper);border-radius:14px;padding:8px 14px;font-size:16px}
+#jumps button:hover,#motion:hover{background:var(--sun)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto}
+.big{border-radius:20px;padding:12px 20px;color:#fff;background:var(--bear);box-shadow:0 6px 0 #0f3c76;transition:transform .08s,box-shadow .08s;font-size:22px}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 #0f3c76}
+.big[disabled]{opacity:.55;cursor:default}
+.fox{background:var(--fox);box-shadow:0 6px 0 #862009}.fox:active{box-shadow:0 1px 0 #862009}
+.sunny{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #c48f0c}.sunny:active{box-shadow:0 1px 0 #c48f0c}
+.plain{background:none;text-decoration:underline;text-underline-offset:4px;font-size:16px;padding:8px 12px}
+.scene{display:block;width:100%;flex:none}
+.scene .k{transform:translateX(calc(var(--k)*1px));transition:transform .95s cubic-bezier(.3,1.5,.5,1)}
+.scene .team{transform:translateX(calc(var(--k)*.3px));transition:transform .95s cubic-bezier(.3,1.5,.5,1)}
+.mudspots{opacity:0;transition:opacity .4s}
+.pull .c{animation:heave .28s infinite alternate ease-in-out}.pull .c:nth-child(2){animation-delay:.1s}
+.pull .rope{animation:shake .12s infinite alternate}
+.winA .bears .c,.winB .foxes .c{animation:hop .5s infinite alternate ease-out}.c:nth-child(2){animation-delay:.18s!important}
+.winA .foxes .lean,.winB .bears .lean{transform:rotate(16deg)}
+.lean{transition:transform .5s;transform-origin:0 0}
+.winA .foxes .mudspots,.winB .bears .mudspots{opacity:1}
+.cloud{animation:drift 16s infinite alternate ease-in-out}
+.wave{animation:wave .7s infinite alternate ease-in-out;transform-origin:20px -46px}
+@keyframes heave{to{transform:translate(-3px,1px)}}
+@keyframes shake{from{transform:translateY(-1.5px)}to{transform:translateY(1.5px)}}
+@keyframes hop{to{transform:translateY(-16px)}}
+@keyframes drift{to{transform:translateX(26px)}}
+@keyframes flip{from{transform:rotateX(90deg)}}
+@keyframes no{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@keyframes pop{from{transform:scale(.8);opacity:.3}}
+@keyframes fall{from{transform:translateY(-60px) rotate(0)}to{transform:translateY(820px) rotate(600deg)}}
+#home{background:var(--sky)}
+#home h2{font-size:64px;line-height:.86;text-align:center;padding:96px 16px 0;color:var(--paper);text-shadow:0 5px 0 var(--ink),3px 0 0 var(--ink),-3px 0 0 var(--ink),0 -3px 0 var(--ink),2px 2px 0 var(--ink),-2px 2px 0 var(--ink)}
+#home>div{margin-top:auto}
+#home nav{display:grid;gap:20px;padding:16px 24px 56px;background:var(--grass)}
+#home nav button{text-align:left;padding:16px 20px;font-size:25px}
+#home nav small{display:block;font:700 15px/1.35 Nunito,sans-serif;margin-top:2px}
+#load{background:var(--sun);align-items:center;justify-content:center;padding:32px;text-align:center;gap:18px}
+#load h2{font-size:34px}
+.bar{width:100%;height:24px;border-radius:12px;background:var(--paper);overflow:hidden;border:3px solid var(--ink)}
+.bar i{display:block;height:100%;width:0;background:var(--grass)}
+#game{background:var(--grass)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 10px 0;background:var(--sky)}
+.banner{background:var(--sky);padding:2px 18px 6px;text-align:center}
+.frame{background:var(--paper);border-radius:16px;padding:14px 12px 10px;font-size:25px}
+.frame span{display:inline-block;width:62px;border-bottom:4px dashed var(--ink)}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.word{color:#fff;background:var(--bear);border-radius:16px;padding:8px;font-size:27px;animation:flip .45s backwards}
+.word small{display:block;font:800 14px/1.2 Nunito,sans-serif}
+.word+.word{background:var(--fox);animation-delay:.12s}
+.ref{display:flex;gap:8px;align-items:center;padding:8px 14px}
+.ref svg{width:58px;flex:none}
+.ref p{background:var(--paper);border-radius:16px;padding:9px 13px;font-weight:700;font-size:15px;line-height:1.35;flex:1}
+#clues{list-style:none;margin:0;padding:0 14px 10px;display:grid;gap:6px}
+#clues li{background:var(--paper);border-radius:12px;padding:6px 12px;font-size:15px;line-height:1.3}
+#clues b{color:var(--bear)}#clues .B b{color:var(--fox)}
+form{margin-top:auto;background:var(--paper);border-radius:24px 24px 0 0;padding:14px 16px 20px;position:sticky;bottom:0}
+label{font-weight:800;display:block;margin-bottom:6px;color:var(--bear)}
+form.B label{color:var(--fox)}
+.row{display:flex;gap:10px;align-items:center}
+input,textarea{font:700 16px/1.4 Nunito,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;width:100%;min-height:52px;resize:none}
+form.no .row{animation:no .3s}
+form .big{padding:12px 16px;flex:none}
+form .plain{padding:8px 0 0}
+.over{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px;color:#fff;background:var(--bear)}
+.over.B{background:var(--fox)}
+.over h2{font-size:48px}.over svg{width:230px;height:230px;padding:24px;border-radius:50%;background:var(--sky);animation:pop .35s}
+.over p{font-weight:700;font-size:18px}
+#win h2{font-size:50px;padding:34px 16px 4px;text-align:center}
+#win>p{text-align:center;font-weight:800;font-size:18px;padding:0 22px}
+#win{background:var(--grass)}#win>h2,#win>p{background:var(--sky)}#win .scene{margin-top:-1px}
+#recap{list-style:none;margin:8px 16px;padding:12px 14px;background:var(--paper);border-radius:18px;display:grid;gap:7px;font-size:15px;line-height:1.3}
+#recap li{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center}
+#recap i{display:block;height:12px;border-radius:6px;background:var(--bear)}#recap .B i{background:var(--fox)}
+#recap .t{height:14px;background:#e3e8f0;border-radius:7px;position:relative}#recap .t i{position:absolute;top:1px}
+#win .btns{display:flex;gap:12px;justify-content:center;padding:8px 16px 26px}
+#confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#confetti i{position:absolute;top:0;width:11px;height:16px;border-radius:3px;animation:fall 2.8s linear forwards}
+#story{background:#5a4bb0;color:#fff}
+#story .top{background:none}
+#story h2{font-size:36px;padding:0 20px}
+#story>p{padding:2px 20px 12px;font-weight:700}
+.page{background:var(--paper);color:var(--ink);margin:0 14px;border-radius:8px 22px 22px 8px;flex:1 1 240px;overflow-y:auto;padding:20px 20px 24px 30px;font-size:18px;line-height:1.6;box-shadow:inset 14px 0 14px -10px #b9b4a4,6px 6px 0 #d8d2ea;white-space:pre-line}
+.page b{font-family:"Baloo 2",Nunito,sans-serif}
+.page .w{animation:pop .3s}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 4px;flex:none}
+.chips button{flex:none;font-size:16px;background:#fff;border-radius:14px;padding:8px 14px}
+.ctl{display:flex;gap:10px;align-items:center;padding:12px 16px 24px;flex-wrap:wrap}
+.ctl .plain{color:#fff}
+#nerd{flex-basis:100%;font-size:15px}
+#help{position:absolute;inset:auto 0 0;z-index:6;background:var(--paper);border-radius:28px 28px 0 0;padding:24px 22px 26px;max-height:90%;overflow-y:auto;box-shadow:0 0 0 900px #1d2c4d99}
+#help h2{font-size:30px;margin-bottom:8px}#help p{margin-bottom:12px}
+.still *,.still *::before{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:460px){main{padding:0 0 28px}#phone{width:100%;border:0;border-radius:0;height:min(800px,100svh);min-height:640px}#side{padding:0 20px;flex-basis:100%}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bear"><path d="M-14-26-10-4M-2-26 14-6" stroke="#7a4a2b" stroke-width="15" stroke-linecap="round"/><ellipse cx="-10" cy="-42" rx="21" ry="25" fill="#8d5834" transform="rotate(-12 -10 -42)"/><path d="M-32-50Q-14-64 10-52L12-30Q-10-18-31-30Z" fill="#1c5cab"/><path d="M-32-50Q-30-40-31-30-22-24-14-24-26-36-24-55Z" fill="#134481"/><circle cx="-31" cy="-94" r="9" fill="#7a4a2b"/><circle cx="1" cy="-98" r="9" fill="#8d5834"/><circle cx="1" cy="-98" r="4.5" fill="#d9a878"/><circle cx="-14" cy="-78" r="24" fill="#8d5834"/><path d="M-37-84A24 24 0 0 0-6-56 30 30 0 0 1-37-84Z" fill="#7a4a2b"/><ellipse cx="1" cy="-71" rx="13" ry="10" fill="#e6bd92"/><ellipse cx="9" cy="-76" rx="5" ry="4" fill="#1d2c4d"/><circle cx="-11" cy="-84" r="3.2" fill="#1d2c4d"/><circle cx="4" cy="-86" r="3" fill="#1d2c4d"/><path d="M-2-66Q4-62 9-67" fill="none" stroke="#1d2c4d" stroke-width="2.5" stroke-linecap="round"/></g>
+<g id="fox"><path d="M-20-24Q-58-18-56-56-40-52-34-40-26-34-14-34Z" fill="#ee8a2e"/><path d="M-56-56Q-59-38-49-30-46-44-40-49-48-54-56-56Z" fill="#fff"/><path d="M-13-26-9-4M-2-26 13-6" stroke="#5a2f1f" stroke-width="12" stroke-linecap="round"/><ellipse cx="-9" cy="-40" rx="18" ry="23" fill="#ee8a2e" transform="rotate(-12 -9 -40)"/><path d="M-28-49Q-12-61 9-50L10-30Q-10-19-27-30Z" fill="#c93517"/><path d="M-28-49Q-26-39-27-30-20-25-12-24-23-36-21-54Z" fill="#8f240d"/><path d="M-34-80-34-112-14-97ZM-4-98 10-112 13-84Z" fill="#ee8a2e"/><path d="M-30-88-30-103-20-95ZM2-97 8-104 9-90Z" fill="#5a2f1f"/><path d="M-36-82Q-30-101-10-101 10-100 14-84L30-69Q14-55-8-55-32-58-36-82Z" fill="#ee8a2e"/><path d="M-34-74Q-20-76-8-68 8-76 30-69 14-55-8-55-28-57-34-74Z" fill="#fff"/><circle cx="29" cy="-69" r="4.5" fill="#1d2c4d"/><circle cx="-9" cy="-82" r="3.2" fill="#1d2c4d"/><circle cx="8" cy="-83" r="3" fill="#1d2c4d"/></g>
+<g id="mudspots" fill="#7b5136"><circle cx="-20" cy="-78" r="7"/><circle cx="-6" cy="-94" r="5"/><path d="M-30-40Q-18-50-6-40T10-32Q-6-20-28-28Z"/><circle cx="6" cy="-10" r="7"/></g>
+<symbol id="frog" viewBox="0 0 80 72"><ellipse cx="40" cy="46" rx="36" ry="25" fill="#3f9142"/><path d="M4 46A36 25 0 0 0 76 46 40 20 0 0 1 4 46Z" fill="#2f7434"/><circle cx="20" cy="20" r="14" fill="#3f9142"/><circle cx="60" cy="20" r="14" fill="#3f9142"/><circle cx="21" cy="19" r="9" fill="#fff"/><circle cx="59" cy="19" r="9" fill="#fff"/><circle cx="23" cy="20" r="4.5" fill="#1d2c4d"/><circle cx="57" cy="20" r="4.5" fill="#1d2c4d"/><path d="M20 45Q40 60 60 45" fill="none" stroke="#1d2c4d" stroke-width="3.500" stroke-linecap="round"/><circle cx="14" cy="42" r="5" fill="#f79b8b"/><circle cx="66" cy="42" r="5" fill="#f79b8b"/></symbol>
+</defs></svg>
+<main>
+<div id="phone">
+ <section class="screen" id="home"><h2>Tug of Words</h2><div data-scene="home"></div><nav>
+  <button class="big" id="bPlay">Play Tug of Words<small>Two teams, one phone. Pull with clues.</small></button>
+  <button class="big sunny" id="bStory">Tell me a story<small>You start it, the phone carries on.</small></button></nav></section>
+ <section class="screen" id="load" hidden><svg width="150" height="135" aria-hidden="true"><use href="#frog"/></svg><h2>Unpacking the storybook</h2><div class="bar"><i id="loadBar"></i></div><p><b id="loadPct">0%</b></p><p>This happens once. After that everything stays on your phone, no internet needed.</p></section>
+ <section class="screen" id="game" hidden>
+  <div class="top"><button class="plain" data-go="home">Home</button><button class="plain" data-help>How it works</button></div>
+  <div class="banner"><div class="frame"><b id="frame"></b> <span></span></div><div class="words" id="words"></div></div>
+  <div data-scene="game"></div>
+  <div class="ref"><svg viewBox="0 0 80 72" aria-hidden="true"><use href="#frog"/></svg><p id="msg" aria-live="polite"></p></div>
+  <ol id="clues"></ol>
+  <form id="form"><label for="clue" id="clueL"></label><div class="row"><input id="clue" maxlength="200" autocomplete="off" placeholder="Write one sentence"><button class="big" id="pull">Pull!</button></div><button type="button" class="plain" id="sample">Sample clue (mockup only)</button></form>
+ </section>
+ <section class="screen" id="win" hidden><h2 id="winH"></h2><p id="winP"></p><div data-scene="win"></div><ol id="recap"></ol><div class="btns"><button class="big sunny" id="again">Rematch</button><button class="big" data-go="home">Home</button></div></section>
+ <section class="screen" id="story" hidden><div class="top"><button class="plain" style="color:#fff" data-go="home">Home</button></div><h2>Tell me a story</h2><p>Pick a first line. The phone continues it.</p>
+  <div class="page" id="page"></div><div class="chips" id="chips"></div>
+  <div class="ctl"><button class="big sunny" id="tell">Continue the story</button><button class="plain" id="nerdB" aria-expanded="false">Nerd stats</button><p id="nerd" hidden>Reading speed, writing speed and word count appear here in the app, measured on your phone.</p></div></section>
+ <div class="over" id="pass" hidden><svg viewBox="-60 -118 100 122" aria-hidden="true"><use id="passU"/></svg><h2 id="passH"></h2><p>Other team, no peeking!</p><button class="big sunny" id="ready">We're ready</button></div>
+ <div id="help" role="dialog" aria-label="How it works" hidden><h2>How it works</h2><p>A small language model reads every clue so far, then the sentence. It compares how likely each team's word is to come next. The rope shows how far the clues moved it from the start.</p><p><b>What pulls well:</b> words that belong together in children's stories. Word order and "not" clues usually don't work.</p><p><b>The mud puddle means too close to call.</b> Even neutral sentences can move the rope that far.</p><p>You can't use either team's word, or a word that starts or ends with it.</p><button class="big" id="helpX">Got it</button></div>
+ <div id="confetti" aria-hidden="true"></div>
+</div>
+<aside id="side"><h1>Bears vs Foxes</h1><p>Play it on the phone, or jump straight to any moment below. Scores here are simulated; the app uses the real model. The two story endings are real model output.</p>
+<h2>Jump to a screen</h2><div id="jumps"></div><h2>Motion</h2><button id="motion" aria-pressed="false">Turn motion off</button></aside>
+</main>
+<script>{
+const $=i=>document.getElementById(i),LN2=Math.log(2),PX=25,RANGE=4;
+const F=[
+{f:'Leo looked up at the',a:'moon',b:'sun',A:['It was the middle of the night.','The stars were twinkling in the dark sky.','It was round and silver tonight.'],B:['It was a bright, hot afternoon.','He had to squint because it was so bright.','The morning light warmed his face.']},
+{f:'Max hid under the',a:'bed',b:'table',A:['It was night and the lights were off.','He crawled beneath his blanket and pillow.','His room was dark and quiet.'],B:['The family was eating dinner in the kitchen.','Plates and cups clattered above him.','Everyone sat on chairs around the meal.']},
+{f:'The children played in the',a:'snow',b:'sand',A:['It was winter and very cold.','They made angels on the ground with their arms.','Their mittens were wet.'],B:['They were at the beach.','They built castles.','The sea was near.']}];
+const TALES=[{p:"Once upon a time, a small turtle named Pip wanted to see the top of the hill.",t:" He was very excited and started to climb. As he was climbing, he saw a big, scary bird. The bird was very angry and started to chase Pip.\nPip was scared and tried to run away. But the bird was too fast and it caught him. The bird said, \"You are not going to get to the top of the hill. You must surrender to me!\"\nPip was very scared and he didn't know what to do. He thought for a moment and then he said, \"Please don't hurt me. I just want to see the top of the hill.\"\nThe bird thought for a moment and then said, \"Okay, I won't hurt you. But you must promise to never come back here again.\"\nPip was very relieved and he thanked the bird. He quickly ran away and never went back to the hill. He was very happy to be safe and he never forgot the scary bird."},{p:"Mia found a shiny blue key under her bed one morning.",t:" She was so excited and couldn't wait to see what it opened. She ran to her mom and asked, \"Mommy, can I open the door with this key?\"\nHer mom smiled and said, \"Yes, Mia. You can open the door with this key.\"\nMia was so happy and she ran to the door. She put the key in the lock and turned it. The door opened and Mia saw a big surprise!\nInside the room was a big, blue teddy bear. Mia was so excited and hugged the bear tightly. She said, \"Thank you, Mommy!\"\nMia's mom smiled and said, \"You're welcome, Mia. I'm glad you found the key and opened the door.\""}];
+const NAME={A:'Bears',B:'Foxes'};
+let S={screen:'home',fi:0,clues:[],draft:'',pass:false,msg:'',tale:0,told:false,still:false},busy=false,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms)),stopAll=()=>{timers.forEach(clearTimeout);timers=[];busy=false};
+const still=()=>S.still||matchMedia('(prefers-reduced-motion:reduce)').matches;
+const team=()=>S.clues.length%2?'B':'A',rel=()=>S.clues.length?S.clues.at(-1).s:0;
+const words=t=>t.toLowerCase().match(/[a-z]+/g)||[];
+const STOP=new Set('it was the of in and a he his she they were to so at had on with their is there very him her them'.split(' '));
+
+const critter=(k,x,extra='')=>`<g transform="translate(${x} 178)"><g class="c"><g class="lean"><use href="#${k}"/>${extra}<g class="mudspots"><use href="#mudspots"/></g><path d="M-8-48 22-40" stroke="${k=='bear'?'#8d5834':'#5a2f1f'}" stroke-width="10" stroke-linecap="round"/></g></g></g>`;
+const scene=home=>{const z=LN2*PX;return `<svg class="scene" viewBox="0 0 370 ${home?210:206}" role="img" aria-label="Two bears and two foxes pulling a rope over a mud puddle">
+<rect width="370" height="210" fill="${home?'none':'#8ed4f5'}"/><circle cx="318" cy="34" r="22" fill="#ffcb3d"/>
+<g class="cloud" fill="#fff"><path d="M40 48a14 14 0 0 1 4-27 20 20 0 0 1 37-4 16 16 0 0 1 22 14 9 9 0 0 1 0 17Z"/><path d="M212 40a9 9 0 0 1 3-18 14 14 0 0 1 26-3 11 11 0 0 1 14 11 6 6 0 0 1 0 10Z" opacity=".8"/></g>
+<path d="M0 122Q70 62 150 108T300 92 370 108V210H0Z" fill="#a5d98a"/><path d="M0 146Q100 108 200 138T370 126V210H0Z" fill="#85c867"/><path d="M0 168Q180 150 370 168V210H0Z" fill="#69b84a"/>
+<ellipse cx="185" cy="184" rx="${z+11}" ry="11" fill="#5d3b26"/><ellipse cx="185" cy="185" rx="${z+8}" ry="8" fill="#7b5136"/><path d="M${185-z} 190v-22M${185+z} 190v-22" stroke="#fffef9" stroke-width="4" stroke-linecap="round"/>
+<g class="rope"><g class="team bears">${critter('bear',46)}${critter('bear',112)}</g><g transform="translate(370 0) scale(-1 1)"><g class="foxes" ><g class="flipteam">${critter('fox',46)}${critter('fox',118)}</g></g></g>
+<g class="k"><path d="M-120 138H490" stroke="#8a6a35" stroke-width="8" clip-path="none"/><path d="M-120 137H490" stroke="#e2bd74" stroke-width="5" stroke-dasharray="9 3"/><path d="M185 132v26l-9-6-9 6 4-24Z" fill="#ffcb3d" transform="translate(9 0)"/><circle cx="185" cy="138" r="8" fill="#ffcb3d" stroke="#1d2c4d" stroke-width="2.5"/></g></g></svg>`};
+document.querySelectorAll('[data-scene]').forEach(e=>e.innerHTML=scene(e.dataset.scene=='home'));
+// the fox group is mirrored, so its shift is negated
+const css=document.createElement('style');css.textContent='.scene .flipteam{transform:translateX(calc(var(--k)*-.3px));transition:transform .95s cubic-bezier(.3,1.5,.5,1)}';document.head.append(css);
+
+const K=r=>-Math.max(-RANGE,Math.min(RANGE,r))*PX;
+function paint(){
+ for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!=S.screen;
+ const f=F[S.fi],t=team(),r=rel();
+ document.querySelectorAll('.scene').forEach(e=>e.style.setProperty('--k',S.screen=='home'?0:K(r)));
+ $('phone').classList.toggle('still',S.still);$('motion').textContent=S.still?'Turn motion on':'Turn motion off';$('motion').setAttribute('aria-pressed',S.still);
+ const g=document.querySelector('[data-scene=game] svg');g.classList.toggle('pull',busy);
+ $('frame').textContent=f.f;
+ const key=S.fi+S.screen;if($('words').dataset.k!=key){$('words').dataset.k=key;$('words').innerHTML=`<div class="word"><small>Bears want</small>${f.a}</div><div class="word"><small>Foxes want</small>${f.b}</div>`}
+ $('msg').textContent=S.msg||status();
+ $('clues').replaceChildren(...S.clues.slice(-2).map(c=>{const l=document.createElement('li'),b=document.createElement('b');l.className=c.t;b.textContent=NAME[c.t]+': ';l.append(b,c.x);return l}));
+ $('form').className=t;$('pull').className='big'+(t=='B'?' fox':'');$('clueL').textContent=`${NAME[t]}, clue ${Math.min(3,(S.clues.length>>1)+1)} of 3`;
+ $('clue').value=S.draft;$('clue').disabled=$('pull').disabled=$('sample').disabled=busy;
+ $('pass').hidden=!S.pass;$('pass').className='over '+t;$('passH').textContent=`Pass to the ${NAME[t]}!`;$('passU').setAttribute('href',t=='A'?'#bear':'#fox');
+ if(S.screen=='win'){const w=r>0?'A':r<0?'B':'',close=Math.abs(r)<=LN2;
+  document.querySelector('[data-scene=win] svg').setAttribute('class','scene'+(w&&!close?' win'+w:''));
+  $('winH').textContent=w?NAME[w]+(close?', just barely!':' win!'):"It's a draw!";
+  $('winP').textContent=!w?'The rope never left the middle.':close?'The rope stopped in the mud. Too close to call it a real win.':`The clues pulled it to “${w=='A'?f.a:f.b}”.`;
+  $('recap').replaceChildren(...S.clues.map((c,i)=>{const d=c.s-(i?S.clues[i-1].s:0),l=document.createElement('li'),x=document.createElement('span'),b=document.createElement('span'),n=document.createElement('i');l.className=d>=0?'A':'B';x.textContent=c.x;b.className='t';b.setAttribute('role','img');b.setAttribute('aria-label',d?`Pulled toward the ${NAME[d>0?'A':'B']}`:'No pull');const w=Math.min(50,Math.abs(d)/3*50);n.style.width=w+'%';n.style.left=(d>=0?50-w:50)+'%';b.append(n);l.append(x,b);return l}));}
+}
+function status(){const f=F[S.fi],r=rel();if(!S.clues.length)return 'Even start! Write a clue that makes your word the natural next word.';if(Math.abs(r)<=LN2)return 'In the mud! Too close to call.';return `Pulling toward “${r>0?f.a:f.b}”.`}
+function score(x){const f=F[S.fi],bag=l=>new Set(l.flatMap(words).filter(w=>!STOP.has(w))),A=bag(f.A),B=bag(f.B);let d=0;for(const w of new Set(words(x)))d+=(A.has(w)?.8:0)-(B.has(w)?.8:0);d=Math.max(-2.2,Math.min(2.2,d));const h=[...x].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7);return rel()+d+(h/997-.5)*.5}
+function no(m){S.msg=m;paint();const f=$('form');f.classList.remove('no');void f.offsetWidth;f.classList.add('no');$('clue').focus({preventScroll:true})}
+function submit(){if(busy)return;const x=S.draft.trim(),f=F[S.fi];
+ if(!x)return no('Write a clue first.');if(x.length>120)return no('Keep it under 120 characters. You keep your turn.');
+ for(const t of[f.a,f.b])if(words(x).some(w=>w.startsWith(t)||w.endsWith(t)))return no(`Ribbit! “${t}” is off limits. You keep your turn, so try again.`);
+ const s=score(x),t=team();busy=true;S.msg='Reading the clues…';paint();
+ later(()=>{busy=false;S.clues.push({t,x,s});S.draft='';S.msg='';paint();later(()=>{if(S.clues.length>=6)go('win');else{S.pass=true;paint();$('ready').focus({preventScroll:true})}},still()?900:1700)},1100)}
+function party(){const c=$('confetti');c.replaceChildren();if(S.screen!='win'||still())return;const r=Math.abs(rel());if(r<=LN2)return;const n=Math.round(14+Math.min(r,4)*14),col=rel()>0?['#1c5cab','#ffcb3d','#fffef9']:['#c93517','#ffcb3d','#fffef9'];
+ c.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${Math.random()*98}%;background:${col[i%3]};animation-delay:${Math.random()*.9}s"></i>`).join('');later(()=>c.replaceChildren(),4200)}
+function go(s){stopAll();S.screen=s;S.pass=false;S.msg='';$('help').hidden=true;paint();party();$(s).scrollTop=0;if(s=='story')showTale()}
+function round(){S.fi=(S.fi+1)%F.length;S.clues=[];S.draft='';go('game')}
+function load(){go('load');let p=0;const step=()=>{p=Math.min(100,p+4);$('loadBar').style.width=p+'%';$('loadPct').textContent=p+'%';later(p<100?step:()=>go('home'),p<100?90:600)};step()}
+function showTale(){const t=TALES[S.tale];$('page').replaceChildren(Object.assign(document.createElement('b'),{textContent:t.p}));if(S.told)$('page').append(t.t);$('tell').textContent='Continue the story'}
+function tell(){if(busy){stopAll();$('tell').textContent='Continue the story';return}S.told=false;showTale();busy=true;$('tell').textContent='Stop';const w=TALES[S.tale].t.match(/\s*\S+/g);let i=0;
+ const step=()=>{const e=document.createElement('span');e.className='w';e.textContent=w[i++];$('page').append(e);$('page').scrollTop=1e6;if(i<w.length)later(step,55);else{busy=false;S.told=true;$('tell').textContent='Continue the story'}};step()}
+// scripted states for the jump buttons
+function demo(sc,n,msg,scr='game'){stopAll();const f=F[0];S.fi=0;S.clues=sc.map((s,i)=>({t:i%2?'B':'A',x:(i%2?f.B:f.A)[i>>1],s}));S.draft=n||'';go(scr);S.msg=msg||'';paint()}
+const J=[['Home',()=>go('home')],['First launch',load],['New round',round],['Pass the phone',()=>{demo([1.6]);S.pass=true;paint()}],['Reading a clue',()=>{demo([1.6]);S.draft=F[0].B[0];submit()}],['Too close to call',()=>demo([1.6,.3])],['Clue not allowed',()=>{demo([1.6],'The sunshine was lovely.');submit()}],['Bears win',()=>demo([1.7,.4,2,.9,2.9,2.3],'','','win')],['Foxes win',()=>demo([1.2,-.8,.3,-1.7,-1,-2.8],'','','win')],['Close finish',()=>demo([1.5,-.2,1.3,-.4,1.1,.4],'','','win')],['Story mode',()=>go('story')]];
+$('jumps').innerHTML=J.map((j,i)=>`<button data-j="${i}">${j[0]}</button>`).join('');
+$('jumps').onclick=e=>{const b=e.target.closest('button');if(b){J[b.dataset.j][1]();if(innerWidth<760)$('phone').scrollIntoView()}};
+$('chips').innerHTML=['Pip the turtle','Mia and the key'].map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){stopAll();S.tale=+b.dataset.i;S.told=false;showTale()}};
+$('bPlay').onclick=round;$('again').onclick=round;$('bStory').onclick=()=>go('story');$('tell').onclick=tell;
+$('ready').onclick=()=>{S.pass=false;paint();$('clue').focus({preventScroll:true})};
+$('form').onsubmit=e=>{e.preventDefault();submit()};$('clue').oninput=e=>{S.draft=e.target.value;if(S.msg){S.msg='';$('msg').textContent=status()}};
+$('sample').onclick=()=>{const t=team();S.draft=F[S.fi][t][S.clues.length>>1];S.msg='';paint();$('pull').focus({preventScroll:true})};
+$('motion').onclick=()=>{S.still=!S.still;paint()};
+$('nerdB').onclick=()=>{const h=$('nerd').hidden=!$('nerd').hidden;$('nerdB').setAttribute('aria-expanded',!h)};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelector('[data-help]').onclick=()=>{$('help').hidden=false;$('helpX').focus({preventScroll:true})};$('helpX').onclick=()=>$('help').hidden=true;
+const start=d=>{if(d&&d.screen)S={...S,...d};if(S.screen=='load')S.screen='home';paint();if(S.screen=='story')showTale()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>

@@ -1,0 +1,166 @@
+package dev.edgelm.story.ui
+
+import androidx.compose.animation.core.EaseInOut
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import dev.edgelm.story.GameRules
+
+/** The scene is drawn in the mockup's own units (docs/ui_mockup) and scaled to fit. */
+private const val W = 370f
+private const val H = 210f
+private const val MID = W / 2
+private const val ROPE_Y = 138f
+
+/** Rope travel in scene units per nat, so the puddle's posts sit exactly at ±ln 2 (ADR-026). */
+private const val UNITS_PER_NAT = 25f
+
+private val DARK = Storybook.Ink
+private val BEAR_FUR = Color(0xFF8D5834)
+private val BEAR_SHADE = Color(0xFF7A4A2B)
+private val FOX_FUR = Color(0xFFEE8A2E)
+private val FOX_LEG = Color(0xFF5A2F1F)
+
+/** A path from SVG data, filled, or stroked when [stroke] is set. */
+private class Shape(d: String, val color: Color, val stroke: Float = 0f) {
+    val path: Path = PathParser().parsePathString(d).toPath()
+}
+
+private class Art {
+    val hills = listOf(
+        Shape("M0 122Q70 62 150 108T300 92 370 108V210H0Z", Color(0xFFA5D98A)),
+        Shape("M0 146Q100 108 200 138T370 126V210H0Z", Color(0xFF85C867)),
+        Shape("M0 168Q180 150 370 168V210H0Z", Storybook.Grass),
+    )
+    val clouds = listOf(
+        Shape("M40 48a14 14 0 0 1 4-27 20 20 0 0 1 37-4 16 16 0 0 1 22 14 9 9 0 0 1 0 17Z", Color.White),
+        Shape("M212 40a9 9 0 0 1 3-18 14 14 0 0 1 26-3 11 11 0 0 1 14 11 6 6 0 0 1 0 10Z",
+              Color.White.copy(alpha = 0.8f)),
+    )
+    val flag = Shape("M194 132v26l-9-6-9 6 4-24Z", Storybook.Sun)
+
+    val bearLegs = Shape("M-14 -26L-10 -4M-2 -26L14 -6", BEAR_SHADE, 15f)
+    val bearShirt = Shape("M-32 -50Q-14 -64 10 -52L12 -30Q-10 -18 -31 -30Z", Storybook.Bear)
+    val bearShirtShade = Shape("M-32 -50Q-30 -40 -31 -30L-22 -24L-14 -24L-26 -36L-24 -55Z", Color(0xFF134481))
+    val bearHeadShade = Shape("M-37 -84A24 24 0 0 0 -6 -56A30 30 0 0 1 -37 -84Z", BEAR_SHADE)
+    val bearSmile = Shape("M-2 -66Q4 -62 9 -67", DARK, 2.5f)
+    val bearArm = Shape("M-8 -48L22 -40", BEAR_FUR, 10f)
+
+    val foxTail = Shape("M-20 -24Q-58 -18 -56 -56Q-40 -52 -34 -40Q-26 -34 -14 -34Z", FOX_FUR)
+    val foxTailTip = Shape("M-56 -56Q-59 -38 -49 -30Q-46 -44 -40 -49Q-48 -54 -56 -56Z", Color.White)
+    val foxLegs = Shape("M-13 -26L-9 -4M-2 -26L13 -6", FOX_LEG, 12f)
+    val foxShirt = Shape("M-28 -49Q-12 -61 9 -50L10 -30Q-10 -19 -27 -30Z", Storybook.Fox)
+    val foxShirtShade = Shape("M-28 -49Q-26 -39 -27 -30L-20 -25L-12 -24L-23 -36L-21 -54Z", Color(0xFF8F240D))
+    val foxEars = Shape("M-34 -80L-34 -112L-14 -97ZM-4 -98L10 -112L13 -84Z", FOX_FUR)
+    val foxEarsIn = Shape("M-30 -88L-30 -103L-20 -95ZM2 -97L8 -104L9 -90Z", FOX_LEG)
+    val foxHead = Shape("M-36 -82Q-30 -101 -10 -101Q10 -100 14 -84L30 -69Q14 -55 -8 -55Q-32 -58 -36 -82Z", FOX_FUR)
+    val foxCheeks = Shape("M-34 -74Q-20 -76 -8 -68Q8 -76 30 -69Q14 -55 -8 -55Q-28 -57 -34 -74Z", Color.White)
+    val foxArm = Shape("M-8 -48L22 -40", FOX_LEG, 10f)
+}
+
+private fun DrawScope.shape(s: Shape) =
+    if (s.stroke > 0f) drawPath(s.path, s.color, style = Stroke(s.stroke, cap = StrokeCap.Round))
+    else drawPath(s.path, s.color)
+
+private fun DrawScope.dot(x: Float, y: Float, r: Float, c: Color) = drawCircle(c, r, Offset(x, y))
+
+private fun DrawScope.oval(x: Float, y: Float, rx: Float, ry: Float, c: Color) =
+    drawOval(c, Offset(x - rx, y - ry), Size(2 * rx, 2 * ry))
+
+/** Bear facing right; the origin is between its feet. */
+private fun DrawScope.bear(a: Art) {
+    shape(a.bearLegs)
+    rotate(-12f, Offset(-10f, -42f)) { oval(-10f, -42f, 21f, 25f, BEAR_FUR) }
+    shape(a.bearShirt); shape(a.bearShirtShade)
+    dot(-31f, -94f, 9f, BEAR_SHADE); dot(1f, -98f, 9f, BEAR_FUR); dot(1f, -98f, 4.5f, Color(0xFFD9A878))
+    dot(-14f, -78f, 24f, BEAR_FUR); shape(a.bearHeadShade)
+    oval(1f, -71f, 13f, 10f, Color(0xFFE6BD92)); oval(9f, -76f, 5f, 4f, DARK)
+    dot(-11f, -84f, 3.2f, DARK); dot(4f, -86f, 3f, DARK)
+    shape(a.bearSmile)
+}
+
+/** Fox facing right; the origin is between its feet. */
+private fun DrawScope.fox(a: Art) {
+    shape(a.foxTail); shape(a.foxTailTip); shape(a.foxLegs)
+    rotate(-12f, Offset(-9f, -40f)) { oval(-9f, -40f, 18f, 23f, FOX_FUR) }
+    shape(a.foxShirt); shape(a.foxShirtShade)
+    shape(a.foxEars); shape(a.foxEarsIn); shape(a.foxHead); shape(a.foxCheeks)
+    dot(29f, -69f, 4.5f, DARK); dot(-9f, -82f, 3.2f, DARK); dot(8f, -83f, 3f, DARK)
+}
+
+/** Bears and foxes at an even start, over the "too close to call" puddle. */
+@Composable
+fun TugScene(modifier: Modifier = Modifier) {
+    val art = remember { Art() }
+    // Ends at once when the phone's "remove animations" setting is on.
+    val drift = rememberInfiniteTransition(label = "clouds").animateFloat(
+        0f, 26f, infiniteRepeatable(tween(16_000, easing = EaseInOut), RepeatMode.Reverse), label = "drift",
+    )
+    Canvas(
+        modifier.aspectRatio(W / H).semantics {
+            contentDescription = "Two bears and two foxes pulling a rope over a mud puddle"
+        },
+    ) {
+        clipRect {
+            scale(size.width / W, size.height / H, Offset.Zero) {
+                dot(318f, 34f, 22f, Storybook.Sun)
+                translate(left = drift.value) { art.clouds.forEach { shape(it) } }
+                art.hills.forEach { shape(it) }
+                puddle()
+                val bears = listOf(46f, 112f)
+                val foxes = listOf(46f, 118f)
+                bears.forEach { x -> translate(x, 178f) { bear(art) } }
+                foxes.forEach { x -> mirrored(x) { fox(art) } }
+                rope(art)
+                bears.forEach { x -> translate(x, 178f) { shape(art.bearArm) } }
+                foxes.forEach { x -> mirrored(x) { shape(art.foxArm) } }
+            }
+        }
+    }
+}
+
+/** Draws at [x] units from the right edge, facing left. */
+private fun DrawScope.mirrored(x: Float, draw: DrawScope.() -> Unit) = withTransform({
+    translate(W - x, 178f)
+    scale(-1f, 1f, Offset.Zero)
+}, draw)
+
+private fun DrawScope.puddle() {
+    val zone = GameRules.CLOSE_ZONE.toFloat() * UNITS_PER_NAT
+    oval(MID, 184f, zone + 11f, 11f, Color(0xFF5D3B26))
+    oval(MID, 185f, zone + 8f, 8f, Color(0xFF7B5136))
+    for (x in listOf(MID - zone, MID + zone)) {
+        drawLine(Storybook.Paper, Offset(x, 168f), Offset(x, 190f), 4f, StrokeCap.Round)
+    }
+}
+
+private fun DrawScope.rope(a: Art) {
+    drawLine(Color(0xFF8A6A35), Offset(0f, ROPE_Y), Offset(W, ROPE_Y), 8f)
+    drawLine(Color(0xFFE2BD74), Offset(0f, ROPE_Y - 1), Offset(W, ROPE_Y - 1), 5f,
+             pathEffect = PathEffect.dashPathEffect(floatArrayOf(9f, 3f)))
+    shape(a.flag)
+    dot(MID, ROPE_Y, 9.2f, DARK); dot(MID, ROPE_Y, 6.8f, Storybook.Sun)
+}

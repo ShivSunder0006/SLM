@@ -835,3 +835,25 @@ Exploratory, read after the result and not a criterion: in 34 of 40 items the cl
 - **P10-AC12 (honesty):** the "how it works" note and the ±ln 2 zone are present, and the README (Phase 11) reports the Phase 8b failure, ADR-023 and P9-AC9 as written in those ADRs.
 
 **Needs a device.** P10-AC3, 4, 6, 7, 8, 10 and 11 need a physical arm64 phone over USB debugging. Builds and unit tests (AC1, AC2, AC9) do not.
+
+## ADR-027: The storybook interface: Bears vs Foxes (2026-12-26, Phase 10)
+
+**Status: accepted by the owner (2026-12-26), who approved the look from the playable mockup in `docs/ui_mockup/index.html`; this text is drafted by Claude.** ADR-026 specifies a working game screen but not how it looks. This ADR adds the interface scope. The rules, scoring, model file and P10-AC1 to AC12 do not change.
+
+**Changes.**
+1. **Look.** A daytime storybook scene in one light palette. Team A is the **Bears** (blue), team B the **Foxes** (red), and a frog referee explains what happened. The code keeps `Team.A` and `Team.B`.
+2. **Home screen.** The app opens on a home screen with one button for the game and one for story continuation. This replaces ADR-026's tabs. The game stays the first choice.
+3. **Bundled fonts.** Baloo 2 and Nunito (SIL OFL 1.1) ship in `res/font`, with their licences in `assets/licenses`. Nothing is downloaded.
+4. **Drawing.** Scenes, characters and the rope are drawn in Compose. A Lottie dependency is added only if a later step needs it.
+
+**Rules the interface keeps.**
+- The rope position is the relative score, and the puddle's two posts mark ±ln 2. A finish inside that zone is shown as a close one, with no confetti.
+- The "how it works" note stays one tap away on the game screen. The pool's own clues are never shown.
+- Story mode stays labelled as story continuation, not chat, with its speed figures available.
+
+**Order.** Foundation (theme, fonts, buttons, home, navigation), game screen, celebrations, story screen. Profiling (P10-AC6 and AC10) runs after the interface is finished. For AC10, the time is taken to the bar's first movement, not to the end of its animation.
+
+**New acceptance criteria.**
+- **P10-AC13 (still offline):** the merged manifests of both variants have no `INTERNET` permission after the interface work.
+- **P10-AC14 (motion):** with the phone's "remove animations" setting on, every screen works and no information is lost.
+- **P10-AC15 (readability):** text and ground colour pairs in the theme have a contrast of at least 4.5:1 (unit test), and every screen is usable at the largest system font size.
