@@ -810,3 +810,28 @@ Exploratory, read after the result and not a criterion: in 34 of 40 items the cl
 - Phase 10 bundles Q8_0 only. On-device speed and memory are measured for Q8_0. If Q8_0 is too slow on the target phone, that is a new decision recorded in an ADR, not a silent switch to Q4_K_M.
 - The README and MODEL_CARD (Phase 11) report all three formats from the results JSON, including the Q4_K_M P9-AC9 failure.
 - Desktop numbers are from Docker on WSL2 (AMD Ryzen 7 7435HS, 16 logical CPUs). At 4 threads, Q8_0 generates 218.7 tok/s.
+
+## ADR-026: Phase 10 scope: the Tug of Words game screen, its acceptance criteria and Q8_0 (2026-12-26, Phase 10)
+
+**Status: accepted by the owner as drafted by Claude (2026-12-26).** Amendment A1 (ADR-022) requires the game screen's criteria to be written at the start of Phase 10 from the Phase 8b results. ADR-023 and ADR-025 set what those results allow.
+
+**Changes to the roadmap's Phase 10.**
+1. **Model file.** The app bundles `edgelm-100m-q8_0.gguf` (ADR-025), not Q4_K_M. Wherever Phase 10 says Q4_K_M (asset name, installer, profiling), read Q8_0. The SHA-256 comes from `benchmarks/results/quant_files.json`.
+2. **Two screens.** The **game** is the headline screen; **story continuation** is a second tab. P10-AC1..7 apply unchanged to the story screen.
+3. **JNI.** Besides the roadmap's `generate`, one scoring call: `scorePair(handle, context, wordA, wordB) -> Double`. It tokenizes `context` with BOS, decodes it, and returns log P(" "+wordA) − log P(" "+wordB) at the last position. Both words must be single tokens, as in Phase 8b; an error is returned otherwise.
+
+**Game rules (from ADR-023; pass-and-play on one phone, no network).**
+- A round uses one frame from `game_pool.jsonl` (87 triples, bundled as an asset with its SHA-256 checked on first run). Team A pulls toward word a, team B toward word b. The pool's own clues are not shown; players write their own.
+- Teams take turns typing one clue sentence each, 3 turns per team by default. The model reads all clues so far, then the frame.
+- The **rope position** is the relative score s(clues + frame) − s(frame) in nats, drawn as a tug-of-war bar. After the last turn, the sign decides the winner. A score of exactly 0 is a draw.
+- A clue is **rejected before scoring** if it contains either target word under the Phase 8b leak rule (`steering.leaks`: a word that starts or ends with a target), if it is empty, or if it is longer than 120 characters.
+- **Honest labels in the app**, from the Phase 8b and 8c results: a short "how it works" note says the model mostly follows which words go together, so plain "not X" clues usually do not work (ADR-023 result). Small moves are noise: neutral sentences tilted the odds by more than 2:1 in 47.9% of cases (`relative_scoring.json`). The bar therefore marks ±ln 2 as a "too close to call" zone.
+
+**New acceptance criteria (P10-AC8 to AC12).**
+- **P10-AC8 (scoring parity):** on the 87 pool triples' 22 Phase 8b contexts (1,914), `scorePair` on the phone gives the same winner sign as the desktop Q8_0 GGUF (`edgelm-logits`, Phase 9) in at least 98% of the 1,827 clue contexts. The mean |Δ log-odds| is recorded in `android_<device>.json`. ARM and x86 SIMD may differ slightly, which the 98% allows.
+- **P10-AC9 (rules):** unit tests (JVM, fake engine) cover the leak rule on the Phase 8b test cases (for example `doorbell` leaks `door`, `careful` leaks `car`), turn order, the 3-turn limit, the winner and draw rule, and that a rejected clue costs no turn.
+- **P10-AC10 (latency):** on the device, the median time from submitting a clue to the bar moving is recorded over 20 clues (Release build, the Phase 10 profiling protocol). It is reported, not thresholded; a 1-second target is noted as [ESTIMATE] only.
+- **P10-AC11 (robustness):** 10 complete games, a screen rotation mid-round, and emoji clues run with no crash; the pool asset's SHA-256 is verified.
+- **P10-AC12 (honesty):** the "how it works" note and the ±ln 2 zone are present, and the README (Phase 11) reports the Phase 8b failure, ADR-023 and P9-AC9 as written in those ADRs.
+
+**Needs a device.** P10-AC3, 4, 6, 7, 8, 10 and 11 need a physical arm64 phone over USB debugging. Builds and unit tests (AC1, AC2, AC9) do not.
