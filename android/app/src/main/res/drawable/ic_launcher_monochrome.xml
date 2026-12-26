@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon in one colour, for themed icons (Android 13+). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="0.47" android:scaleY="0.47" android:translateX="43.3" android:translateY="88.8">
+        <path android:pathData="M-38 -78a24 24 0 1 0 48 0a24 24 0 1 0 -48 0ZM-12 -84a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z" android:fillColor="#000000" android:fillType="evenOdd" />
+        <path android:pathData="M2 -73a8 6 0 1 0 16 0a8 6 0 1 0 -16 0Z" android:fillColor="#000000" android:fillType="evenOdd" />
+        <path android:pathData="M-38 -89A9 9 0 1 1 -25 -101A26 26 0 0 0 -38 -89ZM-7 -104A9 9 0 1 1 8 -92A26 26 0 0 0 -7 -104Z" android:fillColor="#000000" android:fillType="evenOdd" />
+    </group>
+    <group android:scaleX="-0.47" android:scaleY="0.47" android:translateX="66.7" android:translateY="88.8">
+        <path android:pathData="M-36 -82L-34 -112L-17 -100Q-6 -103 -1 -100L10 -112L14 -84L30 -69Q14 -55 -8 -55Q-32 -58 -36 -82ZM-2 -82a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z" android:fillColor="#000000" android:fillType="evenOdd" />
+    </group>
+    <path android:pathData="M20 72H46M62 72H88" android:strokeColor="#000000" android:strokeWidth="4.5" android:strokeLineCap="round" />
+    <path android:pathData="M47.5 72a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM51.2 72a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z" android:fillColor="#000000" android:fillType="evenOdd" />
+</vector>

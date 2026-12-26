@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon, back layer: sky and hill. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0 0H108V108H0Z" android:fillColor="#8ED4F5" android:fillType="evenOdd" />
+    <path android:pathData="M14 30a40 40 0 1 0 80 0a40 40 0 1 0 -80 0Z" android:fillColor="#A9DFF8" android:fillType="evenOdd" />
+    <path android:pathData="M0 74Q54 58 108 74V108H0Z" android:fillColor="#85C867" android:fillType="evenOdd" />
+</vector>
