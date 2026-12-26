@@ -575,5 +575,185 @@
       "ro.build.version.release": "17",
       "ro.build.fingerprint": "samsung/r12sxins/r12s:17/CP2A.260605.016/S721BXXSGEZK1:user/release-keys"
     }
+  },
+  "robustness": {
+    "consecutive_generations": {
+      "n": 20,
+      "tokens_each": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pass": true
+    },
+    "stop": {
+      "trials": [
+        {
+          "stop_after_tokens": 1,
+          "n_gen": 1,
+          "extra_tokens": 0
+        },
+        {
+          "stop_after_tokens": 5,
+          "n_gen": 5,
+          "extra_tokens": 0
+        },
+        {
+          "stop_after_tokens": 20,
+          "n_gen": 20,
+          "extra_tokens": 0
+        },
+        {
+          "stop_after_tokens": 50,
+          "n_gen": 50,
+          "extra_tokens": 0
+        },
+        {
+          "stop_after_tokens": 100,
+          "n_gen": 100,
+          "extra_tokens": 0
+        }
+      ],
+      "max_extra_tokens": 0,
+      "criterion": "at most one token step after Stop",
+      "pass": true,
+      "note": "requestStop is issued from another thread and joined inside the token callback, so this bounds the native loop; the async UI path is c_stopThroughTheStoryScreen"
+    },
+    "stop_story_screen": {
+      "pass": true
+    },
+    "non_ascii": {
+      "cases": [
+        {
+          "prompt": "🐶🐱 Once upon a time 🌈",
+          "error": null,
+          "chars_out": 278,
+          "score": 4.230087518692017
+        },
+        {
+          "prompt": "Lily said, «héllo» to the café owner.",
+          "error": null,
+          "chars_out": 220,
+          "score": 4.07626473903656
+        },
+        {
+          "prompt": "小猫 and the 🐉 dragon went to the park.",
+          "error": null,
+          "chars_out": 251,
+          "score": 4.690007448196411
+        },
+        {
+          "prompt": "👩‍👩‍👧 The family 🇮🇳 went home.",
+          "error": null,
+          "chars_out": 246,
+          "score": 5.015500783920288
+        },
+        {
+          "prompt": "\u0000 broken ? text",
+          "error": null,
+          "chars_out": 253,
+          "score": 3.823207974433899
+        }
+      ],
+      "pass": true,
+      "criterion": "no crash; an error message is allowed",
+      "note": "the lone surrogate in case 5 is written as \"?\" by the UTF-8 encoder of this report; the app received it as is"
+    },
+    "games": {
+      "n_complete": 10,
+      "games": [
+        {
+          "frame_id": "t006",
+          "relative": 1.3948783874511719,
+          "winner": "A"
+        },
+        {
+          "frame_id": "t029",
+          "relative": 0.4523804187774658,
+          "winner": "A"
+        },
+        {
+          "frame_id": "t049",
+          "relative": 1.6583430767059326,
+          "winner": "A"
+        },
+        {
+          "frame_id": "t072",
+          "relative": 2.092472553253174,
+          "winner": "A"
+        },
+        {
+          "frame_id": "t100",
+          "relative": 1.5653753280639648,
+          "winner": "A"
+        },
+        {
+          "frame_id": "r2_020",
+          "relative": 0.7792868614196777,
+          "winner": "A"
+        },
+        {
+          "frame_id": "r2_032",
+          "relative": -0.24584197998046875,
+          "winner": "B"
+        },
+        {
+          "frame_id": "r2_042",
+          "relative": 0.9137954711914062,
+          "winner": "A"
+        },
+        {
+          "frame_id": "r2_058",
+          "relative": -0.026086807250976562,
+          "winner": "B"
+        },
+        {
+          "frame_id": "r2_084",
+          "relative": 1.3964357376098633,
+          "winner": "A"
+        }
+      ],
+      "pool_sha256": "0de6d9eb99702d1a078b4c184e3772b022d179abcf03672358922d6e3566f3ea",
+      "pool_sha_verified": true,
+      "pass": true
+    },
+    "build_type": "release",
+    "model_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+    "source": "android/app/src/androidTest/java/dev/edgelm/story/RobustnessTest.kt (am instrument, release variant); 5/5 tests passed",
+    "rotation": {
+      "method": "adb, on the running release app: settings put system user_rotation 1/0 (auto-rotate off)",
+      "game_mid_round": {
+        "rotations": 2,
+        "clue_list_and_score_kept": true,
+        "next_turn_kept": "Team B: clue 1 of 3",
+        "same_pid": true
+      },
+      "story_mid_generation": {
+        "rotations": 3,
+        "generation_completed": true,
+        "n_tokens": 156,
+        "same_pid": true
+      },
+      "crash_lines_in_logcat": 0,
+      "pass": true,
+      "note": "the activity declares configChanges for orientation, so it is not recreated on rotation"
+    }
   }
 }
