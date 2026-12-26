@@ -1500,6 +1500,8 @@ All of these are `[TO MEASURE]`.
 
 ### Phase 8b: Gameplay feasibility (Tug of Words), ADR-022
 
+> **Run 2 (ADR-022 addendum).** Run 1 failed AC1 only (30 balanced of 101). Run 2 scores all 150 triples in `benchmarks/steering/frames_v2.jsonl` (AC1 = balanced count ≥ 60, AC2–AC4 on the balanced triples, thresholds unchanged) and reports a supplementary clue-aware baseline (`src/edgelm/evaluation/assoc.py`, not an AC). It is the one permitted adjustment.
+
 > **Amendment A1 (accepted 2026-12-26).** Added by ADR-022. Runs after Phase 8 and before Phase 9.
 > If 8b fails, skip to Phase 9 and follow the original plan.
 

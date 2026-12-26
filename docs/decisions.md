@@ -723,3 +723,13 @@ forward passes, which runs on CPU in `edgelm-dev` in minutes `[ESTIMATE]`.
   of Words game, never chat".
 - The weekly GPU plan is unchanged (8b and 9 use no GPU).
 - Thresholds: as drafted in the roadmap's Phase 8b. Clue author: Claude (AI-drafted).
+
+### ADR-022 addendum: Phase 8b run 2 (2026-12-26, written before run 2 is scored)
+
+**Run 1** (code `dffa77f`, `frames.jsonl`, 101 triples; bundle in `benchmarks/results/phase8b_run1/`) failed P8b-AC1: 30 balanced triples, threshold 60. AC2 passed (move 92.2%, win 92.2%), AC3 passed (last clue wins 51.7%) and AC4 passed (far win 88.3% vs n-gram 50.0%). Under the rule "AC1 or AC3 fail only → adjust the frame set or the rules, at most once, then re-run", the owner chose to adjust the frame set.
+
+**A caveat on AC4.** The frames are 3–4 tokens long, so the 5-gram's 4-token context never reaches a clue. Each triple gets exactly two n-gram scores, and the n-gram's win rate is 50% by construction. AC4 stays as pre-registered, but it shows only that the clues matter, not that the transformer beats a baseline that can see them.
+
+**Run 2 frame set.** `benchmarks/steering/frames_v2.jsonl`: 150 new triples, `r2_001`–`r2_150`, AI-drafted by Claude. It reuses no run-1 pair, and every target is a single token. Pairs were chosen with continuation counts from a 1% train sample (dev only; no val or test), aiming for frames whose two continuations are near even. Provenance and sha256 are in `frames_v2_meta.json`. All 150 are scored and none is dropped after scoring. P8b-AC1 = the number of balanced triples among the 150, threshold ≥ 60 unchanged; the yield is reported. AC2–AC4 are measured on the balanced triples, with thresholds unchanged. This is the one permitted adjustment. If run 2 fails any AC, Phase 8b fails and Phases 9–11 follow the original plan.
+
+**Supplementary clue-aware baseline (not an AC).** This is `src/edgelm/evaluation/assoc.py`. It adds an evidence term to the 5-gram log-odds: Σ over the distinct non-special context tokens w of log((D(w,a)+1)/(D(a)+2)) − log((D(w,b)+1)/(D(b)+2)), where D counts train stories. It is reported on the transformer's balanced triples, next to the AC4 numbers, and decides nothing. It is reported whether it scores higher or lower than the transformer.

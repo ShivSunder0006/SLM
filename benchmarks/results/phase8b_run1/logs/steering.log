@@ -1,0 +1,14 @@
+{
+  "P8b-AC1": false,
+  "P8b-AC2": true,
+  "P8b-AC3": true,
+  "P8b-AC4": true,
+  "long_range_advantage": 0.3833333333333333,
+  "thresholds": {
+    "min_balanced": 60,
+    "min_move_rate": 0.8,
+    "min_win_rate": 0.5,
+    "max_last_clue_win_rate": 0.8,
+    "min_long_range_advantage": 0.15
+  }
+}

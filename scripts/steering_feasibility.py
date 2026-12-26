@@ -23,7 +23,8 @@ from pathlib import Path
 import torch
 from tokenizers import Tokenizer
 
-from edgelm.data.shards import open_shard
+from edgelm.data.shards import open_shard, read_offsets
+from edgelm.evaluation.assoc import DocAssocScorer
 from edgelm.evaluation.ngram import NGramScorer
 from edgelm.evaluation.steering import (
     BALANCE_LIMIT,
@@ -100,6 +101,14 @@ def run(args) -> dict:
     m_ngram = metrics(scored_ngram, balanced_ids=balanced)
     m_ngram_own = metrics(scored_ngram)
 
+    # Supplementary (ADR-022 addendum, not an acceptance criterion): a clue-aware baseline.
+    target_ids = [target_id(tok, w) for r in rows for w in (r["a"], r["b"])]
+    assoc = DocAssocScorer(ngram, cfg.model.vocab_size).fit(
+        train, read_offsets(args.data_dir / cfg.data.train_file), target_ids, contexts
+    )
+    scored_assoc = score_triples(rows, tok, assoc)
+    m_assoc = metrics(scored_assoc, balanced_ids=balanced)
+
     train_counts = {}
     for r in rows:
         ids = tok.encode(r["frame"]).ids
@@ -151,9 +160,20 @@ def run(args) -> dict:
         "ngram_on_transformer_balanced": m_ngram,
         "ngram_on_own_balanced": m_ngram_own,
         "acceptance": acceptance(m_model, m_ngram),
+        "supplementary_assoc": {
+            "label": "supplementary, not pre-registered as an AC: n-gram + story co-occurrence",
+            "definition": "ngram log-odds + sum over distinct context tokens w of "
+            "log((D(w,a)+1)/(D(a)+2)) - log((D(w,b)+1)/(D(b)+2)); D = train story counts",
+            "on_transformer_balanced": m_assoc,
+            "far_win_advantage_transformer_minus_assoc": (
+                None
+                if m_model["far_win_rate"] is None or m_assoc["far_win_rate"] is None
+                else m_model["far_win_rate"] - m_assoc["far_win_rate"]
+            ),
+        },
         "balance": balance_ranking(scored_model),
         "train_counts_after_frame": train_counts,
-        "per_triple": {"transformer": scored_model, "ngram": scored_ngram},
+        "per_triple": {"transformer": scored_model, "ngram": scored_ngram, "assoc": scored_assoc},
     }
     write_json(args.out, result)
     if args.report:
@@ -174,6 +194,7 @@ def _num(x, nd=3) -> str:
 def render_report(r: dict, out: Path) -> str:
     """``docs/steering_feasibility.md`` from the result JSON (no number typed by hand)."""
     a, mt, mn = r["acceptance"], r["transformer"], r["ngram_on_transformer_balanced"]
+    sa = r["supplementary_assoc"]["on_transformer_balanced"]
     th = a["thresholds"]
 
     def mark(ok):
@@ -206,6 +227,15 @@ def render_report(r: dict, out: Path) -> str:
         "",
         f"Mean swing per clue (nats): transformer {_num(mt['mean_swing'])}, n-gram "
         f"{_num(mn['mean_swing'])}; neutral clues: transformer {_num(mt['mean_neutral_swing'])}.",
+        "",
+        "The pre-registered n-gram sees only the last 4 tokens, which lie inside the frame, so it "
+        "cannot see any clue. The supplementary baseline below adds story-level co-occurrence "
+        "(train split) and can; it is **not** an acceptance criterion.",
+        "",
+        "| Supplementary (same triples) | move | win | win with fillers | last clue wins |",
+        "|---|---|---|---|---|",
+        f"| clue-aware n-gram + co-occurrence | {_pct(sa['move_rate'])} | {_pct(sa['win_rate'])} | "
+        f"{_pct(sa['far_win_rate'])} | {_pct(sa['last_clue_win_rate'])} |",
         "",
         "## Most and least balanced triples (no clue)",
         "",

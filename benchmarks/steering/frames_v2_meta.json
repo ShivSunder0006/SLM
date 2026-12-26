@@ -1,0 +1,7 @@
+{
+  "author": "Claude Opus 5.5 (AI-drafted), 2026-12-26, before any scoring of these triples (ADR-022 addendum, run 2)",
+  "n_triples": 150,
+  "selection": "Pairs guided by continuation counts in the dev01_b 1% train sample (train split only), plus handwritten pairs. No (a, b) pair from run 1 (frames.jsonl) is reused. All triples are scored; none is dropped after scoring.",
+  "checks": "Single-token targets (dev tokenizer; the script re-checks with the Phase 2 tokenizer); validate_triples leakage rule; no duplicate pairs.",
+  "frames_sha256": "9067ac61cbfff7595b7cfce73a555e6b8ecac4c54ce27851fc1aceb4483ae953"
+}

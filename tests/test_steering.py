@@ -250,3 +250,26 @@ def test_cli_end_to_end_tiny(tmp_path, base_cfg_dict):
     assert cli.main(args[:6] + ["--out", str(out2), "--chunk", "500"]) == 0
     r2 = json.loads(out2.read_text(encoding="utf-8"))
     assert r2["per_triple"] == r["per_triple"]
+
+
+def test_assoc_counts_and_evidence_handmade():
+    import numpy as np
+
+    from edgelm.evaluation.assoc import DocAssocScorer, assoc_evidence_from_counts
+
+    class ZeroBase:
+        def __call__(self, contexts, targets):
+            return np.zeros((len(contexts), 2))
+
+    # docs: [0 10 20 1] [0 10 10 1] [0 20 30 1] [0 30 1]; targets 20, 30; context word 10
+    docs = [[0, 10, 20, 1], [0, 10, 10, 1], [0, 20, 30, 1], [0, 30, 1]]
+    tokens = np.array([t for d in docs for t in d], dtype=np.uint16)
+    offsets = np.cumsum([0] + [len(d) for d in docs[:-1]])
+    for chunk in (1, 3, 100):  # chunking must not change the counts
+        s = DocAssocScorer(ZeroBase(), 64).fit(tokens, offsets, [20, 30], [[0, 10, 10]], chunk)
+        np.testing.assert_array_equal(s.d_t, [2, 2])
+        np.testing.assert_array_equal(s.d_wt, [[1], [0]])
+    out = s([[0, 10, 10]], [(20, 30)])
+    exp = [assoc_evidence_from_counts(1, 2), assoc_evidence_from_counts(0, 2)]
+    np.testing.assert_allclose(out[0], exp)
+    assert out[0, 0] > out[0, 1]  # word 10 co-occurs with 20, never with 30
