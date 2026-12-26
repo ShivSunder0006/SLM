@@ -87,7 +87,7 @@ Device: SM-S721B, SoC s5e9945 (Exynos 2400), Android 17, arm64-v8a. Release buil
 
 **Clue-to-bar latency (P10-AC10, reported, not thresholded).** Measured from submitting a clue to the new score reaching the state the rope is drawn from. One warm-up clue, then 20 pool clues in turn order. **Median 24.9 ms**, IQR 17.3–30.4 ms, range 10.2–49.5 ms. The redraw after the state change (one display frame) is not included. Latency grows over a round, because each turn's context holds every clue so far.
 
-**Profiling (P10-AC6).** Roadmap protocol: one warm-up and 5 measured runs, 256 new tokens, greedy decoding. The table shows medians, with the IQR in brackets.
+**Profiling (P10-AC6).** Protocol in [`benchmarks/android/profile_protocol.md`](../benchmarks/android/profile_protocol.md): one warm-up and 5 measured runs, 256 new tokens, greedy decoding. The table shows medians, with the IQR in brackets.
 
 | Threads | Prompt | Prefill tok/s | Decode tok/s |
 |---|---|---|---|
@@ -119,6 +119,5 @@ The in-app "How it works" note says this, and the README must say it too (ADR-02
 
 - KleidiAI is downloaded at build time (see Toolchain).
 - AC6 and AC10 need re-measuring on the ADR-027 interface, along with checks of the new criteria P10-AC13 to AC15.
-- `benchmarks/android/profile_protocol.md` is not written yet; the protocol is in `ProfileTest.kt` and the roadmap's Phase 10, step 9.
 - The clean-clone build check has not been run.
 - **Warning for whoever builds next:** do not build in a git worktree whose `third_party/llama.cpp` is a junction to the main checkout. `git worktree remove --force` follows the junction and deletes the submodule's files. If that happens, `git submodule update --init --force third_party/llama.cpp` restores them from local objects.
