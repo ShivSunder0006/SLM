@@ -109,20 +109,28 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 | P9-AC5 | 9 | \|PPL_PyTorch − PPL_GGUF-F16\| / PPL_PyTorch ≤ 0.5% under the llamacpp protocol. | pass (2026-12-26): 3.6772 (PyTorch) vs 3.6773 (GGUF-F16), 5,218 chunks each |
 | P9-AC6 | 9 | For Q8_0 and Q4_K_M, `quant_quality.json` stores measured PPL, ΔPPL vs F16, mean KLD, same-top-token %, size and SHA-256, distinct-n, rep-4 and tokens until divergence. | pass (2026-12-26): all measured in `quant_quality.json` |
 | P9-AC7 | 9 | `cpu_bench.json` covers 3 formats × 2 thread counts. | pass (2026-12-26): 12 rows (`cpu_bench.json`; Docker on WSL2, ADR-024) |
-| P9-AC8 | 9 | `check_llamacpp_pin.py` passes. | pass (2026-12-26) for the submodule and binaries; the Android CMake check runs in Phase 10 |
+| P9-AC8 | 9 | `check_llamacpp_pin.py` passes. | pass (2026-12-26) for the submodule and binaries, and the Android CMake check (rerun at the end of Phase 10) |
 | P9-AC9 | 9 | On the game-pool contexts (ADR-023: 87 triples, relative scoring), Q8_0 and Q4_K_M pick the same winner as PyTorch FP32 in at least 98% of contexts; mean \|Δ log-odds\| recorded. | **fail** (2026-12-26): Q8_0 99.12% pass, Q4_K_M 97.10% fail (1,827 contexts); ADR-025 ships Q8_0 |
 
 ## Phase 10: Android deployment
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P10-AC1 | 10 | `assembleRelease` builds an arm64-v8a APK from a clean checkout on Windows, after the model is staged. | pending |
-| P10-AC2 | 10 | `apkanalyzer manifest permissions` lists no `android.permission.INTERNET`. | pending |
-| P10-AC3 | 10 | In airplane mode, a fresh install goes through the first-run copy with verified SHA-256 and streams generated tokens. A screen recording is saved. | pending |
-| P10-AC4 | 10 | Stop halts generation within one token step. The app survives 20 consecutive generations and a screen rotation without crashing. | pending |
-| P10-AC5 | 10 | An emoji or non-ASCII prompt doesn't crash the app. | pending |
-| P10-AC6 | 10 | `android_<device>.json` holds measured prefill and decode tokens/s (median of 5), PSS in MB, APK and model size, device/SoC/OS, and thread count. | pending |
-| P10-AC7 | 10 | The instrumented test passes on the physical device. | pending |
+| P10-AC1 | 10 | `assembleRelease` builds an arm64-v8a APK from a clean checkout on Windows, after the model is staged. | pass (2026-12-26): clean clones of `8646d6b` and `6a8c211` (vendored KleidiAI) built; repo path must be about 20 characters or less |
+| P10-AC2 | 10 | `apkanalyzer manifest permissions` lists no `android.permission.INTERNET`. | pass (2026-12-26): only `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (final APK read with `aapt2 dump permissions`) |
+| P10-AC3 | 10 | In airplane mode, a fresh install goes through the first-run copy with verified SHA-256 and streams generated tokens. A screen recording is saved. | pass (2026-12-26): storybook release APK, no active network, recording kept locally (`android_SM-S721B.json`, `storybook_ui.offline`) |
+| P10-AC4 | 10 | Stop halts generation within one token step. The app survives 20 consecutive generations and a screen rotation without crashing. | pass (2026-12-26): 0 extra tokens after Stop, 20 of 20 generations; rotation checked on the storybook debug build |
+| P10-AC5 | 10 | An emoji or non-ASCII prompt doesn't crash the app. | pass (2026-12-26): 5 non-ASCII prompts, no crash |
+| P10-AC6 | 10 | `android_<device>.json` holds measured prefill and decode tokens/s (median of 5), PSS in MB, APK and model size, device/SoC/OS, and thread count. | pass (2026-12-26): 4 threads, 128-token prompt: decode 213.0 tok/s cooled, 142.6 warm; PSS 247.9 MB (`storybook_ui.runs`) |
+| P10-AC7 | 10 | The instrumented test passes on the physical device. | pass (2026-12-26): all four instrumented test classes on SM-S721B, release variant |
+| P10-AC8 | 10 | On the 87 pool triples' 1,914 contexts, `scorePair` on the phone gives the same winner sign as the desktop Q8_0 GGUF in at least 98% of the 1,827 clue contexts (ADR-026). | pass (2026-12-26): 98.85% (21 differ) |
+| P10-AC9 | 10 | JVM unit tests cover the leak rule, turn order, the 3-turn limit, the winner and draw rule, and that a rejected clue costs no turn (ADR-026). | pass (2026-12-26): 25 unit tests, 0 failures |
+| P10-AC10 | 10 | The median time from submitting a clue to the bar moving is recorded over 20 clues; reported, not thresholded (ADR-026). | recorded (2026-12-26): median 31.2 ms cooled, 44.1 ms warm (tabbed interface: 24.9 ms; cause of the difference not settled) |
+| P10-AC11 | 10 | 10 complete games, a rotation mid-round and emoji clues run with no crash; the pool asset's SHA-256 is verified (ADR-026). | pass (2026-12-26): 10 of 10 games on release; rotation checked on the storybook debug build |
+| P10-AC12 | 10 | The "how it works" note and the ±ln 2 zone are present, and the README reports the Phase 8b failure, ADR-023 and P9-AC9 (ADR-026). | app part: pass (2026-12-26); README part pending (Phase 11) |
+| P10-AC13 | 10 | The merged manifests of both variants have no `INTERNET` permission after the interface work (ADR-027). | pass (2026-12-26): debug and release |
+| P10-AC14 | 10 | With "remove animations" on, every screen works and no information is lost (ADR-027). | pass (2026-12-26): home, story and the start of a game on release; complete games on debug builds |
+| P10-AC15 | 10 | The theme's text and ground pairs have a contrast of at least 4.5:1, and every screen is usable at the largest system font size (ADR-027). | pass (2026-12-26): unit test for contrast; screens checked on the phone (the referee text needs scrolling) |
 
 ## Phase 11: Portfolio release
 

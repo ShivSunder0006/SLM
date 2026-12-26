@@ -117,11 +117,12 @@ The cooled run is still slower than the tabbed one. Most of the gap is model tim
 
 **Other checks**
 - **Robustness (AC4, AC5, AC11):** 20 generations, Stop, non-ASCII prompts and 10 complete games passed in both runs, with no crashes. The activity is now recreated on rotation; rounds and stories survived it on the debug builds of the same screens.
-- **Clean checkout (AC1):** a fresh clone of `8646d6b` built the arm64-v8a release APK once the model was staged, and its 25 unit tests passed.
+- **Clean checkout (AC1):** a fresh clone of `8646d6b` built the arm64-v8a release APK once the model was staged, and its 25 unit tests passed. The same check passed at `6a8c211`, which uses the vendored KleidiAI.
 - **Still offline (AC2, AC13):** neither the debug nor the release manifest has `INTERNET`.
 - **Animations removed (AC14):** the home and story screens and the start of a game were checked on the release build; complete games were checked on debug builds.
 - **Readability (AC15):** a unit test covers the 4.5:1 contrast of the theme's colour pairs. At the largest font size every screen is usable, though the game's referee text needs scrolling.
-- **Not repeated:** scoring parity (AC8) and the recorded airplane-mode first run (AC3) were done on the tabbed interface only.
+- **Scoring parity (AC8, pass):** repeated on the `6a8c211` build. The phone and desktop agree on the winner in 98.85% of the 1,827 clue contexts (threshold 98%). All 1,914 phone scores are identical to the tabbed run's.
+- **Offline first run (AC3, pass):** the `6a8c211` release APK was installed fresh with airplane mode on, Wi-Fi off and no active network. The recording shows the first-run model copy, a 156-token story and a scored clue. The app loads the model only after its SHA-256 check passes. The video is kept locally, not in git.
 
 ## Earlier results: the tabbed interface
 
@@ -161,6 +162,6 @@ The in-app "How it works" note says this, and the README must say it too (ADR-02
 
 ## Known gaps
 
-- The clean-clone build was checked at `8646d6b`, before KleidiAI was vendored. It has not been repeated on the vendored build.
+- Speed and latency were measured on the `8646d6b` build, which downloaded the same KleidiAI version instead of using the vendored copy. They were not measured again on the vendored build.
 - The cause of the remaining clue-latency difference between the two interfaces is not settled.
 - **Warning for whoever builds next:** do not build in a git worktree whose `third_party/llama.cpp` is a junction to the main checkout. `git worktree remove --force` follows the junction and deletes the submodule's files. If that happens, `git submodule update --init --force third_party/llama.cpp` restores them from local objects.

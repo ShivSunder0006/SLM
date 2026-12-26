@@ -1893,6 +1893,238 @@
           "source": "android/app/src/androidTest/java/dev/edgelm/story/RobustnessTest.kt (am instrument, release variant)"
         }
       }
-    ]
+    ],
+    "build_vendored": {
+      "commit": "6a8c211656320184342620c624cdf5704e541342",
+      "source": "separate clean clone with its own llama.cpp submodule",
+      "kleidiai": "v1.32.0 from third_party/kleidiai (vendored)",
+      "apk_sha256": "ece427f63e073cfd9f872e58d94e0994c33ba722ef91e8f23c843aad02a571fc",
+      "apk_bytes": 140836840,
+      "unit_tests": {
+        "tests": 25,
+        "failures": 0
+      },
+      "permissions": [
+        "dev.edgelm.story.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "used_for": [
+        "scoring_parity",
+        "offline"
+      ]
+    },
+    "scoring_parity": {
+      "n_contexts": 1914,
+      "n_clue_contexts": 1827,
+      "rule": "winner = sign of the relative score s - s0 (ADR-023); exactly 0 is a draw",
+      "winner_agreement": 0.9885057471264368,
+      "n_disagree": 21,
+      "min_agreement": 0.98,
+      "pass": true,
+      "mean_abs_delta_log_odds": 0.07041960629238479,
+      "max_abs_delta_log_odds": 0.45780229568481445,
+      "mean_abs_delta_relative": 0.08950697104984381,
+      "max_abs_delta_relative": 0.4818153381347656,
+      "disagreements": [
+        {
+          "id": "r2_043",
+          "kind": "seq_ba",
+          "i": 1,
+          "phone": 0.16296672821044922,
+          "desktop": -0.0022525787353515625
+        },
+        {
+          "id": "t042",
+          "kind": "far_a",
+          "i": 1,
+          "phone": 0.07051372528076172,
+          "desktop": -0.0035724639892578125
+        },
+        {
+          "id": "r2_066",
+          "kind": "clue_neutral",
+          "i": 2,
+          "phone": -0.03896379470825195,
+          "desktop": 0.004448413848876953
+        },
+        {
+          "id": "r2_047",
+          "kind": "clue_b",
+          "i": 2,
+          "phone": -0.22233295440673828,
+          "desktop": 0.005126953125
+        },
+        {
+          "id": "r2_042",
+          "kind": "clue_b",
+          "i": 2,
+          "phone": 0.056099891662597656,
+          "desktop": -0.014714241027832031
+        },
+        {
+          "id": "r2_049",
+          "kind": "seq_ab",
+          "i": 1,
+          "phone": 0.06184673309326172,
+          "desktop": -0.01607227325439453
+        },
+        {
+          "id": "t068",
+          "kind": "clue_neutral",
+          "i": 0,
+          "phone": 0.0017910003662109375,
+          "desktop": -0.016094207763671875
+        },
+        {
+          "id": "r2_029",
+          "kind": "far_b",
+          "i": 2,
+          "phone": -0.05026721954345703,
+          "desktop": 0.017984390258789062
+        },
+        {
+          "id": "r2_039",
+          "kind": "clue_neutral",
+          "i": 1,
+          "phone": 0.1030726432800293,
+          "desktop": -0.022039413452148438
+        },
+        {
+          "id": "t099",
+          "kind": "far_b",
+          "i": 1,
+          "phone": 0.0031652450561523438,
+          "desktop": -0.033917903900146484
+        },
+        {
+          "id": "r2_019",
+          "kind": "clue_neutral",
+          "i": 0,
+          "phone": -0.1216268539428711,
+          "desktop": 0.037891387939453125
+        },
+        {
+          "id": "t099",
+          "kind": "seq_ba",
+          "i": 0,
+          "phone": 0.01837921142578125,
+          "desktop": -0.04815816879272461
+        },
+        {
+          "id": "r2_139",
+          "kind": "seq_ab",
+          "i": 1,
+          "phone": 0.1152486801147461,
+          "desktop": -0.06089973449707031
+        },
+        {
+          "id": "r2_027",
+          "kind": "clue_neutral",
+          "i": 2,
+          "phone": 0.21623802185058594,
+          "desktop": -0.06497383117675781
+        },
+        {
+          "id": "r2_036",
+          "kind": "seq_ab",
+          "i": 2,
+          "phone": 0.01060342788696289,
+          "desktop": -0.13106155395507812
+        },
+        {
+          "id": "r2_032",
+          "kind": "clue_neutral",
+          "i": 0,
+          "phone": -0.27411890029907227,
+          "desktop": 0.13772106170654297
+        },
+        {
+          "id": "r2_047",
+          "kind": "clue_a",
+          "i": 1,
+          "phone": -0.08263969421386719,
+          "desktop": 0.16705322265625
+        },
+        {
+          "id": "r2_139",
+          "kind": "far_b",
+          "i": 2,
+          "phone": -0.0022897720336914062,
+          "desktop": 0.1736888885498047
+        },
+        {
+          "id": "r2_032",
+          "kind": "clue_b",
+          "i": 1,
+          "phone": -0.1577162742614746,
+          "desktop": 0.22091436386108398
+        },
+        {
+          "id": "r2_148",
+          "kind": "seq_ab",
+          "i": 1,
+          "phone": 0.23620223999023438,
+          "desktop": -0.22134017944335938
+        },
+        {
+          "id": "r2_047",
+          "kind": "seq_ab",
+          "i": 0,
+          "phone": -0.0059356689453125,
+          "desktop": 0.24302291870117188
+        }
+      ],
+      "pool_sha256": "0de6d9eb99702d1a078b4c184e3772b022d179abcf03672358922d6e3566f3ea",
+      "phone": {
+        "manufacturer": "samsung",
+        "model": "SM-S721B",
+        "soc": "s5e9945",
+        "android": "17",
+        "sdk": 37,
+        "abi": "arm64-v8a",
+        "app_version": "1.0",
+        "build_type": "release",
+        "model_file": "edgelm-100m-q8_0.gguf",
+        "model_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+        "threads": 4,
+        "n_ctx": 512,
+        "n_scored": 1914,
+        "n_nan": 0,
+        "model_load_ms": 645.483984,
+        "score_ms_median": 8.406406,
+        "score_ms_max": 48.486562,
+        "note": "score_ms is one scorePair call (prefill of the whole context) in the instrumented test, not the P10-AC10 latency protocol"
+      },
+      "desktop": {
+        "gguf_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+        "cpu": "x86_64",
+        "threads": 4,
+        "tool": "edgelm-logits last (llama.cpp b13683)"
+      },
+      "note": "All 1,914 phone scores equal the tabbed-interface run exactly. Desktop scores are reused from that run (same GGUF and contexts)."
+    },
+    "offline": {
+      "criterion": "P10-AC3",
+      "device_state": {
+        "airplane_mode_on": 1,
+        "wifi_on": 0,
+        "dumpsys_connectivity": "Active default network: none",
+        "checked": "before install and after the session"
+      },
+      "steps": [
+        "app and test APK uninstalled",
+        "recording started; quick settings opened to show airplane mode",
+        "adb install (USB) of the release APK",
+        "first launch, home screen",
+        "story: the first-run copy ran, then 156 tokens were generated to the end",
+        "game: one clue scored, pass card shown"
+      ],
+      "sha256_check": "the app checks the copied model against BuildConfig.MODEL_SHA256 before loading it; the story shows the check passed",
+      "recording": {
+        "file": "build/android_parity/edgelm_offline_storybook.mp4 (local, gitignored; 25,060,223 bytes)",
+        "tool": "adb shell screenrecord"
+      },
+      "crashes": 0,
+      "pass": true
+    }
   }
 }
