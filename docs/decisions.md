@@ -775,3 +775,20 @@ By template, the transformer scored "liked X more than Y" 91.7% (6 items), "did 
 Exploratory, read after the result and not a criterion: in 34 of 40 items the clue meant to favour a scored higher than its swapped twin. But in 26 of 40 items both clues moved the score the same way, so the shared words outweigh order and in-sentence negation.
 
 **Consequences, as written in ADR-023.** The game still ships with changes 1–2: the 87-triple pool and relative scoring. The README states plainly that the steering is mostly word association: the clue-aware baseline scored 74.9% vs the transformer's 81.9% on far contexts. It must not claim that the model reads word order or negation. The template breakdown may be reported as an exploratory design note, for example that in-sentence "not X" clues do not work.
+
+## ADR-024: Phase 9 tooling: llama.cpp in Docker, an all-position logit dump, and the pre-tokenizer wrapper (2026-12-26, Phase 9)
+
+**Status: accepted.** The owner chose the Docker build; the rest records how Part A was carried out.
+
+**Context.** The roadmap builds llama.cpp natively on Windows. This machine has no CMake or C++ compiler, and Application Control already blocks local torch, so locally built binaries might be blocked as well. The `edgelm-dev` container (Linux, gcc 14.2, 16 cores) can build the pinned tag.
+
+**Decisions.**
+
+1. **Build in `edgelm-dev`.** `scripts/build_llamacpp.sh` replaces `build_llamacpp.ps1`, and `scripts/quantize_all.sh` replaces `quantize_all.ps1`. The build is Release, CPU, `GGML_NATIVE=ON`, OpenSSL, tests and server off, and goes to `build/llamacpp/` (gitignored), outside the submodule, which stays untouched. `llama-cli` is not built because it needs the disabled server; generation uses `llama-completion`. Every tool reports build 13683, commit `d5805a310`.
+2. **Converter venv.** `/opt/llamaconv` inside the container holds the pinned `requirements-convert_hf_to_gguf.txt` (torch 2.11.0+cpu, transformers 4.57.6) and `gguf-py` from the submodule, separate from the project's environment.
+3. **Pre-tokenizer wrapper.** At b13683 the hash table is `TextModel.get_vocab_base_pre` in `conversion/base.py`. `scripts/convert_with_edgelm_pretok.py` wraps that module's `sha256` name to record the hash the converter itself computes. It maps only `EDGELM_PRETOK_HASH` to `"gpt-2"` and re-raises any other unknown hash. The hash is pinned from the real tokenizer (sha `71c981…`) once it is available; the dev tokenizer's hash (`4861d13f…`) is passed with `--pretok-hash` only for Part A.
+4. **All-position logit dump.** `llama-debug --save-logits` at this tag saves only the last position of a text prompt. P9-AC4 therefore uses `tools/edgelm_logits/edgelm_logits.cpp`, a small driver that links the same `libllama.so`, feeds exact token ids with logits requested at every position, and writes float32 logits. It has no kernels of its own. It replaces both `llama-debug` and the `llama-cpp-python` fallback, so there is no version skew.
+5. **Pin check.** `llama-quantize` has no `--version` at this tag, so `check_llamacpp_pin.py` reads the banner it prints when it starts a job (given an empty input).
+6. **Desktop CPU benchmark (step 9).** It runs in the container, which is Docker on WSL2, not native Windows. `cpu_bench.json` records that, and the README must say so.
+
+**Part A result** (`benchmarks/results/phase9_part_a.json`, random-init tiny and 100M, dev tokenizer): HF parity max |Δ| 0.0, GGUF metadata all pass, 6/6 stress strings identical, F16 logit parity within the AC4 thresholds (100M: top-1 100%, mean KL 1.7e-8, max |Δ| 9.9e-4), quantization to Q8_0 and Q4_K_M with no fallback, pin check ok. Random weights check the pipeline only; Part B measures quality on `step_8170`.

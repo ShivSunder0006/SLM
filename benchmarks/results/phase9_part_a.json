@@ -1,0 +1,122 @@
+{
+  "phase": "9 Part A (random-init weights; pipeline check, not quality)",
+  "env": {
+    "where": "edgelm-dev Docker container (ADR-024)",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "python": "3.11.18",
+    "torch": "2.16.0+cpu",
+    "git_commit": "ae52313a7e3d4d2775ac944263ed4338bbd3dafa"
+  },
+  "tokenizer_dir": "data/dev01_b/tokenizer",
+  "tokenizer_sha256": "4db2c8499d8710b0515b3d951cae28a00b37099b47418a9da99af4be0f233c55",
+  "pin_check": {
+    "pinned_commit": "d5805a3",
+    "pinned_build": 13683,
+    "errors": [],
+    "submodule_commit": "d5805a310531ead22814f7be4c148252bb0bcb4b",
+    "binaries": {
+      "llama-tokenize": {
+        "build": 13683,
+        "commit": "d5805a310"
+      },
+      "llama-perplexity": {
+        "build": 13683,
+        "commit": "d5805a310"
+      },
+      "llama-quantize": {
+        "build": 13683,
+        "commit": "d5805a310"
+      },
+      "llama-bench": {
+        "build": 13683,
+        "commit": "d5805a310"
+      },
+      "llama-completion": {
+        "build": 13683,
+        "commit": "d5805a310"
+      }
+    },
+    "android_cmake": "absent (checked again in Phase 10)",
+    "ok": true
+  },
+  "sizes": {
+    "tiny": {
+      "hf_parity_max_abs": 0.0,
+      "pretok_hash": "4861d13f6601768114063ad1d5e7201a26cc4d67729c72bbdc56c75805384204",
+      "metadata_errors": [],
+      "stress_strings_identical": "6/6",
+      "f16_parity": {
+        "n_positions": 2048,
+        "top1_agreement": 1.0,
+        "mean_kl": 1.113360549363419e-09,
+        "max_kl": 3.5861492324788077e-09,
+        "max_abs": 0.00035437941551208496,
+        "mean_abs": 3.680734276462986e-05,
+        "pass": true,
+        "thresholds": {
+          "min_top1": 0.99,
+          "max_mean_kl": 0.001,
+          "max_abs": 0.1
+        },
+        "reference_logit_std": 0.319797158241272
+      },
+      "files": {
+        "F16": {
+          "path": "tiny-f16.gguf",
+          "bytes": 7621408,
+          "sha256": "1490c15894a7369b7f219efe854741b77f5db4b141e1c4f1a0aae55e90022216"
+        },
+        "Q8_0": {
+          "path": "tiny-q8_0.gguf",
+          "bytes": 4181120,
+          "sha256": "3b5a821d9bbcc863314720927ceea8856ff277022e51467d8d223c1fb1bed179"
+        },
+        "Q4_K_M": {
+          "path": "tiny-q4_k_m.gguf",
+          "bytes": 2945920,
+          "sha256": "3abebe9fc121ebd316b70f729538eeee803714031c95e854aae3629d98033345"
+        }
+      },
+      "n_params": 3671296
+    },
+    "100m": {
+      "hf_parity_max_abs": 0.0,
+      "pretok_hash": "4861d13f6601768114063ad1d5e7201a26cc4d67729c72bbdc56c75805384204",
+      "metadata_errors": [],
+      "stress_strings_identical": "6/6",
+      "f16_parity": {
+        "n_positions": 2048,
+        "top1_agreement": 1.0,
+        "mean_kl": 1.6731476066870064e-08,
+        "max_kl": 2.6641157436556116e-08,
+        "max_abs": 0.0009898543357849121,
+        "mean_abs": 0.00014542283469269742,
+        "pass": true,
+        "thresholds": {
+          "min_top1": 0.99,
+          "max_mean_kl": 0.001,
+          "max_abs": 0.1
+        },
+        "reference_logit_std": 0.5570512413978577
+      },
+      "files": {
+        "F16": {
+          "path": "100m-f16.gguf",
+          "bytes": 201704992,
+          "sha256": "618e9174f6681039f982b7cb070dc00d5199146d9985c6fac8b4740889fee1ef"
+        },
+        "Q8_0": {
+          "path": "100m-q8_0.gguf",
+          "bytes": 107335616,
+          "sha256": "91a29abf47ce5c718f5e63df0e9dd0a7ed0e7c5657ab7e85a4bda5eb3665b220"
+        },
+        "Q4_K_M": {
+          "path": "100m-q4_k_m.gguf",
+          "bytes": 61819328,
+          "sha256": "c0ec789e02ee7e635e750cd4df2cf468e1f4b06cfa4fdc1de9bff47a27a89e10"
+        }
+      },
+      "n_params": 100687104
+    }
+  }
+}
