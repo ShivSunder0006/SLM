@@ -1,0 +1,7 @@
+{
+  "author": "Claude Opus 5.5 (AI-drafted), 2026-12-26, before any model scoring (ADR-022)",
+  "n_triples": 101,
+  "selection": "Frames and pairs handwritten for plausibility; train-split continuation counts are computed by the Phase 8b script, not used to pick pairs.",
+  "checks": "Targets are single tokens with a leading space (checked with the dev-sample tokenizer; the Phase 8b script re-checks with the Phase 2 tokenizer). No clue, frame or filler contains a target word, an inflection or a compound that starts or ends with it (e.g. doorbell, hazelnut).",
+  "frames_sha256": "250c7bcae59d7debed1b8c595957a5a6d7244e2f86f4216b24e5578d3174be3b"
+}

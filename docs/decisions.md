@@ -669,3 +669,57 @@ run continues) and labelled as possibly having seen the stories in training.
 **Reports.** `scripts/render_eval_reports.py` renders `docs/evaluation_report.md`,
 `docs/error_analysis.md` and `experiments/scaling/scaling_report.md` from the result JSON. It
 refuses to write a placeholder.
+
+## ADR-022: Product pivot to Tug of Words, and a Phase 8b feasibility gate (2026-12-26, after Phase 8)
+
+**Status: accepted by the owner (2026-12-26), as drafted, including the Phase 8b thresholds.**
+Nothing in Phases 1–8 changes. Clue sentences for Phase 8b are AI-drafted (Claude) before any
+model scoring, and the frame file records that.
+
+**Context.** Phase 8 closed with the base model `step_8170` measured on test (ADR-021,
+`benchmarks/results/eval_100m.json`). The planned app, story continuation, works but is a weak
+product. A product discussion (2026-12-26) compared about 25 concepts: party games, graded
+readers, writing aids and prediction-based games. The strongest fit for a 100M TinyStories model
+is a game built on **next-word prediction** rather than on long generation:
+- Next-word prediction is what the model is trained for. Long generation is its weak point: in
+  the error analysis 26 of 60 sampled stories had at least one tagged error
+  (`docs/error_analysis.md`).
+- Scoring is one forward pass per turn, deterministic, and cheap on a phone.
+- Odd generations are never shown to players.
+- The original deliverable (a story screen) can stay as a secondary mode.
+
+**Decision.**
+1. **Product: Tug of Words.** Two teams share one phone. A round has a frame sentence that ends
+   just before a word (for example "Mia slowly opened the ___") and two target words (box vs
+   door). Teams take turns adding a clue sentence before the frame, without using either target.
+   After each turn the app shows the model's probability for each target; the team ahead after
+   the last turn wins. The game engine (rules, turns, scores, clue validation) is deterministic
+   Kotlin; the model only scores.
+2. **No re-pretraining, no tokenizer or architecture change.** `step_8170` is the model.
+3. **Phase 8b, a feasibility gate, comes before Phase 9.** It measures whether clue sentences
+   steer the base model reliably, and whether the neural model beats an n-gram baseline, before
+   any app work. Fine-tuning is **not** planned: it is considered only if 8b shows steering is
+   too weak, and then needs a new ADR.
+4. **Fallback.** If 8b fails, Phase 9–11 proceed as originally written (story app). The pivot
+   cannot cost the original deliverable.
+5. **Phase 9 gains P9-AC9** (quantization must not change which word wins). **Phase 10** keeps
+   P10-AC1..7 for the story screen and adds the game screen; its game criteria are written at the
+   start of Phase 10, from the 8b results. **Phase 11** presents the game as the headline.
+
+**Why a gate, and why the n-gram baseline.** The game only works if clues move the prediction
+enough to be fun, but not so much that the last clue always wins. That is unknown for this model
+and is cheap to measure. The n-gram baseline answers the portfolio question: if word counts steer
+as well as the transformer, the neural model adds little. The transformer should win when the
+deciding clue is several sentences before the frame, and 8b tests that directly.
+
+**Data hygiene.** 8b uses no test data. Frames, clues and the n-gram baseline use the train split
+or handwritten text; any check against real stories uses val.
+
+**Compute.** 0 GPU-h: about 100 triples × 15 contexts of under 200 tokens is a few thousand
+forward passes, which runs on CPU in `edgelm-dev` in minutes `[ESTIMATE]`.
+
+**Consequences.**
+- CLAUDE.md's "The UI is story continuation, not chat" becomes "story continuation and the Tug
+  of Words game, never chat".
+- The weekly GPU plan is unchanged (8b and 9 use no GPU).
+- Thresholds: as drafted in the roadmap's Phase 8b. Clue author: Claude (AI-drafted).

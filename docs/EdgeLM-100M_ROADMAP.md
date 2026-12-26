@@ -1498,6 +1498,74 @@ All of these are `[TO MEASURE]`.
 
 ---
 
+### Phase 8b: Gameplay feasibility (Tug of Words), ADR-022
+
+> **Amendment A1 (accepted 2026-12-26).** Added by ADR-022. Runs after Phase 8 and before Phase 9.
+> If 8b fails, skip to Phase 9 and follow the original plan.
+
+**Goal**
+Measure, before any app work, whether clue sentences steer the base model `step_8170` between two
+target words reliably enough for a fair, fun game, and whether it beats an n-gram baseline.
+
+**Inputs / dependencies**
+- Phase 7: `step_8170` (no fine-tuning).
+- Phase 2: the train split (n-gram baseline, frame mining) and the val split (sanity checks). **Never test.**
+- Phase 8: `edgelm.evaluation` (model loading, FP32 scoring).
+
+**Files created or modified**
+- `src/edgelm/evaluation/steering.py`: target scoring, log-odds, metrics.
+- `src/edgelm/evaluation/ngram.py`: count-based n-gram baseline over the train token stream.
+- `benchmarks/steering/frames.jsonl`: about 100 triples `{id, frame, a, b, clues_a[3], clues_b[3], clues_neutral[3], filler[2]}`.
+- `scripts/steering_feasibility.py` → `benchmarks/results/steering_feasibility.json`.
+- `docs/steering_feasibility.md` (rendered from the JSON).
+- `tests/test_steering.py`.
+
+**Definitions**
+- **Targets** are single tokens with a leading space (`" box"`). With the dev-sample tokenizer,
+  58 of 58 common story nouns checked are single tokens. The frame set uses the Phase 2 tokenizer and
+  rejects any target that is not one token. Multi-token targets are out of scope for v1.
+- **Score** = log P(a | context) − log P(b | context) at the frame's last position (log-odds, nats).
+  The winner is the sign. Contexts are `[BOS] clue(s) frame`.
+- **Clue validity:** a clue must not contain either target or an inflected form (plural, capitalized,
+  `-s`/`-es`/`-ed`/`-ing`); the validator is deterministic and tested.
+
+**Implementation steps**
+1. **Frames.** About 100 (frame, a, b) triples: frames ending just before a concrete noun, pairs where
+   both words are plausible. Frames and pairs are handwritten for plausibility (`benchmarks/steering/frames.jsonl`,
+   101 triples, AI-drafted before any scoring; `frames_meta.json` records the author and SHA-256). The script
+   reports train-split continuation counts for each pair as context, but they are not used to choose pairs.
+2. **Clues.** For each triple: 3 clues favouring a, 3 favouring b, 3 neutral, and 2 neutral filler sentences.
+3. **Measurements** (each for the transformer and the n-gram baseline):
+   - **Balance:** |score| with no clue.
+   - **Steerability:** share of single clues that move the score toward their target, and share that make their target the winner.
+   - **Swing:** mean |Δscore| per clue.
+   - **Recency:** for an a-clue followed by a b-clue (and the reverse), how often the last clue wins. This is the second-mover advantage.
+   - **Long range:** steerability with the clue directly before the frame vs with 2 filler sentences in between.
+4. **Baseline.** A count-based n-gram model over the train token stream. Its order and smoothing are fixed before the run and recorded.
+5. **Report:** the JSON, the rendered report, and a list of the 10 best and 10 worst pairs for game balance.
+
+**Acceptance criteria (thresholds fixed by ADR-022 before the run)**
+- **P8b-AC1:** at least 60 of the triples are balanced with no clue: |score| ≤ ln 4 (neither word more than 4× likelier).
+- **P8b-AC2:** on balanced triples, at least 80% of clues move the score toward their target, and at least 50% make their target the winner.
+- **P8b-AC3:** the last clue wins in at most 80% of the two-clue sequences, so the first team is not doomed.
+- **P8b-AC4:** with 2 filler sentences, the transformer's steer-to-win rate beats the n-gram baseline's by at least 15 percentage points.
+- **P8b-AC5:** `steering_feasibility.json` records the frame-set SHA-256, the checkpoint SHA-256, the baseline settings and the environment; the unit tests pass.
+
+**Decision rule.** All of AC1–AC5 pass → the pivot proceeds (Phase 9 with P9-AC9, Phase 10 game screen).
+AC2 or AC4 fail → stop and decide: light SFT (a new ADR), a different game design, or the original plan.
+AC1 or AC3 fail only → adjust the frame set or the rules, at most once, then re-run.
+
+**Compute budget:** 0 GPU-h. CPU in `edgelm-dev`, minutes `[ESTIMATE]`.
+
+**Time estimate:** 2–3 days, mostly building and reviewing the frame and clue set `[ESTIMATE]`.
+
+**Risks and fallbacks**
+- Clues written by the same person who picks the pairs can be unconsciously easy. Mitigation: draft the clues before seeing any model scores, and report the clue author.
+- The n-gram baseline may already be strong at short range. That is expected; AC4 tests long range.
+- If steering only works with very blunt clues, the game is less fun even when the ACs pass. Mitigation: a short playtest with 3–4 people before Phase 10 game work.
+
+---
+
 ### Phase 9: Export and quantization
 
 **Goal**
@@ -1646,6 +1714,7 @@ mismatch with evidence.
   - distinct-n, rep-4 and tokens until divergence
 - **P9-AC7:** `cpu_bench.json` covers 3 formats × 2 thread counts.
 - **P9-AC8:** `check_llamacpp_pin.py` passes.
+- **P9-AC9 (Amendment A1, if Phase 8b passed):** on the Phase 8b contexts, Q8_0 and Q4_K_M pick the same winner as PyTorch FP32 in at least 98% of contexts; the mean |Δ log-odds| is recorded in `quant_quality.json`.
 
 **Tests**
 Listed in the prompt.
@@ -1675,6 +1744,8 @@ All of these are `[TO MEASURE]`.
 
 **Goal**
 A Kotlin and Jetpack Compose app that runs the Q4_K_M GGUF through llama.cpp (NDK, JNI) fully offline, with streamed story generation, a stop button, and measured on-device speed and RAM.
+
+> **Amendment A1 (ADR-022).** If Phase 8b passes, the app's headline screen is the Tug of Words game (pass-and-play on one phone, scored from next-token logits) and the story screen below stays as a secondary mode, so P10-AC1..7 still apply. The game screen's acceptance criteria are written at the start of Phase 10 from the Phase 8b results. Still no INTERNET permission: single-device play only.
 
 **Inputs / dependencies**
 - Part A, Days 3–6: the Phase 1 submodule and a GGUF from the spike or pilot (the pilot model uses F16 or Q8_0; its d of 384 isn't k-quant friendly).
@@ -1867,6 +1938,8 @@ All of these are `[TO MEASURE]`. The expected decode speed is 40–150 tokens/s 
 **Goal**
 Publish the model, GGUFs and docs, where every number in the README and model card is rendered from measured results JSON. Also produce the ablation report, blog outline and demo-video script.
 
+> **Amendment A1 (ADR-022).** If Phase 8b passed, the README and demo video lead with the Tug of Words game and include the Phase 8b results (steerability, transformer vs n-gram) and P9-AC9. The no-placeholder rule is unchanged.
+
 **Inputs / dependencies**
 All earlier phases, especially every file in `benchmarks/results/*.json`.
 
@@ -2031,6 +2104,7 @@ The 10-day plan is the default. A weekly quota reset inside the window is a seco
 | P7 Full pretrain (session A) | 9.0 | Kaggle T4 ×2 | About 50% of the token budget |
 | P7 Full pretrain (session B) | 9.0 | Kaggle T4 ×2 | The remainder, plus the final checkpoint |
 | P8 Evaluation | 2.0 | Kaggle T4 ×2 (mostly 1 GPU) | Test PPL, generations, scaling, efficiency |
+| P8b Gameplay feasibility (A1) | 0 | Local CPU (`edgelm-dev`) | Whether clues steer the base model; transformer vs n-gram |
 | Contingency | 3.0 | Kaggle T4 ×2 | Priority: (1) a dead session in P7, (2) a failed ablation rerun, (3) eval rerun |
 | P1–P4, P9–P11 | 0 | Local CPU, Kaggle CPU, phone | — |
 | **Total** | **30.0** | | |
