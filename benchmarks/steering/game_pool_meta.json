@@ -1,0 +1,26 @@
+{
+  "adr": "ADR-023 change 1 (post hoc: chosen after Phase 8b was scored)",
+  "rule": "transformer |s0| <= ln 4 with no clue; every such triple, none by hand",
+  "balance_limit": 1.3862943611198906,
+  "checkpoint_sha256": "017d19552f71a3bd5877019f2f02203f3626475b0638802e896d274625a14162",
+  "runs": [
+    {
+      "run": "phase8b_run1",
+      "result": "benchmarks/results/phase8b_run1/steering_feasibility.json",
+      "frames": "benchmarks/steering/frames.jsonl",
+      "frames_sha256": "250c7bcae59d7debed1b8c595957a5a6d7244e2f86f4216b24e5578d3174be3b",
+      "n_triples": 101,
+      "n_balanced": 30
+    },
+    {
+      "run": "phase8b_run2",
+      "result": "benchmarks/results/phase8b_run2/steering_feasibility.json",
+      "frames": "benchmarks/steering/frames_v2.jsonl",
+      "frames_sha256": "9067ac61cbfff7595b7cfce73a555e6b8ecac4c54ce27851fc1aceb4483ae953",
+      "n_triples": 150,
+      "n_balanced": 57
+    }
+  ],
+  "n_pool": 87,
+  "pool_sha256": "0de6d9eb99702d1a078b4c184e3772b022d179abcf03672358922d6e3566f3ea"
+}
