@@ -1,0 +1,156 @@
+{
+  "rules": "Phase 8 prompt set (roadmap \u00a7Phase 8 step 3). The val prompts are the first sentences of val\nstories, never test. The val split is recomputed from the raw TinyStories files with the\nPhase 2 rules (``edgelm.data``: normalize, min/max length and charset filters, exact dedup,\nkey-based split, 13-gram contamination drop), so no Kaggle data is needed:",
+  "raw_sha256": {
+    "TinyStoriesV2-GPT4-train.txt": "6418d412de72888f52b5142c761ac21a582f7d1166f0bfbdb5f03ccfdec90443",
+    "TinyStoriesV2-GPT4-valid.txt": "6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d"
+  },
+  "data_config": {
+    "contamination_threshold": 0.8,
+    "hf_repo": "roneneldan/TinyStories",
+    "max_chars_quantile": 0.999,
+    "max_charset_drop_frac": 0.01,
+    "min_chars": 50,
+    "model_max_length": 512,
+    "ngram_n": 13,
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+    "shuffle_seed": 1234,
+    "test_frac": 0.005,
+    "tokenizer_min_frequency": 2,
+    "tokenizer_sample_frac": 0.25,
+    "val_frac": 0.005,
+    "vocab_size": 8192
+  },
+  "max_chars": 3319,
+  "n_val_before_contamination": 13722,
+  "n_test_before_contamination": 13537,
+  "n_val_candidates": 40,
+  "n_val_sentences_skipped_in_test": 14,
+  "val_prompts": [
+    {
+      "id": "v01",
+      "story_key": "0013614bb84e78ad31edaa941f56fa211beddf85",
+      "coverage": 0.12142857142857143
+    },
+    {
+      "id": "v02",
+      "story_key": "00190688fdbd59f036624fd826be496c7e3b95fe",
+      "coverage": 0.023809523809523808
+    },
+    {
+      "id": "v03",
+      "story_key": "00290c048be24b4c763ca14175834a42f4c79b22",
+      "coverage": 0.13953488372093023
+    },
+    {
+      "id": "v04",
+      "story_key": "0034f30a55437fedf34d91d7ce725cdcc4d3c5fd",
+      "coverage": 0.12857142857142856
+    },
+    {
+      "id": "v05",
+      "story_key": "003df3bbb18c94591b4ed8257c589db04932d17a",
+      "coverage": 0.05504587155963303
+    },
+    {
+      "id": "v06",
+      "story_key": "00414f17f5de755b543faaa7c9b053da626399d0",
+      "coverage": 0.028846153846153848
+    },
+    {
+      "id": "v07",
+      "story_key": "005aa37c413d162b4a89f697f0f3480de5ef8cb7",
+      "coverage": 0.13286713286713286
+    },
+    {
+      "id": "v08",
+      "story_key": "00697064fc9292c743a4cf166b73bfb3bbdf283b",
+      "coverage": 0.06451612903225806
+    },
+    {
+      "id": "v09",
+      "story_key": "0074bb2d514e8437ce5bf111d6822bb2879a7b30",
+      "coverage": 0.10714285714285714
+    },
+    {
+      "id": "v10",
+      "story_key": "00757e6baf43d5217c8fe952f6f5c2efa7be022d",
+      "coverage": 0.02054794520547945
+    },
+    {
+      "id": "v11",
+      "story_key": "007d94a41437360d56835b5593207992ca2d1a30",
+      "coverage": 0.0
+    },
+    {
+      "id": "v12",
+      "story_key": "007e30f859d9fdaf605a02b26d645c7d4ad2c464",
+      "coverage": 0.0
+    },
+    {
+      "id": "v13",
+      "story_key": "00802cd496c9f3a3d7599c6aa17052d500313ef5",
+      "coverage": 0.019801980198019802
+    },
+    {
+      "id": "v14",
+      "story_key": "00833a20621c335675009e093f99b4b04ea68e6d",
+      "coverage": 0.042682926829268296
+    },
+    {
+      "id": "v15",
+      "story_key": "008424826307e3bc2d814b4fa31080d43368216e",
+      "coverage": 0.07079646017699115
+    },
+    {
+      "id": "v16",
+      "story_key": "0084e7ae0e29f2833b44258f2ac969b3112f8cc8",
+      "coverage": 0.08928571428571429
+    },
+    {
+      "id": "v17",
+      "story_key": "0087f4e2192ea6022ccece2674d9e51f6ce5caa1",
+      "coverage": 0.0
+    },
+    {
+      "id": "v18",
+      "story_key": "0093669e085b663dd8f43fb02bfb2650971f3915",
+      "coverage": 0.023255813953488372
+    },
+    {
+      "id": "v19",
+      "story_key": "0095899206eed8770ab7f869fda22ef6a123b4a2",
+      "coverage": 0.0
+    },
+    {
+      "id": "v20",
+      "story_key": "009dedf7625455c1337cbe7db74ae6eb9b99d219",
+      "coverage": 0.25
+    },
+    {
+      "id": "v21",
+      "story_key": "00b8c91051d4a170482978e13a39d3cec217ad02",
+      "coverage": 0.10071942446043165
+    },
+    {
+      "id": "v22",
+      "story_key": "00b9655216300aefc56f663d6c93fe1d307528f8",
+      "coverage": 0.0
+    },
+    {
+      "id": "v23",
+      "story_key": "00b9b35927c9a048b0891a0802cfffe94c9adf74",
+      "coverage": 0.06315789473684211
+    },
+    {
+      "id": "v24",
+      "story_key": "00bac4c28b2cd4744c7ca703d357bef7a972082d",
+      "coverage": 0.03076923076923077
+    },
+    {
+      "id": "v25",
+      "story_key": "00c15470e443b2bd35928b03a8812f48f641a502",
+      "coverage": 0.029850746268656716
+    }
+  ],
+  "rejected_contaminated": []
+}

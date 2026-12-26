@@ -28,7 +28,7 @@ dependencies = [
 dev = [
     "pytest",
     "ruff",
-    "matplotlib",  # Phase 6 ablation plots (experiments/ablations/analyze.py)
+    "matplotlib",  # plots: Phase 6 ablations, Phase 8 reports (scripts/render_eval_reports.py)
     "transformers==5.27.1; python_version >= '3.11'",
     "transformers>=5.20,<5.21; python_version < '3.11'",
 ]

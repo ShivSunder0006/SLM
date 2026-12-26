@@ -596,3 +596,76 @@ in.
 - The rehearsal found one bug, now fixed with a regression test. A 120 s clock slack let the
   guard take the previous session's start event as its own, which skipped the resume checks
   when sessions were less than 2 min apart.
+
+## ADR-021: Phase 8 evaluation protocols, the test-once rule and the prompt set (2026-12-26, Phase 8)
+
+**Context.** Phase 8 measures the final checkpoint (`step_8170`, ADR-020) on the held-out test
+split, which may be evaluated once. The roadmap also asks for two identical runs (P8-AC1), a
+scaling study over the pilot, a proxy and the 100M model, and 60 tagged generations.
+
+**Doc protocol (primary), FP32.** Each story `[BOS] story [EOS]` is scored on its own with a
+sliding window (context 512, stride 256), so every token after BOS is a target exactly once and
+each later target has at least 257 tokens of context. Scoring runs in FP32 by default (`--amp`),
+so the reported numbers carry no FP16 rounding; the trainer's evals used FP16. Story bytes for
+BPB are the sum of each token's byte length (each character of a byte-level BPE vocab string is
+one byte). That is exact for this tokenizer, and a test checks it against UTF-8 lengths of the
+decoded stories.
+
+**llama.cpp protocol (secondary).** `llamacpp_protocol_ppl` mirrors `perplexity()` in
+`third_party/llama.cpp/tools/perplexity/perplexity.cpp` at b13683 (lines 442-654, cited in the
+docstring). Those lines were read: the file is tokenized once with special tokens (one BOS); there
+are `n_tokens / n_ctx` chunks; the first token of each chunk is replaced by BOS when the vocab's
+`add_bos` is set; positions `n_ctx/2 .. n_ctx-2` score the next token, so each chunk contributes
+`n_ctx/2 - 1` targets. The mirror assumes `add_bos = true`, because the tokenizer's
+`tokenizer_config.json` has `add_bos_token: true`. Phase 9 confirms this against the GGUF
+metadata.
+
+**Test once, logged.** `scripts/evaluate.py --split test` writes a `started` entry to
+`benchmarks/results/test_access_log.json` (with the checkpoint's sha256) before it reads the test
+split. It marks the entry `completed` (with the test metrics) or `failed`. It refuses a second
+test evaluation of the same checkpoint unless `--force-retest` is given, which is logged as
+`forced`.
+
+**Determinism (P8-AC1) without a second test evaluation.** The notebook runs the full test run
+once, then reruns everything that does not touch test (val doc protocol, the 200 generations,
+prompt checks) and compares the shared sections. Only timestamps, wall-clock seconds, the
+checkpoint path and the keys that differ by design between a test run and a val run are ignored;
+the report lists them. Efficiency timings are measurements, so they are not compared. On CPU the
+tests show that two full test runs (the second forced) are identical apart from those keys.
+
+**Prompts (`scripts/make_story_prompts.py`).**
+- 25 handwritten openings, plus the first sentences of the first 25 suitable val stories, taken
+  in key order.
+- The val/test split is recomputed locally from the raw files with the Phase 2 rules. It
+  reproduces the Phase 2 counts exactly (13,722 val and 13,537 test stories).
+- No prompt occurs in any test story: lowercased, whitespace-collapsed substring check. 14 val
+  first sentences were skipped for occurring in a test story.
+- Every chosen val story's 13-gram coverage is below the contamination threshold (maximum 0.25),
+  so it is in `val.bin`.
+- On Kaggle, `evaluate.py` re-checks against the real shards: every val prompt must start a val
+  story, and in the test run no prompt may occur in a test story.
+
+**Generations.** Each sampled generation is seeded by `seed * 1_000_000 + prompt index`, so it
+does not depend on run order. The metrics are corpus-level distinct-1/2/3, mean rep-4, EOS rate
+and length. The reference is 150 val stories, evenly spaced over the val split; compare it with
+`sampled_all` (150 texts), because distinct-n falls as a set grows.
+
+**60 tagged samples.** The roadmap asks for "60 sampled generations (seed 0)", but there are only
+50 prompts. So the sample is seed 0 for all 50 prompts plus seed 1 for prompts 1-10. Claude (the
+coding agent) assigns the tags by reading each sample; the report says so, and the user can
+spot-check them. `render_eval_reports.py` rejects unknown tags and requires `no_eos_abrupt_end`
+whenever generation hit the token limit.
+
+**Scaling: two points, not three.** The Phase 6 17.3M proxy checkpoints were deleted after each
+ablation run to free disk (`02_ablations.ipynb` cell 5 kept only `metrics.jsonl`), and Phase 8
+does not retrain. `scaling.json` therefore has the pilot (12.6M, its own logged test evaluation)
+and the 100M model (reused from the access log), labelled "different token budgets: confounded",
+with a note on the missing proxy.
+
+**Baseline.** `roneneldan/TinyStories-33M` BPB with its own tokenizer, on the same test stories
+and with the same `[bos] text [eos]` accounting. It is optional (a failure is recorded, and the
+run continues) and labelled as possibly having seen the stories in training.
+
+**Reports.** `scripts/render_eval_reports.py` renders `docs/evaluation_report.md`,
+`docs/error_analysis.md` and `experiments/scaling/scaling_report.md` from the result JSON. It
+refuses to write a placeholder.
