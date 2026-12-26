@@ -1,0 +1,102 @@
+{
+  "adr": "ADR-023 change 2 (post hoc)",
+  "pool_sha256": "0de6d9eb99702d1a078b4c184e3772b022d179abcf03672358922d6e3566f3ea",
+  "n_pool": 87,
+  "neutral_limit": 0.6931471805599453,
+  "scorers": {
+    "transformer": {
+      "runs": [
+        "phase8b_run1",
+        "phase8b_run2"
+      ],
+      "relative": {
+        "n_triples": 87,
+        "win_rate": 0.9003831417624522,
+        "far_win_rate": 0.867816091954023,
+        "last_clue_win_rate": 0.49616858237547895,
+        "neutral_flip_rate": 0.4789272030651341,
+        "mean_swing": 3.2302701026772174,
+        "mean_neutral_swing": 0.8764279054841776
+      },
+      "raw": {
+        "n_triples": 87,
+        "win_rate": 0.8831417624521073,
+        "far_win_rate": 0.8409961685823755,
+        "last_clue_win_rate": 0.49808429118773945,
+        "neutral_flip_rate": 0.4789272030651341,
+        "mean_swing": 3.2302701026772174,
+        "mean_neutral_swing": 0.8764279054841776
+      }
+    },
+    "ngram": {
+      "runs": [
+        "phase8b_run1",
+        "phase8b_run2"
+      ],
+      "relative": {
+        "n_triples": 87,
+        "win_rate": 0.25287356321839083,
+        "far_win_rate": 0.25287356321839083,
+        "last_clue_win_rate": 0.25287356321839083,
+        "neutral_flip_rate": 0.2988505747126437,
+        "mean_swing": 0.5244555158675877,
+        "mean_neutral_swing": 0.5244555158675872
+      },
+      "raw": {
+        "n_triples": 87,
+        "win_rate": 0.5,
+        "far_win_rate": 0.5,
+        "last_clue_win_rate": 0.5,
+        "neutral_flip_rate": 0.2988505747126437,
+        "mean_swing": 0.5244555158675877,
+        "mean_neutral_swing": 0.5244555158675872
+      }
+    },
+    "assoc": {
+      "runs": [
+        "phase8b_run2"
+      ],
+      "relative": {
+        "n_triples": 57,
+        "win_rate": 0.8567251461988304,
+        "far_win_rate": 0.7865497076023392,
+        "last_clue_win_rate": 0.5058479532163743,
+        "neutral_flip_rate": 0.5321637426900585,
+        "mean_swing": 3.3078260480801944,
+        "mean_neutral_swing": 1.1002233071155907
+      },
+      "raw": {
+        "n_triples": 57,
+        "win_rate": 0.783625730994152,
+        "far_win_rate": 0.7485380116959064,
+        "last_clue_win_rate": 0.5029239766081871,
+        "neutral_flip_rate": 0.5321637426900585,
+        "mean_swing": 3.3078260480801944,
+        "mean_neutral_swing": 1.1002233071155907
+      }
+    },
+    "transformer_on_assoc_triples": {
+      "runs": [
+        "phase8b_run2"
+      ],
+      "relative": {
+        "n_triples": 57,
+        "win_rate": 0.8888888888888888,
+        "far_win_rate": 0.8421052631578947,
+        "last_clue_win_rate": 0.49707602339181284,
+        "neutral_flip_rate": 0.4853801169590643,
+        "mean_swing": 3.193995520592346,
+        "mean_neutral_swing": 0.9237296927219246
+      },
+      "raw": {
+        "n_triples": 57,
+        "win_rate": 0.8625730994152047,
+        "far_win_rate": 0.8187134502923976,
+        "last_clue_win_rate": 0.48830409356725146,
+        "neutral_flip_rate": 0.4853801169590643,
+        "mean_swing": 3.193995520592346,
+        "mean_neutral_swing": 0.9237296927219246
+      }
+    }
+  }
+}
