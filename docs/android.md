@@ -42,14 +42,10 @@ Native code always builds in Release, in every variant: a debug ggml build is fa
 From the repo root, on Windows, with the submodule checked out at the pinned commit:
 
 ```powershell
-# 1. Stage the model (gitignored) and check its hash against Phase 9.
-Copy-Item build\partb\edgelm-100m-q8_0.gguf android\app\src\main\assets\
-(Get-FileHash android\app\src\main\assets\edgelm-100m-q8_0.gguf -Algorithm SHA256).Hash
-#    must equal quant_files.json: 04AD807252376873018265D44DDE7AD169B8C98A02657E4187888AD8904A6C23
-#    edgelm.modelSha256 and edgelm.poolSha256 in android/gradle.properties already hold these hashes.
-
-# 2. Point Gradle at the SDK (local.properties is gitignored).
-"sdk.dir=C\:\\Users\\<you>\\AppData\\Local\\Android\\Sdk" | Out-File android\local.properties -Encoding ascii
+# 1-2. Stage the model and pool, pin their hashes, write local.properties if missing.
+#      The model's hash is checked against quant_files.json and the pool's against
+#      game_pool_meta.json; on a mismatch nothing is changed. -Check reports without writing.
+powershell -ExecutionPolicy Bypass -File scripts\stage_android_model.ps1
 
 # 3. Build, run the JVM tests, install.
 cd android
@@ -57,7 +53,7 @@ cd android
 adb install -r app\build\outputs\apk\release\app-release.apk
 ```
 
-`scripts/stage_android_model.ps1`, the roadmap's staging script, is not written yet; step 1 does its job by hand. The release variant is signed with the debug key, so it installs over a debug build.
+The release variant is signed with the debug key, so it installs over a debug build.
 
 ## Tests
 
@@ -121,7 +117,6 @@ The in-app "How it works" note says this, and the README must say it too (ADR-02
 
 ## Known gaps
 
-- `scripts/stage_android_model.ps1` is not written yet.
 - KleidiAI is downloaded at build time (see Toolchain).
 - AC6 and AC10 need re-measuring on the ADR-027 interface, along with checks of the new criteria P10-AC13 to AC15.
 - `benchmarks/android/profile_protocol.md` is not written yet; the protocol is in `ProfileTest.kt` and the roadmap's Phase 10, step 9.
