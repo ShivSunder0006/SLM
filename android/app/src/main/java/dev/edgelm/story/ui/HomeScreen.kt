@@ -46,7 +46,7 @@ fun HomeScreen(onPlay: () -> Unit, onStory: () -> Unit) {
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Title(Modifier.weight(1f).fillMaxWidth(), size = 34f)
-                    TugScene(Modifier.fillMaxWidth())
+                    TugScene(Modifier.fillMaxWidth(), driftingClouds = true)
                 }
                 Box(Modifier.weight(1f).fillMaxHeight().safeDrawingPadding(), Alignment.Center) {
                     Choices(onPlay, onStory, Modifier.verticalScroll(rememberScrollState()))
@@ -60,7 +60,7 @@ fun HomeScreen(onPlay: () -> Unit, onStory: () -> Unit) {
             ) {
                 Title(Modifier.fillMaxWidth().padding(top = 96.dp, bottom = 24.dp), size = 64f)
                 Column(Modifier.fillMaxWidth()) {
-                    TugScene(Modifier.fillMaxWidth())
+                    TugScene(Modifier.fillMaxWidth(), driftingClouds = true)
                     Box(Modifier.fillMaxWidth().background(Storybook.Grass), Alignment.TopCenter) {
                         Choices(onPlay, onStory, Modifier.padding(bottom = 72.dp))
                     }

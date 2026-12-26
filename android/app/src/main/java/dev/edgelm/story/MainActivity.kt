@@ -64,7 +64,7 @@ class MainActivity : ComponentActivity() {
                     BackHandler(enabled = screen.back != null, onBack = goBack)
                     when (screen) {
                         Screen.Home -> HomeScreen({ screen = Screen.Game }, { screen = Screen.Story })
-                        Screen.Game -> WithHomeButton(goBack) { GameScreen(vm.game) }
+                        Screen.Game -> GameScreen(vm.game, goBack)
                         Screen.Story -> WithHomeButton(goBack) { StoryScreen(vm.story) }
                     }
                 }

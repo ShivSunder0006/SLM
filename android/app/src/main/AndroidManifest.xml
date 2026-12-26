@@ -10,9 +10,10 @@
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar"
         tools:targetApi="36">
+        <!-- No configChanges: rotation recreates the activity (state is in AppViewModel). Handled in
+             place, Compose 1.13.1 stopped seeing the keyboard and it covered the clue field. -->
         <activity
             android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

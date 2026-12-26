@@ -3,12 +3,16 @@ package dev.edgelm.story.ui
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -28,6 +32,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import dev.edgelm.story.GameRules
+import dev.edgelm.story.Team
 
 /** The scene is drawn in the mockup's own units (docs/ui_mockup) and scaled to fit. */
 private const val W = 370f
@@ -111,36 +116,62 @@ private fun DrawScope.fox(a: Art) {
     dot(29f, -69f, 4.5f, DARK); dot(-9f, -82f, 3.2f, DARK); dot(8f, -83f, 3f, DARK)
 }
 
-/** Bears and foxes at an even start, over the "too close to call" puddle. */
+/** Rope shown up to this far from the start, in nats; stronger pulls stay at the end. */
+private const val MAX_NATS = 4.0
+
+/** Teams slide less than the rope, so both stay in the picture. */
+private const val TEAM_SLIDE = 0.3f
+
+/**
+ * Bears (left) and foxes pulling over the "too close to call" puddle. The rope knot sits at the
+ * [relative] score in nats: positive pulls left, to the bears. While [pulling], both teams heave.
+ */
 @Composable
-fun TugScene(modifier: Modifier = Modifier) {
-    val art = remember { Art() }
-    // Ends at once when the phone's "remove animations" setting is on.
-    val drift = rememberInfiniteTransition(label = "clouds").animateFloat(
-        0f, 26f, infiniteRepeatable(tween(16_000, easing = EaseInOut), RepeatMode.Reverse), label = "drift",
+fun TugScene(
+    modifier: Modifier = Modifier,
+    relative: Double = 0.0,
+    pulling: Boolean = false,
+    driftingClouds: Boolean = false,
+) {
+    val rope by animateFloatAsState(
+        -relative.coerceIn(-MAX_NATS, MAX_NATS).toFloat() * UNITS_PER_NAT,
+        spring(dampingRatio = 0.5f, stiffness = 60f), label = "rope",
     )
+    val heave = if (pulling) loop(4f, 280, "heave") else null
+    val art = remember { Art() }
+    val drift = if (driftingClouds) loop(26f, 16_000, "drift") else null
     Canvas(
         modifier.aspectRatio(W / H).semantics {
             contentDescription = "Two bears and two foxes pulling a rope over a mud puddle"
         },
     ) {
         clipRect {
+            drawRect(Storybook.Sky)
             scale(size.width / W, size.height / H, Offset.Zero) {
                 dot(318f, 34f, 22f, Storybook.Sun)
-                translate(left = drift.value) { art.clouds.forEach { shape(it) } }
+                translate(left = drift?.value ?: 0f) { art.clouds.forEach { shape(it) } }
                 art.hills.forEach { shape(it) }
                 puddle()
                 val bears = listOf(46f, 112f)
                 val foxes = listOf(46f, 118f)
-                bears.forEach { x -> translate(x, 178f) { bear(art) } }
-                foxes.forEach { x -> mirrored(x) { fox(art) } }
-                rope(art)
-                bears.forEach { x -> translate(x, 178f) { shape(art.bearArm) } }
-                foxes.forEach { x -> mirrored(x) { shape(art.foxArm) } }
+                val slide = rope * TEAM_SLIDE
+                val lean = heave?.value ?: 0f
+                bears.forEach { x -> translate(x + slide - lean, 178f) { bear(art) } }
+                foxes.forEach { x -> mirrored(x - slide - lean) { fox(art) } }
+                translate(left = rope, top = lean / 2) { rope(art) }
+                bears.forEach { x -> translate(x + slide - lean, 178f) { shape(art.bearArm) } }
+                foxes.forEach { x -> mirrored(x - slide - lean) { shape(art.foxArm) } }
             }
         }
     }
 }
+
+/** 0 to [to] and back, forever. Ends at once when the phone's "remove animations" setting is on. */
+@Composable
+private fun loop(to: Float, millis: Int, label: String): State<Float> =
+    rememberInfiniteTransition(label).animateFloat(
+        0f, to, infiniteRepeatable(tween(millis, easing = EaseInOut), RepeatMode.Reverse), label,
+    )
 
 /** Draws at [x] units from the right edge, facing left. */
 private fun DrawScope.mirrored(x: Float, draw: DrawScope.() -> Unit) = withTransform({
@@ -158,9 +189,44 @@ private fun DrawScope.puddle() {
 }
 
 private fun DrawScope.rope(a: Art) {
-    drawLine(Color(0xFF8A6A35), Offset(0f, ROPE_Y), Offset(W, ROPE_Y), 8f)
-    drawLine(Color(0xFFE2BD74), Offset(0f, ROPE_Y - 1), Offset(W, ROPE_Y - 1), 5f,
+    drawLine(Color(0xFF8A6A35), Offset(-W, ROPE_Y), Offset(2 * W, ROPE_Y), 8f)
+    drawLine(Color(0xFFE2BD74), Offset(-W, ROPE_Y - 1), Offset(2 * W, ROPE_Y - 1), 5f,
              pathEffect = PathEffect.dashPathEffect(floatArrayOf(9f, 3f)))
     shape(a.flag)
     dot(MID, ROPE_Y, 9.2f, DARK); dot(MID, ROPE_Y, 6.8f, Storybook.Sun)
+}
+
+private class FrogArt {
+    val chin = Shape("M4 46A36 25 0 0 0 76 46A40 20 0 0 1 4 46Z", Color(0xFF2F7434))
+    val smile = Shape("M20 45Q40 60 60 45", DARK, 3.5f)
+}
+
+/** The frog referee. Decorative: the words next to it carry the meaning. */
+@Composable
+fun Frog(modifier: Modifier = Modifier) {
+    val art = remember { FrogArt() }
+    Canvas(modifier.aspectRatio(80f / 72f)) {
+        scale(size.width / 80f, size.height / 72f, Offset.Zero) {
+            val green = Color(0xFF3F9142)
+            oval(40f, 46f, 36f, 25f, green); shape(art.chin)
+            for (x in listOf(20f, 60f)) dot(x, 20f, 14f, green)
+            for (x in listOf(21f, 59f)) dot(x, 19f, 9f, Color.White)
+            for (x in listOf(23f, 57f)) dot(x, 20f, 4.5f, DARK)
+            shape(art.smile)
+            for (x in listOf(14f, 66f)) dot(x, 42f, 5f, Color(0xFFF79B8B))
+        }
+    }
+}
+
+/** One bear or fox on its own, for the "pass the phone" card. Decorative. */
+@Composable
+fun Portrait(team: Team, modifier: Modifier = Modifier) {
+    val art = remember { Art() }
+    Canvas(modifier.aspectRatio(1f)) {
+        scale(size.width / 130f, size.height / 130f, Offset.Zero) {
+            translate(if (team == Team.A) 76f else 80f, 122f) {
+                if (team == Team.A) { bear(art); shape(art.bearArm) } else { fox(art); shape(art.foxArm) }
+            }
+        }
+    }
 }

@@ -15,6 +15,10 @@ data class GameUiState(
     val isScoring: Boolean = false,
     val error: String? = null,
     val lastScoreMs: Double? = null,
+    /** First-run model copy, 0..1; null when no copy is running. */
+    val installProgress: Float? = null,
+    /** The phone should go to [nextTeam] before the next clue. Display only: rules ignore it. */
+    val handover: Boolean = false,
 ) {
     /** Rope position: relative score of the latest clue context (0 before any clue). */
     val relative: Double get() = clues.lastOrNull()?.score ?: 0.0
@@ -39,9 +43,11 @@ class GameViewModel(
         val f = pool[pick(pool.size)]
         _state.value = GameUiState(frame = f, isScoring = true)
         scope.launch {
-            val loaded = engine.ensureLoaded()
+            val loaded = engine.ensureLoaded { p ->
+                _state.update { it.copy(installProgress = p.takeIf { it < 1f }) }
+            }
             if (loaded.isFailure) {
-                _state.update { it.copy(isScoring = false, error = loaded.exceptionOrNull()?.message) }
+                _state.update { it.copy(isScoring = false, installProgress = null, error = loaded.exceptionOrNull()?.message) }
                 return@launch
             }
             val s0 = engine.score(f.frame, f.a, f.b)
@@ -51,6 +57,9 @@ class GameViewModel(
             }
         }
     }
+
+    /** The next team has the phone. */
+    fun ready() = _state.update { it.copy(handover = false) }
 
     fun setDraft(text: String) = _state.update { it.copy(draft = text, rejection = null) }
 
@@ -62,16 +71,17 @@ class GameViewModel(
         when (val c = GameRules.check(st.draft, f)) {
             ClueCheck.Empty -> return _state.update { it.copy(rejection = "Write a clue first.") }
             ClueCheck.TooLong -> return _state.update {
-                it.copy(rejection = "Keep it under ${GameRules.MAX_CLUE_CHARS} characters.")
+                it.copy(rejection = "Keep it under ${GameRules.MAX_CLUE_CHARS} characters. You keep your turn.")
             }
             is ClueCheck.Leak -> return _state.update {
-                it.copy(rejection = "No using \"${c.word}\" (or a word that starts or ends with it).")
+                it.copy(rejection = "Ribbit! \"${c.word}\" is off limits, and so are words that start or " +
+                    "end with it. You keep your turn.")
             }
             ClueCheck.Ok -> Unit
         }
         val text = st.draft.trim()
         val team = st.nextTeam
-        _state.update { it.copy(isScoring = true, rejection = null) }
+        _state.update { it.copy(isScoring = true, rejection = null, error = null, handover = false) }
         scope.launch {
             val t0 = clock()
             val ctx = GameRules.context(st.clues.map { it.text } + text, f)
@@ -79,8 +89,11 @@ class GameViewModel(
             val ms = (clock() - t0) / 1e6
             _state.update {
                 if (s.isNaN()) it.copy(isScoring = false, error = "That clue could not be scored (too long?).")
-                else it.copy(clues = it.clues + Clue(team, text, s - s0), draft = "", isScoring = false,
-                             lastScoreMs = ms)
+                else {
+                    val clues = it.clues + Clue(team, text, s - s0)
+                    it.copy(clues = clues, draft = "", isScoring = false, lastScoreMs = ms,
+                            handover = !GameRules.isOver(clues))
+                }
             }
         }
     }
