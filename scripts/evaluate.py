@@ -458,7 +458,11 @@ def run_eval(args) -> dict:
         result["val"] = eval_doc_split(model, tok, args.data_dir, cfg, "val", args, device)
         print(f"[eval] val doc: {json.dumps(result['val']['doc'])}", flush=True)
 
-    access_index = None
+    if args.split == "test" and "llamacpp" in protocols:
+        # Checked before the access log is opened, so a missing file cannot use up the test run.
+        if not (args.data_dir / "test.txt").is_file():
+            raise EvalError(f"the llamacpp protocol needs {args.data_dir / 'test.txt'}")
+
     if args.split == "test":
         access_index = open_test_access(
             args.access_log, name, ckpt, info, args.out, args.force_retest, "evaluate"
@@ -476,17 +480,30 @@ def run_eval(args) -> dict:
                 test["llamacpp"] = eval_llamacpp(model, tok, args.data_dir, args, device)
                 print(f"[eval] test llamacpp: {json.dumps(test['llamacpp'])}", flush=True)
             result["test"] = test
-            if args.baseline_hf:
-                try:
-                    result["baseline"] = baseline_bpb(
-                        args.baseline_hf, tok, args.data_dir, cfg, device, args.batch_size
-                    )
-                except Exception as e:  # optional: record the failure, keep the run
-                    result["baseline"] = {"repo_id": args.baseline_hf, "error": repr(e)}
-                print(f"[eval] baseline: {json.dumps(result['baseline'])}", flush=True)
+            # Save the test numbers now: a later failure (generations, efficiency, a dead
+            # session) must not lose them or leave the one test entry "started".
+            write_json(args.out, result | {"status": "partial: test done, later sections not"})
         except BaseException:
             close_test_access(args.access_log, access_index, "failed", None)
             raise
+        close_test_access(
+            args.access_log,
+            access_index,
+            "completed",
+            {
+                "test_doc_ppl": test.get("doc", {}).get("ppl"),
+                "test_doc_bpb": test.get("doc", {}).get("bpb"),
+                "test_llamacpp_ppl": test.get("llamacpp", {}).get("ppl"),
+            },
+        )
+        if args.baseline_hf:
+            try:
+                result["baseline"] = baseline_bpb(
+                    args.baseline_hf, tok, args.data_dir, cfg, device, args.batch_size
+                )
+            except Exception as e:  # optional: record the failure, keep the run
+                result["baseline"] = {"repo_id": args.baseline_hf, "error": repr(e)}
+            print(f"[eval] baseline: {json.dumps(result['baseline'])}", flush=True)
 
     if args.gens:
         t0 = _clock()
@@ -527,15 +544,8 @@ def run_eval(args) -> dict:
         result["efficiency"] = efficiency_section(model, device, args)
         result["training"] = training_section(args.training_summary)
 
+    result["status"] = "complete"
     write_json(args.out, result)
-    if access_index is not None:
-        test = result["test"]
-        metrics = {
-            "test_doc_ppl": test.get("doc", {}).get("ppl"),
-            "test_doc_bpb": test.get("doc", {}).get("bpb"),
-            "test_llamacpp_ppl": test.get("llamacpp", {}).get("ppl"),
-        }
-        close_test_access(args.access_log, access_index, "completed", metrics)
     print(f"[eval] wrote {args.out}")
     return result
 

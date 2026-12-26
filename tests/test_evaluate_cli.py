@@ -93,6 +93,47 @@ def test_two_test_runs_identical_apart_from_timestamps(ev, setup):
     assert [e["forced"] for e in log] == [False, True]
 
 
+def test_crash_after_test_section_keeps_test_results(ev, setup, monkeypatch, base_cfg_dict):
+    """A failure after test scoring (here: in generations) keeps the test numbers and the log."""
+    tmp, data, prompts, ckpt = setup
+    out = tmp / "res" / "eval_crash.json"
+
+    def boom(*a, **k):
+        raise RuntimeError("simulated crash during generations")
+
+    monkeypatch.setattr(ev, "run_generations", boom)
+    with pytest.raises(RuntimeError, match="simulated crash"):
+        ev.main(cli(tmp, data, prompts, ckpt, out))
+
+    r = json.loads(out.read_text(encoding="utf-8"))
+    assert r["status"].startswith("partial")
+    assert r["test"]["doc"]["n_targets"] > 0 and r["test"]["llamacpp"]["n_scored"] > 0
+    assert "generations" not in r and "efficiency" not in r
+    log = json.loads((tmp / "test_access_log.json").read_text(encoding="utf-8"))["entries"]
+    assert len(log) == 1 and log[0]["status"] == "completed"
+    assert log[0]["metrics"]["test_doc_ppl"] == r["test"]["doc"]["ppl"]
+    assert log[0]["metrics"]["test_llamacpp_ppl"] == r["test"]["llamacpp"]["ppl"]
+
+    # Scaling reuses the logged result instead of asking for a second test access.
+    s_out = tmp / "res" / "scaling.json"
+    args = [
+        "--scaling", "--ckpt-list", f"big={ckpt}", "--data-dir", str(data),
+        "--access-log", str(tmp / "test_access_log.json"), "--out", str(s_out),
+        "--max-len", str(CTX), "--stride", "32", "--batch-size", "4", "--device", "cpu",
+    ]  # fmt: skip
+    assert ev.main(args) == 0
+    point = json.loads(s_out.read_text(encoding="utf-8"))["points"][0]
+    assert point["source"].startswith("test_access_log")
+    assert len(json.loads((tmp / "test_access_log.json").read_text())["entries"]) == 1
+
+
+def test_missing_test_txt_refused_before_access_log(ev, setup):
+    tmp, data, prompts, ckpt = setup
+    (data / "test.txt").unlink()
+    assert ev.main(cli(tmp, data, prompts, ckpt, tmp / "r.json")) == 2
+    assert not (tmp / "test_access_log.json").exists()
+
+
 def test_compare_detects_a_difference(ev):
     a = {"val": {"doc": {"ppl": 2.0, "seconds": 1}}, "timestamp_utc": "x"}
     b = {"val": {"doc": {"ppl": 2.1, "seconds": 9}}, "timestamp_utc": "y"}
