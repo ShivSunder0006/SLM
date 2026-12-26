@@ -113,3 +113,19 @@ def test_steering_notebook_is_cpu_only_pinned_and_never_reads_val_or_test():
     assert 'os.environ["CUDA_VISIBLE_DEVICES"] = ""' in joined
     assert "scripts/evaluate.py" not in joined and "--split" not in joined
     assert "steering_results" in joined and "EXPECTED_STEP = 8170" in joined
+
+
+def test_order_check_notebook_is_cpu_only_pinned_and_never_reads_val_or_test():
+    nb = json.loads((REPO / "notebooks/kaggle/06_order_check.ipynb").read_text(encoding="utf-8"))
+    assert all(not c.get("outputs") for c in nb["cells"])
+    code = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+    for src in code:
+        ast.parse(src)
+    joined = "\n".join(code)
+    assert "import torch\n" not in joined and "from edgelm" not in joined
+    assert re.search(r'EDGELM_REF = "[0-9a-f]{7,40}"', joined)
+    assert joined.count("scripts/order_check.py") == 2 and "--device cpu" in joined
+    assert joined.count("--pairs {PAIRS}") == 2
+    assert 'os.environ["CUDA_VISIBLE_DEVICES"] = ""' in joined
+    assert "scripts/evaluate.py" not in joined and "--split" not in joined
+    assert "order_results" in joined and "EXPECTED_STEP = 8170" in joined
