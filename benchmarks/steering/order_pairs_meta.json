@@ -1,0 +1,24 @@
+{
+  "adr": "ADR-023 change 3 (pre-registered; written before any scoring)",
+  "author": "AI-drafted by Claude; frames from game_pool.jsonl; no model or counts consulted",
+  "templates": {
+    "A": "{S} wanted the {X}, not the {Y}.",
+    "B": "{S} thought about the {X}, not the {Y}.",
+    "C": "{S} did not like the {Y}. {S} liked the {X}.",
+    "D": "{S} liked the {X} more than the {Y}."
+  },
+  "rules": [
+    "clue_a and clue_b use the same words; only the two cue words swap places",
+    "no clue word leaks either target (steering.leaks rule)",
+    "clue + frame tokenizes to the same token multiset for both clues (dev tokenizer here; the scorer re-checks with the real tokenizer before scoring)"
+  ],
+  "game_pool_sha256": "0de6d9eb99702d1a078b4c184e3772b022d179abcf03672358922d6e3566f3ea",
+  "n_items": 40,
+  "templates_count": {
+    "A": 11,
+    "B": 17,
+    "C": 6,
+    "D": 6
+  },
+  "sha256": "e8dcc68f7ad0c16f3693d2131ba968522bbd114918e94d0b0a05e68316fa0930"
+}
