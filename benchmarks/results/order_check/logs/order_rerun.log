@@ -1,0 +1,8 @@
+{
+  "P8c-AC1": false,
+  "P8c-AC2": false,
+  "thresholds": {
+    "min_context_rate": 0.7,
+    "min_item_rate": 0.5
+  }
+}

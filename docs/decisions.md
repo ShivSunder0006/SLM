@@ -765,3 +765,13 @@ The supplementary clue-aware baseline (story co-occurrence, not an AC) won 74.9%
 - **Phase 10:** the game screen plays only frames from `game_pool.jsonl`.
 - **Phase 11:** the README reports, in this order, the 8b gate failure, the post-hoc fixes and the P8c result, and never presents the game as having passed 8b.
 - **Cost:** 0 GPU-h; one CPU session [ESTIMATE].
+
+### ADR-023 result: the word-order check failed (2026-12-26)
+
+The one pre-registered run (code `298fc8f`, `order_pairs.jsonl` sha `e8dcc68f…`, CPU 0.17 h, determinism identical; bundle in `benchmarks/results/order_check/`) failed both criteria. P8c-AC1: the transformer scored 65.0% of the 80 contexts right (threshold 70%). P8c-AC2: it got both contexts right in 32.5% of the 40 items (threshold 50%). The 5-gram and the clue-aware baseline gave identical scores to the two clues of every item (difference 0.0), as designed; their context rates were 26.2% and 50.0%.
+
+By template, the transformer scored "liked X more than Y" 91.7% (6 items), "did not like Y. … liked X." 75.0% (6), "wanted X, not Y" 63.6% (11) and "thought about X, not Y" 52.9% (17).
+
+Exploratory, read after the result and not a criterion: in 34 of 40 items the clue meant to favour a scored higher than its swapped twin. But in 26 of 40 items both clues moved the score the same way, so the shared words outweigh order and in-sentence negation.
+
+**Consequences, as written in ADR-023.** The game still ships with changes 1–2: the 87-triple pool and relative scoring. The README states plainly that the steering is mostly word association: the clue-aware baseline scored 74.9% vs the transformer's 81.9% on far contexts. It must not claim that the model reads word order or negation. The template breakdown may be reported as an exploratory design note, for example that in-sentence "not X" clues do not work.

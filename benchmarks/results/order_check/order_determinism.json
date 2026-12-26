@@ -1,0 +1,9 @@
+{
+  "identical": true,
+  "compared": {
+    "per_item": true,
+    "transformer": true,
+    "baselines": true,
+    "acceptance": true
+  }
+}
