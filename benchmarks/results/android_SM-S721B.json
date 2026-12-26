@@ -755,5 +755,38 @@
       "pass": true,
       "note": "the activity declares configChanges for orientation, so it is not recreated on rotation"
     }
+  },
+  "offline": {
+    "criterion": "P10-AC3: airplane mode on and Wi-Fi off, fresh install, first-run copy, generation; screen recording; apkanalyzer permissions",
+    "apk": {
+      "built_from_commit": "afd20d1 (clean worktree; tabbed UI, before ADR-027)",
+      "variant": "release",
+      "sha256": "c27478cd062999e52f0b15c4837cd742b3eaa1f6c8f28d5e08c27cca13734f68",
+      "bytes": 140187808
+    },
+    "apkanalyzer_manifest_permissions": [
+      "dev.edgelm.story.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "internet_in_manifest": false,
+    "device_state": {
+      "airplane_mode_on": 1,
+      "wifi_on": 0,
+      "dumpsys_connectivity": "Active default network: none",
+      "checked": "before install and after the session"
+    },
+    "steps": [
+      "app and test APK uninstalled",
+      "recording started; quick settings opened to show airplane mode",
+      "adb install (USB) of the release APK",
+      "first launch: model copied from the APK and loaded (logcat: backend CPU 21:56:43.210, model loaded 21:56:43.744)",
+      "game: baseline scored, clue \"It was night and the sky was bright.\" scored (+2.51)",
+      "story: sample prompt, generation of 156 tokens (stats bar: prefill 1864 tok/s, decode 239.4 tok/s)"
+    ],
+    "recording": {
+      "file": "build/android_parity/edgelm_offline.mp4 (local, gitignored; 5,795,539 bytes)",
+      "tool": "adb shell screenrecord"
+    },
+    "note": "adb over USB is not a network connection for the app; the stats-bar figures are single-run screen readings, not the AC6 protocol",
+    "pass": true
   }
 }
