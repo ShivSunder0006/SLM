@@ -26,7 +26,8 @@ Steps (the device ones need USB debugging; see docs/android.md):
     adb shell am instrument -w -e class dev.edgelm.story.ScoringParityTest \
         dev.edgelm.story.test/androidx.test.runner.AndroidJUnitRunner
     adb pull /sdcard/Android/data/dev.edgelm.story/files/phone_scores.jsonl build/android_parity/
-    adb pull /sdcard/Android/data/dev.edgelm.story/files/phone_scores.meta.json build/android_parity/
+    adb pull /sdcard/Android/data/dev.edgelm.story/files/phone_scores.meta.json \
+        build/android_parity/
     # 4. compare -> benchmarks/results/android_<device>.json (section scoring_parity)
     python scripts/android_score_parity.py compare --phone build/android_parity/phone_scores.jsonl \
         --desktop build/android_parity/desktop_scores.jsonl

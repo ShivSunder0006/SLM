@@ -188,5 +188,219 @@
       "threads": 4,
       "tool": "edgelm-logits last (llama.cpp b13683)"
     }
+  },
+  "clue_latency": {
+    "metric": "clue submit -> new relative score in the rope's state (P10-AC10)",
+    "n_warmup": 1,
+    "n_measured": 20,
+    "median_ms": 24.933691500000002,
+    "p25_ms": 17.3040135,
+    "p75_ms": 30.3751955,
+    "iqr_ms": 13.071182,
+    "min_ms": 10.158515,
+    "max_ms": 49.51664,
+    "not_measured": "the rope's redraw after the state change (one display frame)",
+    "target_1s": "[ESTIMATE] target from ADR-026, not thresholded",
+    "build_type": "release",
+    "threads": 4,
+    "model_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+    "device": {
+      "manufacturer": "samsung",
+      "model": "SM-S721B",
+      "soc": "s5e9945",
+      "android": "17",
+      "sdk": 37
+    },
+    "conditions": {
+      "airplane_mode": true,
+      "battery_temp_c_start": 32.7,
+      "battery_temp_c_end": 32.7,
+      "thermal_status_start": 0,
+      "thermal_status_end": 0,
+      "screen_interactive": true
+    },
+    "clues": [
+      {
+        "frame_id": "t006",
+        "turn": 2,
+        "clue": "The family was eating dinner in the kitchen.",
+        "submit_to_state_ms": 13.355078,
+        "score_ms": 11.765546,
+        "context_chars": 100,
+        "relative": -4.243305206298828
+      },
+      {
+        "frame_id": "t006",
+        "turn": 3,
+        "clue": "He crawled beneath his blanket and pillow.",
+        "submit_to_state_ms": 12.775274,
+        "score_ms": 11.36043,
+        "context_chars": 143,
+        "relative": -2.075425148010254
+      },
+      {
+        "frame_id": "t006",
+        "turn": 4,
+        "clue": "Plates and cups clattered above him.",
+        "submit_to_state_ms": 16.498671,
+        "score_ms": 15.18629,
+        "context_chars": 180,
+        "relative": -1.804286003112793
+      },
+      {
+        "frame_id": "t006",
+        "turn": 5,
+        "clue": "His room was dark and quiet.",
+        "submit_to_state_ms": 17.762422,
+        "score_ms": 16.639062,
+        "context_chars": 209,
+        "relative": -0.7088518142700195
+      },
+      {
+        "frame_id": "t006",
+        "turn": 6,
+        "clue": "Everyone sat on chairs around the meal.",
+        "submit_to_state_ms": 21.222695,
+        "score_ms": 19.863086,
+        "context_chars": 249,
+        "relative": -2.1489076614379883
+      },
+      {
+        "frame_id": "t010",
+        "turn": 1,
+        "clue": "The cow on the farm gave it this morning.",
+        "submit_to_state_ms": 10.158515,
+        "score_ms": 8.641016,
+        "context_chars": 55,
+        "relative": 4.536522388458252
+      },
+      {
+        "frame_id": "t010",
+        "turn": 2,
+        "clue": "It was made from fresh oranges.",
+        "submit_to_state_ms": 11.96914,
+        "score_ms": 10.090156,
+        "context_chars": 87,
+        "relative": 0.677093505859375
+      },
+      {
+        "frame_id": "t010",
+        "turn": 3,
+        "clue": "It was white and cold.",
+        "submit_to_state_ms": 19.198086,
+        "score_ms": 18.009765,
+        "context_chars": 110,
+        "relative": 2.2218761444091797
+      },
+      {
+        "frame_id": "t010",
+        "turn": 4,
+        "clue": "It was sweet and fruity.",
+        "submit_to_state_ms": 26.058086,
+        "score_ms": 24.768242,
+        "context_chars": 135,
+        "relative": 2.178466796875
+      },
+      {
+        "frame_id": "t010",
+        "turn": 5,
+        "clue": "He had it with his cookies and cereal.",
+        "submit_to_state_ms": 30.120508,
+        "score_ms": 28.55918,
+        "context_chars": 174,
+        "relative": 3.258800506591797
+      },
+      {
+        "frame_id": "t010",
+        "turn": 6,
+        "clue": "Mom squeezed the apples and grapes.",
+        "submit_to_state_ms": 43.684023,
+        "score_ms": 39.93586,
+        "context_chars": 210,
+        "relative": 0.8863945007324219
+      },
+      {
+        "frame_id": "t012",
+        "turn": 1,
+        "clue": "It was the middle of the night.",
+        "submit_to_state_ms": 17.572461,
+        "score_ms": 12.477031,
+        "context_chars": 52,
+        "relative": 4.438467502593994
+      },
+      {
+        "frame_id": "t012",
+        "turn": 2,
+        "clue": "It was a bright, hot afternoon.",
+        "submit_to_state_ms": 49.51664,
+        "score_ms": 45.624062,
+        "context_chars": 84,
+        "relative": 3.1306886672973633
+      },
+      {
+        "frame_id": "t012",
+        "turn": 3,
+        "clue": "The stars were twinkling in the dark sky.",
+        "submit_to_state_ms": 28.199492,
+        "score_ms": 25.974883,
+        "context_chars": 126,
+        "relative": 3.5386581420898438
+      },
+      {
+        "frame_id": "t012",
+        "turn": 4,
+        "clue": "He had to squint because it was so bright.",
+        "submit_to_state_ms": 31.139258,
+        "score_ms": 29.124414,
+        "context_chars": 169,
+        "relative": 3.0505881309509277
+      },
+      {
+        "frame_id": "t012",
+        "turn": 5,
+        "clue": "It was round and silver tonight.",
+        "submit_to_state_ms": 43.900742,
+        "score_ms": 40.512539,
+        "context_chars": 202,
+        "relative": 4.082987308502197
+      },
+      {
+        "frame_id": "t012",
+        "turn": 6,
+        "clue": "The morning light warmed his face.",
+        "submit_to_state_ms": 48.39164,
+        "score_ms": 45.716914,
+        "context_chars": 237,
+        "relative": 2.647151470184326
+      },
+      {
+        "frame_id": "t013",
+        "turn": 1,
+        "clue": "It meowed and rubbed against her leg.",
+        "submit_to_state_ms": 27.214258,
+        "score_ms": 23.818594,
+        "context_chars": 50,
+        "relative": 2.790945053100586
+      },
+      {
+        "frame_id": "t013",
+        "turn": 2,
+        "clue": "They swam in a glass bowl.",
+        "submit_to_state_ms": 23.809297,
+        "score_ms": 21.599687,
+        "context_chars": 77,
+        "relative": -1.6960725784301758
+      },
+      {
+        "frame_id": "t013",
+        "turn": 3,
+        "clue": "It had soft fur and long whiskers.",
+        "submit_to_state_ms": 26.606328,
+        "score_ms": 24.96082,
+        "context_chars": 112,
+        "relative": -1.3105354309082031
+      }
+    ],
+    "source": "android/app/src/androidTest/java/dev/edgelm/story/ClueLatencyTest.kt (am instrument, release variant)"
   }
 }

@@ -12,6 +12,8 @@ android {
     compileSdk { version = release(37) { minorApiLevel = 2 } }
     ndkVersion = "28.2.13676358"
 
+    // Profiling runs the instrumented tests on the release variant: -Pedgelm.testBuildType=release
+    testBuildType = providers.gradleProperty("edgelm.testBuildType").getOrElse("debug")
     defaultConfig {
         applicationId = "dev.edgelm.story"
         minSdk = 28
