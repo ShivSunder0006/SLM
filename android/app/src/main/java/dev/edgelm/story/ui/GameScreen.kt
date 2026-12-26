@@ -48,7 +48,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -65,11 +67,13 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import dev.edgelm.story.Clue
+import dev.edgelm.story.Cue
 import dev.edgelm.story.Frame
 import dev.edgelm.story.GameRules
 import dev.edgelm.story.GameUiState
 import dev.edgelm.story.GameViewModel
 import dev.edgelm.story.Referee
+import dev.edgelm.story.Sounds
 import dev.edgelm.story.Team
 import dev.edgelm.story.label
 import dev.edgelm.story.word
@@ -84,11 +88,24 @@ private val Team.button get() = if (this == Team.A) ChunkyStyle.Bear else Chunky
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GameScreen(vm: GameViewModel, onHome: () -> Unit) {
+fun GameScreen(vm: GameViewModel, sounds: Sounds, onHome: () -> Unit) {
     val st by vm.state.collectAsState()
     var help by rememberSaveable { mutableStateOf(false) }
     var settled by remember { mutableIntStateOf(vm.state.value.clues.size) }
     LaunchedEffect(Unit) { if (vm.state.value.frame == null) vm.newRound() }
+    // Vibration needs no permission this way, and follows the phone's own touch-feedback setting.
+    val haptics = LocalHapticFeedback.current
+    val cue = { c: Cue ->
+        haptics.performHapticFeedback(if (c == Cue.Rejected) HapticFeedbackType.Reject else HapticFeedbackType.Confirm)
+        sounds.play(c)
+    }
+    LaunchedEffect(vm) {
+        var old = vm.state.value
+        vm.state.collect { new ->
+            Cue.between(old, new)?.let(cue)
+            old = new
+        }
+    }
     LaunchedEffect(st.clues.size) {
         if (st.clues.size > settled) delay(SETTLE_MS)
         settled = st.clues.size
@@ -98,7 +115,7 @@ fun GameScreen(vm: GameViewModel, onHome: () -> Unit) {
     val progress = st.installProgress
     when {
         progress != null -> Unpacking(progress)
-        st.isOver && rested -> Result(st, f, vm::newRound, onHome)
+        st.isOver && rested -> Result(st, vm::newRound, onHome) { cue(Cue.Win) }
         st.handover && rested -> PassCard(st.nextTeam, vm::ready)
         else -> Round(st, f, canType = rested && !st.handover && !st.isOver, vm, onHome) { help = true }
     }
@@ -166,7 +183,7 @@ private fun Round(
 }
 
 @Composable
-private fun LinkButton(label: String, onClick: () -> Unit) = TextButton(onClick) {
+fun LinkButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) = TextButton(onClick, modifier) {
     Text(label, color = Storybook.Ink, style = MaterialTheme.typography.titleMedium)
 }
 
@@ -282,8 +299,9 @@ private fun ClueForm(st: GameUiState, canType: Boolean, vm: GameViewModel) {
 }
 
 @Composable
-private fun PassCard(team: Team, onReady: () -> Unit) = FullCard(team.color) {
-    Portrait(team, Modifier.width(210.dp).background(Storybook.Sky, CircleShape).padding(20.dp))
+private fun PassCard(team: Team, onReady: () -> Unit) = FullCard(
+    team.color, { Portrait(team, Modifier.width(210.dp).background(Storybook.Sky, CircleShape).padding(20.dp)) },
+) {
     Text("Pass to the ${team.label}!", Modifier.semantics { heading() }, color = Color.White,
          style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
     Text("Other team, no peeking!", color = Color.White, style = MaterialTheme.typography.titleMedium)
@@ -292,8 +310,7 @@ private fun PassCard(team: Team, onReady: () -> Unit) = FullCard(team.color) {
 
 /** First launch only: the model file is copied out of the app and checked. */
 @Composable
-private fun Unpacking(progress: Float) = FullCard(Storybook.Sun) {
-    Frog(Modifier.width(150.dp))
+private fun Unpacking(progress: Float) = FullCard(Storybook.Sun, { Frog(Modifier.width(150.dp)) }) {
     Text("Unpacking the storybook", Modifier.semantics { heading() },
          style = MaterialTheme.typography.headlineLarge, textAlign = TextAlign.Center)
     LinearProgressIndicator({ progress }, Modifier.fillMaxWidth().height(16.dp), Storybook.Bear, Storybook.Paper)
@@ -303,26 +320,39 @@ private fun Unpacking(progress: Float) = FullCard(Storybook.Sun) {
 }
 
 @Composable
-private fun FullCard(color: Color, content: @Composable () -> Unit) {
+private fun FullCard(color: Color, picture: @Composable () -> Unit, content: @Composable () -> Unit) {
     BoxWithConstraints(
         Modifier.fillMaxSize().background(color).windowInsetsPadding(WindowInsets.safeDrawing), Alignment.Center,
     ) {
-        Column(
-            Modifier.verticalScroll(rememberScrollState()).padding(28.dp),
-            Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally,
-        ) { content() }
+        val words = @Composable { m: Modifier ->
+            Column(m, Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally) { content() }
+        }
+        val scroll = Modifier.verticalScroll(rememberScrollState()).padding(28.dp)
+        if (maxWidth > 600.dp) {
+            Row(scroll, Arrangement.spacedBy(28.dp), Alignment.CenterVertically) {
+                picture()
+                words(Modifier.weight(1f))
+            }
+        } else {
+            Column(scroll, Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally) {
+                picture()
+                words(Modifier)
+            }
+        }
     }
 }
 
 @Composable
-private fun Result(st: GameUiState, f: Frame, onAgain: () -> Unit, onHome: () -> Unit) {
+private fun Result(st: GameUiState, onAgain: () -> Unit, onHome: () -> Unit, onWin: () -> Unit) {
+    val winner = Referee.clearWinner(st)
+    val clock = celebrationClock { if (winner != null) onWin() }
     val title = @Composable {
         Text(Referee.headline(st), Modifier.fillMaxWidth().padding(16.dp, 12.dp, 16.dp, 0.dp).semantics { heading() },
              style = MaterialTheme.typography.displayMedium, textAlign = TextAlign.Center)
         Text(Referee.verdict(st), Modifier.fillMaxWidth().padding(24.dp, 4.dp),
              style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
     }
-    val scene = @Composable { TugScene(Modifier.fillMaxWidth(), st.relative) }
+    val scene = @Composable { TugScene(Modifier.fillMaxWidth(), st.relative, winner = winner, clock = clock) }
     val rest = @Composable {
         Recap(st.clues)
         Row(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)) {
@@ -348,6 +378,7 @@ private fun Result(st: GameUiState, f: Frame, onAgain: () -> Unit, onHome: () ->
                 Column(safeBottom) { rest() }
             }
         }
+        if (winner != null) Confetti(Referee.confetti(st), winner.color, clock, Modifier.matchParentSize())
     }
 }
 

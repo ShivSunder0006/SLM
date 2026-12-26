@@ -35,6 +35,13 @@ object Referee {
         else "The clues pulled it to \"${st.frame?.word(w)}\"."
     }
 
+    /** The team to celebrate: none for a draw or a finish inside the "too close to call" zone. */
+    fun clearWinner(st: GameUiState): Team? = st.winner?.takeUnless { GameRules.tooClose(st.relative) }
+
+    /** Confetti pieces: more for a stronger pull, none without a clear winner. */
+    fun confetti(st: GameUiState): Int =
+        if (clearWinner(st) == null) 0 else (14 + 14 * abs(st.relative).coerceAtMost(4.0)).toInt()
+
     /** How far each clue moved the rope, in nats: positive toward team A. */
     fun pulls(clues: List<Clue>): List<Double> =
         clues.mapIndexed { i, c -> c.score - if (i == 0) 0.0 else clues[i - 1].score }

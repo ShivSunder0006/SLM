@@ -33,6 +33,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import dev.edgelm.story.GameRules
 import dev.edgelm.story.Team
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.sin
 
 /** The scene is drawn in the mockup's own units (docs/ui_mockup) and scaled to fit. */
 private const val W = 370f
@@ -47,6 +50,8 @@ private val DARK = Storybook.Ink
 private val BEAR_FUR = Color(0xFF8D5834)
 private val BEAR_SHADE = Color(0xFF7A4A2B)
 private val FOX_FUR = Color(0xFFEE8A2E)
+private val MUD = Color(0xFF7B5136)
+private val SPLASH = Color(0xFF43291A) // darker than the puddle, to show on brown fur
 private val FOX_LEG = Color(0xFF5A2F1F)
 
 /** A path from SVG data, filled, or stroked when [stroke] is set. */
@@ -65,6 +70,7 @@ private class Art {
         Shape("M212 40a9 9 0 0 1 3-18 14 14 0 0 1 26-3 11 11 0 0 1 14 11 6 6 0 0 1 0 10Z",
               Color.White.copy(alpha = 0.8f)),
     )
+    val splash = Shape("M-30 -40Q-18 -50 -6 -40T10 -32Q-6 -20 -28 -28Z", SPLASH)
     val flag = Shape("M194 132v26l-9-6-9 6 4-24Z", Storybook.Sun)
 
     val bearLegs = Shape("M-14 -26L-10 -4M-2 -26L14 -6", BEAR_SHADE, 15f)
@@ -94,6 +100,13 @@ private fun DrawScope.dot(x: Float, y: Float, r: Float, c: Color) = drawCircle(c
 
 private fun DrawScope.oval(x: Float, y: Float, rx: Float, ry: Float, c: Color) =
     drawOval(c, Offset(x - rx, y - ry), Size(2 * rx, 2 * ry))
+
+/** Mud on whoever was pulled in; the same splashes fit both animals. */
+private fun DrawScope.mud(a: Art, alpha: Float) {
+    val c = SPLASH.copy(alpha = alpha)
+    dot(-20f, -78f, 7f, c); dot(-6f, -94f, 5f, c); dot(6f, -10f, 7f, c)
+    drawPath(a.splash.path, c)
+}
 
 /** Bear facing right; the origin is between its feet. */
 private fun DrawScope.bear(a: Art) {
@@ -125,6 +138,7 @@ private const val TEAM_SLIDE = 0.3f
 /**
  * Bears (left) and foxes pulling over the "too close to call" puddle. The rope knot sits at the
  * [relative] score in nats: positive pulls left, to the bears. While [pulling], both teams heave.
+ * With a [winner], its team hops and the other sits muddy, timed by [clock] (seconds).
  */
 @Composable
 fun TugScene(
@@ -132,6 +146,8 @@ fun TugScene(
     relative: Double = 0.0,
     pulling: Boolean = false,
     driftingClouds: Boolean = false,
+    winner: Team? = null,
+    clock: () -> Float = { CELEBRATION_S },
 ) {
     val rope by animateFloatAsState(
         -relative.coerceIn(-MAX_NATS, MAX_NATS).toFloat() * UNITS_PER_NAT,
@@ -156,15 +172,31 @@ fun TugScene(
                 val foxes = listOf(46f, 118f)
                 val slide = rope * TEAM_SLIDE
                 val lean = heave?.value ?: 0f
-                bears.forEach { x -> translate(x + slide - lean, 178f) { bear(art) } }
-                foxes.forEach { x -> mirrored(x - slide - lean) { fox(art) } }
+                val now = if (winner == null) 0f else clock()
+                val sunk = (now / 0.5f).coerceAtMost(1f)
+                fun DrawScope.posed(team: Team, i: Int, draw: DrawScope.() -> Unit) = when (winner) {
+                    null -> draw()
+                    team -> translate(top = -hop(now, i), block = draw)
+                    else -> rotate(16f * sunk, Offset.Zero, draw)
+                }
+                fun DrawScope.everyone(bear: DrawScope.() -> Unit, fox: DrawScope.() -> Unit) {
+                    bears.forEachIndexed { i, x -> translate(x + slide - lean, 178f) { posed(Team.A, i, bear) } }
+                    foxes.forEachIndexed { i, x -> mirrored(x - slide - lean) { posed(Team.B, i, fox) } }
+                }
+                everyone(
+                    { bear(art); if (winner == Team.B) mud(art, sunk) },
+                    { fox(art); if (winner == Team.A) mud(art, sunk) },
+                )
                 translate(left = rope, top = lean / 2) { rope(art) }
-                bears.forEach { x -> translate(x + slide - lean, 178f) { shape(art.bearArm) } }
-                foxes.forEach { x -> mirrored(x - slide - lean) { shape(art.foxArm) } }
+                everyone({ shape(art.bearArm) }, { shape(art.foxArm) })
             }
         }
     }
 }
+
+/** Height of the [i]th winner's hop: two a second, out of step, dying away by the end. */
+private fun hop(now: Float, i: Int): Float =
+    16f * abs(sin(PI.toFloat() * (2f * now + 0.35f * i))) * ((CELEBRATION_S - now) / 0.6f).coerceIn(0f, 1f)
 
 /** 0 to [to] and back, forever. Ends at once when the phone's "remove animations" setting is on. */
 @Composable
@@ -182,7 +214,7 @@ private fun DrawScope.mirrored(x: Float, draw: DrawScope.() -> Unit) = withTrans
 private fun DrawScope.puddle() {
     val zone = GameRules.CLOSE_ZONE.toFloat() * UNITS_PER_NAT
     oval(MID, 184f, zone + 11f, 11f, Color(0xFF5D3B26))
-    oval(MID, 185f, zone + 8f, 8f, Color(0xFF7B5136))
+    oval(MID, 185f, zone + 8f, 8f, MUD)
     for (x in listOf(MID - zone, MID + zone)) {
         drawLine(Storybook.Paper, Offset(x, 168f), Offset(x, 190f), 4f, StrokeCap.Round)
     }

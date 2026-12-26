@@ -845,6 +845,7 @@ Exploratory, read after the result and not a criterion: in 34 of 40 items the cl
 2. **Home screen.** The app opens on a home screen with one button for the game and one for story continuation. This replaces ADR-026's tabs. The game stays the first choice.
 3. **Bundled fonts.** Baloo 2 and Nunito (SIL OFL 1.1) ship in `res/font`, with their licences in `assets/licenses`. Nothing is downloaded.
 4. **Drawing.** Scenes, characters and the rope are drawn in Compose. A Lottie dependency is added only if a later step needs it.
+5. **Feedback.** Vibration uses the system's touch feedback, so it needs no permission. Three short sounds, made by `scripts/make_sounds.py`, are off until the player turns them on.
 
 **Rules the interface keeps.**
 - The rope position is the relative score, and the puddle's two posts mark ±ln 2. A finish inside that zone is shown as a close one, with no confetti.

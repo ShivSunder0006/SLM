@@ -34,8 +34,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val pool: List<Frame> = loadPool(app)
     val story = StoryViewModel(engine, viewModelScope)
     val game = GameViewModel(engine, viewModelScope, pool)
+    val sounds = Sounds(app)
 
-    override fun onCleared() = engine.close()
+    override fun onCleared() {
+        engine.close()
+        sounds.close()
+    }
 
     private fun loadPool(app: Application): List<Frame> {
         val sha = ModelInstaller.assetSha256(app, POOL_ASSET)
@@ -63,8 +67,8 @@ class MainActivity : ComponentActivity() {
                     val goBack = { screen.back?.let { screen = it } ?: Unit }
                     BackHandler(enabled = screen.back != null, onBack = goBack)
                     when (screen) {
-                        Screen.Home -> HomeScreen({ screen = Screen.Game }, { screen = Screen.Story })
-                        Screen.Game -> GameScreen(vm.game, goBack)
+                        Screen.Home -> HomeScreen({ screen = Screen.Game }, { screen = Screen.Story }, vm.sounds)
+                        Screen.Game -> GameScreen(vm.game, vm.sounds, goBack)
                         Screen.Story -> WithHomeButton(goBack) { StoryScreen(vm.story) }
                     }
                 }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -32,10 +33,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import dev.edgelm.story.Sounds
 
 /** First screen: the title, the tug scene and one large button per mode. */
 @Composable
-fun HomeScreen(onPlay: () -> Unit, onStory: () -> Unit) {
+fun HomeScreen(onPlay: () -> Unit, onStory: () -> Unit, sounds: Sounds) {
     // Sky above and grass below, so both colours run behind the system bars.
     val ground = Brush.verticalGradient(0.5f to Storybook.Sky, 0.5f to Storybook.Grass)
     BoxWithConstraints(Modifier.fillMaxSize().background(ground)) {
@@ -48,8 +50,11 @@ fun HomeScreen(onPlay: () -> Unit, onStory: () -> Unit) {
                     Title(Modifier.weight(1f).fillMaxWidth(), size = 34f)
                     TugScene(Modifier.fillMaxWidth(), driftingClouds = true)
                 }
-                Box(Modifier.weight(1f).fillMaxHeight().safeDrawingPadding(), Alignment.Center) {
-                    Choices(onPlay, onStory, Modifier.verticalScroll(rememberScrollState()))
+                Column(
+                    Modifier.weight(1f).fillMaxHeight().safeDrawingPadding().verticalScroll(rememberScrollState()),
+                ) {
+                    SoundSwitch(sounds, Modifier.align(Alignment.End))
+                    Choices(onPlay, onStory, Modifier)
                 }
             }
         } else {
@@ -58,7 +63,10 @@ fun HomeScreen(onPlay: () -> Unit, onStory: () -> Unit) {
                 Modifier.verticalScroll(rememberScrollState()).heightIn(min = screen).background(Storybook.Sky),
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Title(Modifier.fillMaxWidth().padding(top = 96.dp, bottom = 24.dp), size = 64f)
+                Column(Modifier.statusBarsPadding()) {
+                    SoundSwitch(sounds, Modifier.align(Alignment.End))
+                    Title(Modifier.fillMaxWidth().padding(vertical = 20.dp), size = 64f)
+                }
                 Column(Modifier.fillMaxWidth()) {
                     TugScene(Modifier.fillMaxWidth(), driftingClouds = true)
                     Box(Modifier.fillMaxWidth().background(Storybook.Grass), Alignment.TopCenter) {
@@ -69,6 +77,10 @@ fun HomeScreen(onPlay: () -> Unit, onStory: () -> Unit) {
         }
     }
 }
+
+@Composable
+private fun SoundSwitch(sounds: Sounds, modifier: Modifier) =
+    LinkButton(if (sounds.on) "Sound is on" else "Sound is off", sounds::toggle, modifier)
 
 @Composable
 private fun Choices(onPlay: () -> Unit, onStory: () -> Unit, modifier: Modifier) {

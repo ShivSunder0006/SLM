@@ -1,6 +1,7 @@
 package dev.edgelm.story
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class RefereeTest {
@@ -25,6 +26,26 @@ class RefereeTest {
         assertEquals("Bears, just barely!", Referee.headline(close))
         assertEquals("The rope stopped in the mud. Too close to call it a real win.", Referee.verdict(close))
         assertEquals("It's a draw!", Referee.headline(game(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)))
+    }
+
+    @Test fun onlyAClearWinIsCelebrated() {
+        fun end(s: Double) = game(0.0, 0.0, 0.0, 0.0, 0.0, s)
+        assertEquals(Team.B, Referee.clearWinner(end(-0.8)))
+        for (s in listOf(0.0, 0.69, -0.69)) {
+            assertNull(Referee.clearWinner(end(s)))
+            assertEquals(0, Referee.confetti(end(s)))
+        }
+        assertNull("not before the end", Referee.clearWinner(game(3.0)))
+        assertEquals(listOf(28, 42, 70, 70), listOf(1.0, -2.0, 4.0, 9.0).map { Referee.confetti(end(it)) })
+    }
+
+    @Test fun cuesFollowStateChanges() {
+        val a = game(1.0)
+        assertEquals(Cue.Pull, Cue.between(a, game(1.0, 0.5)))
+        assertEquals(Cue.Rejected, Cue.between(a, a.copy(rejection = "no")))
+        assertNull(Cue.between(a.copy(rejection = "no"), a.copy(rejection = "no", draft = "x")))
+        assertNull(Cue.between(a.copy(rejection = "no"), a))
+        assertNull("a new round is silent", Cue.between(game(1.0, 0.5), game()))
     }
 
     @Test fun pullsAreDifferencesBetweenClues() {
