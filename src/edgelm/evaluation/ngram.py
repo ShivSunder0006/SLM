@@ -73,7 +73,10 @@ class NGramScorer:
         need = self._needed(contexts)
         need_arr = {k: np.fromiter(sorted(v), dtype=np.uint64) for k, v in need.items()}
         follow: dict[tuple[int, int], dict[int, int]] = defaultdict(lambda: defaultdict(int))
-        self.unigram = np.bincount(np.asarray(tokens, dtype=np.int64), minlength=self.vocab_size)
+        self.unigram = np.zeros(self.vocab_size, dtype=np.int64)
+        for start in range(0, len(tokens), max(chunk, 1)):  # chunked: no full int64 copy
+            part = np.asarray(tokens[start : start + chunk], dtype=np.int64)
+            self.unigram += np.bincount(part, minlength=self.vocab_size)
         self.n_tokens = int(len(tokens))
         overlap = self.order - 1
         step = max(chunk, overlap + 1)
