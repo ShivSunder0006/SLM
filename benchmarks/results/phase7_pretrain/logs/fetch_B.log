@@ -1,0 +1,8 @@
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  3.60it/s]
+Fetching 8 files:  50%|█████     | 4/8 [00:00<00:00, 12.50it/s]
+Fetching 8 files:  75%|███████▌  | 6/8 [00:00<00:00,  6.62it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:03<00:00,  1.46it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:03<00:00,  2.03it/s]
+/kaggle/working/ckpt/step_4862

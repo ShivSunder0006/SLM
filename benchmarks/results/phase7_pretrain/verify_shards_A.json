@@ -1,0 +1,34 @@
+{
+  "autotokenizer_parity": {
+    "first_mismatch": null,
+    "n_checked": 1000,
+    "n_mismatch": 0
+  },
+  "ok": true,
+  "splits": {
+    "test": {
+      "max_token_id": 8190,
+      "n_docs": 13537,
+      "n_tokens": 2671990
+    },
+    "train": {
+      "max_token_id": 8191,
+      "n_docs": 2714881,
+      "n_tokens": 535447840
+    },
+    "val": {
+      "max_token_id": 8190,
+      "n_docs": 13722,
+      "n_tokens": 2717811
+    }
+  },
+  "tokenizer": {
+    "special_ids": {
+      "<|bos|>": 0,
+      "<|eos|>": 1,
+      "<|pad|>": 2
+    },
+    "vocab_size": 8192
+  },
+  "vocab_size": 8192
+}

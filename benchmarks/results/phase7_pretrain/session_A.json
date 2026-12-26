@@ -1,0 +1,14 @@
+{
+  "session": "A",
+  "start_utc": "2026-12-25T04:06:57Z",
+  "end_utc": "2026-12-25T12:45:03Z",
+  "session_hours_since_cell_1": 8.635,
+  "overrides": [],
+  "allow_config_change": false,
+  "rollback_step": null,
+  "local_complete_steps": [
+    4800,
+    4862
+  ],
+  "note": "session end"
+}

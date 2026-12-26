@@ -1,0 +1,96 @@
+[edgelm] config=configs/edgelm_100m.yaml config_hash=59f8679b4868828a80663b886b0213f67fdec6676025f7b3552a076207f9cedf
+NCCL version 2.32.3+cuda12.9
+
+[2026-12-25 12:58:05] 73025803549f:192:192 [0] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_s
+[2026-12-25 12:58:05] 73025803549f:193:193 [1] transport/rma_socket.cc:32 (ncclRmaSocketProxyInit) NCCL WARN RMA/Socket : rma_socket requires GDRCopy; and GDR Copy is not available
+ocket requires GDRCopy; and GDR Copy is not available
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: shivsunder46 (shivsunder46-na) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /kaggle/working/ckpt/wandb/run-20261225_125809-m1mulv4s
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Resuming run edgelm-100m
+wandb: ⭐️ View project at https://wandb.ai/shivsunder46-na/edgelm
+wandb: 🚀 View run at https://wandb.ai/shivsunder46-na/edgelm/runs/m1mulv4s
+[edgelm] config_hash=59f8679b4868 world=2 step=4862/8170 tokens/step=262144 resume=from /kaggle/working/ckpt/step_4862
+wandb: WARNING Tried to log to step 4862 that is less than the current step 4863. Steps must be monotonically increasing, so this data will be ignored. See https://wandb.me/define-metric to log data out of order.
+[rank1]:W1225 12:58:14.552000 193 torch/_logging/_internal.py:1279] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+[rank0]:W1225 12:58:14.591000 192 torch/_logging/_internal.py:1279] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+[rank0]:W1225 12:58:23.556000 192 torch/_inductor/utils.py:1731] [4/0] Not enough SMs to use max_autotune_gemm mode
+[rank1]:W1225 12:58:23.557000 193 torch/_inductor/utils.py:1731] [4/0] Not enough SMs to use max_autotune_gemm mode
+[guard] start check: pass {"resumed_from_checkpoint_step": true, "first_step_continues": true, "lr_matches_schedule": true, "wandb_run_id_unchanged": true, "data_state_matches": true, "loss_within_tol": true}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[guard] WARNING: val loss rose across epoch boundary 3: 1.0204 (step 6100) -> 1.0221 (step 6200)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[edgelm] stopped (done) at step 8170/8170
+wandb: updating run metadata
+wandb: uploading wandb-summary.json; uploading config.yaml; uploading output.log
+wandb: 
+wandb: Run history:
+wandb:  ckpt_save_s ▂▅▇▁▆▂▅▁▂▅▅▆▇█▂▄▃
+wandb:        epoch ▁▁▁▁▁▂▂▂▂▂▃▃▃▄▄▄▄▄▄▄▄▄▅▅▅▅▆▆▆▆▇▇▇▇▇▇████
+wandb: final_wait_s ▁
+wandb:    grad_norm ▁▁▄▄▆▂▄▆▃▃▃▂▅▆▆▅▇▇██▆█▇▆▆▇█▇█▇▇▇█▇▇▇▇▆█▇
+wandb:         loss ▇█▇▇▆▆▆▆▇▆▅▄▅▆▂▂▃▂▃▂▂▂▃▂▂▂▃▂▂▂▃▂▂▂▂▂▂▂▂▁
+wandb:   loss_scale ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃██
+wandb:           lr ███▇▇▆▆▆▆▆▅▅▅▅▅▄▄▄▄▃▃▃▃▃▃▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁
+wandb:   max_mem_gb ▁▁▁█████████████████████████████████████
+wandb:          mfu ▄▁▄▅▄▅▆▇▇▅▃▃▇█▅▆█▆▄▂▆▂▅▆▇▆▃▆▅▅▅▄▅▃▃▄▄▆▃▂
+wandb:     n_errors ▁
+wandb:           +5 ...
+wandb: 
+wandb: Run summary:
+wandb:  ckpt_save_s 4.62527
+wandb:        epoch 3.99988
+wandb: final_wait_s 16.66031
+wandb:    grad_norm 0.13469
+wandb:      is_best True
+wandb:         loss 0.93135
+wandb:   loss_scale 1048576.0
+wandb:           lr 6e-05
+wandb:   max_mem_gb 6.07236
+wandb:          mfu 0.22737
+wandb:          +11 ...
+wandb: 
+wandb: 🚀 View run edgelm-100m at: https://wandb.ai/shivsunder46-na/edgelm/runs/m1mulv4s
+wandb: ⭐️ View project at: https://wandb.ai/shivsunder46-na/edgelm
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: /kaggle/working/ckpt/wandb/run-20261225_125809-m1mulv4s/logs
+[edgelm] summary {"stop_reason": "done", "step": 8170, "total_steps": 8170, "tokens_seen": 2141716480, "steps_this_session": 3308, "skipped_steps": 0, "best_val": 1.0057389736175537, "last_ckpt": "/kaggle/working/ckpt/step_8170", "resumed_from": "/kaggle/working/ckpt/step_4862", "hub_errors": []}
+[guard] training exited with code 0

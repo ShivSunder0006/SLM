@@ -1,0 +1,15 @@
+{
+  "config_hash": "59f8679b4868828a80663b886b0213f67fdec6676025f7b3552a076207f9cedf",
+  "checkpoint_config_hash": null,
+  "config_hash_matches": null,
+  "resume_from": null,
+  "resume_step": 0,
+  "tokens_seen": 0,
+  "tokens_per_step": 262144,
+  "total_steps": 8170,
+  "remaining_steps": 8170,
+  "max_session_hours": 8.6,
+  "tok_per_s": 45280.36661964323,
+  "projected_stop_step": 5347,
+  "missing_data_files": []
+}

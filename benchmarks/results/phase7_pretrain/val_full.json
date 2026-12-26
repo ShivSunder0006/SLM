@@ -1,0 +1,14 @@
+{
+  "val_loss": 0.9946124024560061,
+  "ppl": 2.7036761999092245,
+  "n_chunks_total": 5308,
+  "n_chunks_scored": 5308,
+  "n_target_tokens": 2717696,
+  "batch": 4,
+  "seq_len": 512,
+  "amp": "fp16",
+  "checkpoint": "/kaggle/working/ckpt/step_8170",
+  "step": 8170,
+  "split": "val",
+  "seconds": 62.9
+}

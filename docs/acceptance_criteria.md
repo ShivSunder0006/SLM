@@ -81,12 +81,12 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P7-AC1 | 7 | Training reaches `total_steps` (or the documented early stop at an epoch boundary), and the final checkpoint is `COMPLETE` on the Hub with `verify_checkpoint` passing. | pending |
-| P7-AC2 | 7 | Every resume passes the continuity checks: step, LR, data cursor, run id, and loss within ±0.05 of the EMA. | pending |
-| P7-AC3 | 7 | No spikes remain unrecovered, and fewer than 0.5% of steps after warmup are skipped. | pending |
-| P7-AC4 | 7 | Final val loss is below the val loss at the end of epoch 1, or the early-stop rule was applied and documented. | pending |
-| P7-AC5 | 7 | GPU-h used are at most 18 plus any documented contingency. `training_log.md` is complete. | pending |
-| P7-AC6 | 7 | `pretrain_summary.json` exists, with every field measured. | pending |
+| P7-AC1 | 7 | Training reaches `total_steps` (or the documented early stop at an epoch boundary), and the final checkpoint is `COMPLETE` on the Hub with `verify_checkpoint` passing. | pass (step 8,170 of 8,170 = 2,141,716,480 tokens, stop reason `done`; `step_8170` COMPLETE on the Hub, `verify_checkpoint` ok: `benchmarks/results/phase7_pretrain/verify_B.json`) |
+| P7-AC2 | 7 | Every resume passes the continuity checks: step, LR, data cursor, run id, and loss within ±0.05 of the EMA. | pass (1 resume, A→B at step 4,862: all six checks pass, loss 0.0062 from the EMA; `guard_B.json`) |
+| P7-AC3 | 7 | No spikes remain unrecovered, and fewer than 0.5% of steps after warmup are skipped. | pass (no spikes; 0 of 7,970 steps after warmup skipped; minimum loss scale 65,536) |
+| P7-AC4 | 7 | Final val loss is below the val loss at the end of epoch 1, or the early-stop rule was applied and documented. | pass (final val 1.0057 < 1.1618 at the end of epoch 1; full val 0.9946. A +0.0016 val rise across epoch boundary 3 triggered the rule, applied as written: finish epoch 4 and keep the best-val checkpoint, which is the final one; documented in `docs/training_log.md`) |
+| P7-AC5 | 7 | GPU-h used are at most 18 plus any documented contingency. `training_log.md` is complete. | pass (14.27 GPU-h of 18: A 8:38, B 5:38, Kaggle runtimes; quota meter not read before A or after B, see `docs/training_log.md`) |
+| P7-AC6 | 7 | `pretrain_summary.json` exists, with every field measured. | pass (`benchmarks/results/pretrain_summary.json`, no null fields) |
 
 ## Phase 8: Evaluation
 

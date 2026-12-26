@@ -1,0 +1,189 @@
+{
+  "format_version": 1,
+  "config_hash": "59f8679b4868828a80663b886b0213f67fdec6676025f7b3552a076207f9cedf",
+  "wandb_run_id": "m1mulv4s",
+  "n_params": 100687104,
+  "tokens": 2141716480,
+  "steps": 8170,
+  "total_steps": 8170,
+  "tokens_per_step": 262144,
+  "epochs": 3.999860154445669,
+  "loader_epoch_at_end": 3.9998776047244577,
+  "gpu_hours": 14.266666666666666,
+  "gpu_hours_by_session": [
+    {
+      "session": "A",
+      "gpu_hours": 8.633333333333333
+    },
+    {
+      "session": "B",
+      "gpu_hours": 5.633333333333333
+    }
+  ],
+  "mean_tok_s": 42376.91629045171,
+  "final_val_loss": 1.0057389736175537,
+  "final_val_step": 8170,
+  "best_val_loss": 1.0057389736175537,
+  "best_step": 8170,
+  "val_end_of_epoch": {
+    "1": 1.161826390773058,
+    "2": 1.0682264380156994,
+    "3": 1.0204437859356403
+  },
+  "epoch_boundaries": [
+    {
+      "boundary": 1,
+      "val_step_before": 2000,
+      "val_before": 1.161826390773058,
+      "val_step_after": 2100,
+      "val_after": 1.1537763625383377,
+      "rose": false
+    },
+    {
+      "boundary": 2,
+      "val_step_before": 4000,
+      "val_before": 1.0682264380156994,
+      "val_step_after": 4100,
+      "val_after": 1.066680695861578,
+      "rose": false
+    },
+    {
+      "boundary": 3,
+      "val_step_before": 6100,
+      "val_before": 1.0204437859356403,
+      "val_step_after": 6200,
+      "val_after": 1.022077314555645,
+      "rose": true
+    }
+  ],
+  "early_stop_rule_triggered": true,
+  "full_val": {
+    "val_loss": 0.9946124024560061,
+    "ppl": 2.7036761999092245,
+    "n_chunks_total": 5308,
+    "n_chunks_scored": 5308,
+    "n_target_tokens": 2717696,
+    "batch": 4,
+    "seq_len": 512,
+    "amp": "fp16",
+    "checkpoint": "/kaggle/working/ckpt/step_8170",
+    "step": 8170,
+    "split": "val",
+    "seconds": 62.9
+  },
+  "skipped_steps": 0,
+  "skipped_after_warmup": {
+    "steps": 7970,
+    "skipped": 0,
+    "fraction": 0.0
+  },
+  "spikes": [],
+  "min_loss_scale": 65536.0,
+  "max_consecutive_nonfinite_loss": 0,
+  "n_resumes": 1,
+  "resume_checks": [
+    {
+      "session": 1,
+      "resumed_from": "step_4862",
+      "resume_step": 4862,
+      "pre_stop_ema": 1.0017830905365512,
+      "data_state_restored": {
+        "epoch": 2,
+        "cursor": 397760
+      },
+      "data_state_expected": {
+        "epoch": 2,
+        "cursor": 397760
+      },
+      "wandb_run_id": "m1mulv4s",
+      "config_hash_unchanged": true,
+      "config_changes": [],
+      "status": "pass",
+      "checks": {
+        "resumed_from_checkpoint_step": true,
+        "first_step_continues": true,
+        "lr_matches_schedule": true,
+        "wandb_run_id_unchanged": true,
+        "data_state_matches": true,
+        "loss_within_tol": true
+      },
+      "first_step": 4863,
+      "first_step_expected": 4863,
+      "first_loss": 0.9955893158912659,
+      "loss_delta": 0.006193774645285366,
+      "lr_logged": 0.0002588004727302717,
+      "lr_expected": 0.0002588004727302717
+    }
+  ],
+  "sessions": [
+    {
+      "index": 0,
+      "resumed_from": null,
+      "start_step": 0,
+      "end_step": 4862,
+      "steps": 4862,
+      "tokens": 1274544128,
+      "wall_hours": 8.598002222246594,
+      "train_hours": 8.525071409138864,
+      "mean_tok_s": 41529.275071646334,
+      "median_tok_s_after_compile": 41488.874657737586,
+      "stop_reason": null
+    },
+    {
+      "index": 1,
+      "resumed_from": "step_4862",
+      "start_step": 4862,
+      "end_step": 8170,
+      "steps": 3308,
+      "tokens": 867172352,
+      "wall_hours": 5.569375833339161,
+      "train_hours": 5.5137331222444415,
+      "mean_tok_s": 43687.49875054433,
+      "median_tok_s_after_compile": 43808.57166334506,
+      "stop_reason": "done"
+    }
+  ],
+  "stop_reason": "done",
+  "incidents": [
+    "B: val rise of 0.0016 across epoch boundary 3 (guard warning; early-stop rule applied, see below)"
+  ],
+  "n_samples": 10,
+  "samples_step": 8170,
+  "verify_final": {
+    "ok": true,
+    "step": 8170,
+    "errors": [],
+    "path": "/tmp/tmpw31ij8_2/step_8170"
+  },
+  "acceptance": {
+    "P7-AC1": {
+      "status": "pass",
+      "steps": 8170,
+      "total_steps": 8170
+    },
+    "P7-AC2": {
+      "status": "pass",
+      "n_resumes": 1
+    },
+    "P7-AC3": {
+      "status": "pass",
+      "unrecovered_spikes": 0,
+      "skipped_fraction_after_warmup": 0.0
+    },
+    "P7-AC4": {
+      "status": "pass",
+      "final_val_loss": 1.0057389736175537,
+      "val_end_of_epoch_1": 1.161826390773058,
+      "early_stop_rule_triggered": true
+    },
+    "P7-AC5": {
+      "status": "pass",
+      "gpu_hours": 14.266666666666666,
+      "budget": 18.0,
+      "note": "18 h plus any documented contingency; training_log.md must be complete"
+    },
+    "P7-AC6": {
+      "status": "pass"
+    }
+  }
+}

@@ -461,11 +461,13 @@ def test_parse_training_log_formats():
     rows = sp.parse_training_log(TRAINING_LOG)
     assert [r["session"] for r in rows] == ["A", "B"]
     assert rows[0]["gpu_hours"] == pytest.approx(9 + 1 / 60) and rows[1]["gpu_hours"] == 5.0
-    template = (REPO / "docs/training_log.md").read_text(encoding="utf-8")
-    rows = sp.parse_training_log(template)
+    # The real log, filled in after the Phase 7 sessions (Kaggle runtimes 8:38 and 5:38).
+    filled = (REPO / "docs/training_log.md").read_text(encoding="utf-8")
+    rows = sp.parse_training_log(filled)
     assert [r["session"] for r in rows] == ["A", "B"]
-    assert all(r["gpu_hours"] is None for r in rows)
-    assert sp.incidents_from_log(rows) == []
+    assert [r["gpu_hours"] for r in rows] == pytest.approx([8 + 38 / 60, 5 + 38 / 60])
+    assert [i.split(":")[0] for i in sp.incidents_from_log(rows)] == ["B"]
+    assert "[TO MEASURE]" not in filled
 
 
 # --------------------------------------------------------------------------- notebook, hygiene

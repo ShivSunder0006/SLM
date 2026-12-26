@@ -1,0 +1,107 @@
+{
+  "checkpoint": "/kaggle/working/ckpt/step_8170",
+  "step": 8170,
+  "max_new_tokens": 200,
+  "samples": [
+    {
+      "seed": 0,
+      "mode": "greedy",
+      "temperature": null,
+      "top_k": null,
+      "prompt": "Once upon a time, there was a little girl named Lily.",
+      "continuation": " She loved to play with her toys and have fun. One day, she found a big box in her room. She was very excited to see what was inside.\nLily opened the box and found a lot of colorful things. There were balls, dolls, and even a small car. She decided to play with them and make a big mess. But then, she saw a pretty bottle with a label that said \"poison.\" Lily didn't know what it was, but she thought it looked fun to play with.\nLily started to play with the poison, but she didn't know it was dangerous. She accidentally spilled some on the floor. Her mom came in and saw the mess. She was very upset and told Lily that she should not play with things she didn't know. Lily felt sad and said sorry. Her mom hugged her and said, \"It's okay, but remember to always ask before you touch something new.\" Lily learned her lesson and promised to be more careful next",
+      "n_new_tokens": 200,
+      "ended_with_eos": false
+    },
+    {
+      "seed": 0,
+      "mode": "sample",
+      "temperature": 0.8,
+      "top_k": 40,
+      "prompt": "Once upon a time, there was a little girl named Lily.",
+      "continuation": " She loved to play with her toy frog, named Fred. One day, Lily and Fred went for a walk in the park. They saw a big tree with a hole in it. Lily was very curious. She wanted to look inside the hole.\nLily put her hand in the hole and felt something. It was soft and warm. She pulled it out and it was a little bird! The bird was shivering and looked very sad. Lily felt sad too. She wanted to help the bird.\nLily took the bird home and gave it a warm place to stay. She put it in a little box with a soft patch. Lily and Fred didn't know what to do, but they were happy to have a new friend. One day, the bird started to feel better. It started to sing a beautiful song. Lily, Fred, and the bird were all very happy.",
+      "n_new_tokens": 178,
+      "ended_with_eos": true
+    },
+    {
+      "seed": 1,
+      "mode": "greedy",
+      "temperature": null,
+      "top_k": null,
+      "prompt": "One day, Tom went to the park with his dog.",
+      "continuation": " The park was big and had many trees. Tom saw a big tree with a hole in it. He wanted to see what was inside the hole.\nTom put his hand in the hole and felt something soft. He pulled it out and saw it was a small, lost kitten. The kitten was scared and hungry. Tom wanted to help the kitten, so he took it home.\nAt home, Tom gave the kitten some food and water. The kitten was very happy. Tom's mom said they could keep the kitten. They named the kitten \"Lucky\". Tom and Lucky became best friends and played together every day.",
+      "n_new_tokens": 127,
+      "ended_with_eos": true
+    },
+    {
+      "seed": 1,
+      "mode": "sample",
+      "temperature": 0.8,
+      "top_k": 40,
+      "prompt": "One day, Tom went to the park with his dog.",
+      "continuation": " The sun was shining, and the day was mild. Tom saw his friend Sue. Sue was sad. \"I can't tie my shoe,\" she said. Tom wanted to help.\nTom said, \"I can help you tie your shoe.\" Sue was happy. She gave the shoe to Tom. Tom used his arm to tie the shoe. Sue clapped her hands and smiled.\nJust then, a big wind came. It blew and blew. The wind made the shoe fly away! Tom and Sue ran after the shoe. They found it near a big tree. They laughed and played with the shoe again.",
+      "n_new_tokens": 125,
+      "ended_with_eos": true
+    },
+    {
+      "seed": 2,
+      "mode": "greedy",
+      "temperature": null,
+      "top_k": null,
+      "prompt": "The sun was shining and the birds were singing.",
+      "continuation": " It was a beautiful day.\nJohn and his mom were walking in the park. John saw a big tree and he wanted to climb it. His mom said, \"No, John. That tree is too big for you.\"\nJohn was sad. He wanted to climb the tree so badly. He started to cry.\nHis mom said, \"John, why don't you try to climb the tree? I'll help you.\"\nJohn was excited. He tried to climb the tree but he couldn't. He was too small.\nJohn's mom said, \"It's okay, John. You can try again when you're bigger.\"\nJohn was disappointed but he was happy that his mom was there to help him. He knew he would be able to climb the tree one day.",
+      "n_new_tokens": 162,
+      "ended_with_eos": true
+    },
+    {
+      "seed": 2,
+      "mode": "sample",
+      "temperature": 0.8,
+      "top_k": 40,
+      "prompt": "The sun was shining and the birds were singing.",
+      "continuation": " It was a beautiful day outside.\nSam had a special surprise. He was going to have a party. Everyone was so excited!\nSam said, \"Let's start planning for my party!\" Everyone started gathering things they needed for the party.\nFirst, Sam had to make a salad with tomatoes. He peeled them and put them in a bowl. He added some cheese. Next, he put some grapes in the bowl too.\nThen he made some sandwiches. He put them together and cut them into slices. Everyone was so happy with how the food looked.\nFinally, Sam asked his mom, \"What do we need for the party?\"\nHis mom said, \"We need balloons and some balloons. They are organized and will look nice!\"\nEveryone worked hard to get ready for the party. They chose balloons and streamers. Then they sang happy birthday and ate the yummy lunch.\nIt was a perfect way to spend the day!",
+      "n_new_tokens": 194,
+      "ended_with_eos": true
+    },
+    {
+      "seed": 3,
+      "mode": "greedy",
+      "temperature": null,
+      "top_k": null,
+      "prompt": "Max had a big red ball. He loved to",
+      "continuation": " play with it. One day, he was playing with it in the park. He threw it up in the air and caught it. He was having so much fun.\nSuddenly, he heard a loud noise. He looked up and saw a big, scary monster. It was coming closer and closer. Max was scared. He wanted to run away, but he couldn't.\nThe monster came closer and closer. Max was so scared. He wanted to hide, but he couldn't. The monster was too big and too scary.\nMax started to cry. He wanted to go home, but he was too scared. He was stuck in the park with the big red ball. He was so scared that he couldn't move.\nThe monster came closer and closer. Max was so scared that he couldn't move. He was stuck in the park with the big red ball. He was so scared that he couldn't even scream.\nThe monster grabbed Max and took him away. Max",
+      "n_new_tokens": 200,
+      "ended_with_eos": false
+    },
+    {
+      "seed": 3,
+      "mode": "sample",
+      "temperature": 0.8,
+      "top_k": 40,
+      "prompt": "Max had a big red ball. He loved to",
+      "continuation": " play with it. One day, his mom asked him to come help her. He was so excited and ran to her side.\nMax's mom asked him to pick up some pins from the floor. He quickly did as he was asked and got to work. He loved to pick up the pins and put them in a special box.\nMax's mom was very proud of him. He was a great helper. Finally, she said he was finished. He was happy and wanted to show his friends.\nThe next day, Max was back in the same spot. He thought about his mom and the pins. He wanted to show them to them, but he couldn't. Someone had taken them.\nMax was sad, but he was still proud. He knew he had done a good job helping his mom. He learned that it's important to help and to be careful.",
+      "n_new_tokens": 179,
+      "ended_with_eos": true
+    },
+    {
+      "seed": 4,
+      "mode": "greedy",
+      "temperature": null,
+      "top_k": null,
+      "prompt": "In a small house near the forest, there lived",
+      "continuation": " a little girl named Lily. She loved to play outside and look at the pretty flowers. One day, she saw a big, red flower that she had never seen before. It was so pretty that she wanted to show it to her mom.\nLily ran back to her house and told her mom about the big, red flower. Her mom said, \"Let's go see it together!\" They walked to the forest and saw the big, red flower. Lily's mom said, \"Wow, that is a very pretty flower!\"\nLily wanted to pick the flower, but her mom said, \"No, we should leave it here for everyone to see.\" So, they left the flower and went back to their small house. Lily was happy that she got to see the pretty flower and share it with her mom.",
+      "n_new_tokens": 166,
+      "ended_with_eos": true
+    },
+    {
+      "seed": 4,
+      "mode": "sample",
+      "temperature": 0.8,
+      "top_k": 40,
+      "prompt": "In a small house near the forest, there lived",
+      "continuation": " a little boy named Tim. Tim loved to play outside with his friends. One day, Tim saw a big, red ball in the forest. He wanted to play with it.\nTim said to his friend, \"Let's play with the ball!\" His friend agreed, and they started to play. They kicked the ball high and low, having lots of fun. But then, the ball went into the forest. Tim knew the forest was not a good place to play. He wanted to prevent bad things from happening.\nTim said to his friend, \"We must get the ball back.\" They went into the forest together. They got the ball, but they got lost. They could not find the way out. They called for help, but no one could hear them. Tim and his friend were very sad and scared. They had to stay in the forest forever.",
+      "n_new_tokens": 177,
+      "ended_with_eos": true
+    }
+  ]
+}

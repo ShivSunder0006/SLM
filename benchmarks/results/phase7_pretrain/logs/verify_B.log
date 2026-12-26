@@ -1,0 +1,17 @@
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  4.93it/s]
+Fetching 8 files:  50%|█████     | 4/8 [00:00<00:00, 10.78it/s]
+Fetching 8 files:  75%|███████▌  | 6/8 [00:00<00:00, 10.09it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.38it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.96it/s]
+{
+  "path": "/tmp/tmpw31ij8_2/step_8170",
+  "step": 8170,
+  "tokens_seen": 2141716480,
+  "val_loss": 1.0057389736175537,
+  "config_hash": "59f8679b4868828a80663b886b0213f67fdec6676025f7b3552a076207f9cedf",
+  "git_commit": "5645fa15ae8ad4aa889f68435b47e77c8461b4f9",
+  "ok": true,
+  "errors": []
+}

@@ -1,0 +1,38 @@
+{
+  "warnings": [],
+  "start_check": {
+    "status": "pass",
+    "target": 9.010913347279288,
+    "step0_loss": 9.178490161895752
+  },
+  "kill_reason": null,
+  "command": [
+    "torchrun",
+    "--standalone",
+    "--nproc_per_node=2",
+    "scripts/train.py",
+    "--config",
+    "configs/edgelm_100m.yaml",
+    "--resume",
+    "auto",
+    "--max-session-hours",
+    "8.6",
+    "--data-dir",
+    "/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out",
+    "--ckpt-dir",
+    "/kaggle/working/ckpt",
+    "--override",
+    "train.hub_repo_id=shivsunder0006/edgelm-100m-ckpt"
+  ],
+  "launch_time": 1798171678.9523275,
+  "session_index": 0,
+  "session_start_step": 0,
+  "resumed_from": null,
+  "last_step": 4862,
+  "tok_s": {
+    "session_median": 41684.074784102195,
+    "reference": 45280.36661964323
+  },
+  "returncode": 0,
+  "killed": false
+}

@@ -1,0 +1,67 @@
+{
+  "warnings": [
+    "val loss rose across epoch boundary 3: 1.0204 (step 6100) -> 1.0221 (step 6200)"
+  ],
+  "start_check": {
+    "session": 1,
+    "resumed_from": "step_4862",
+    "resume_step": 4862,
+    "pre_stop_ema": 1.0017830905365512,
+    "data_state_restored": {
+      "epoch": 2,
+      "cursor": 397760
+    },
+    "data_state_expected": {
+      "epoch": 2,
+      "cursor": 397760
+    },
+    "wandb_run_id": "m1mulv4s",
+    "config_hash_unchanged": true,
+    "config_changes": [],
+    "status": "pass",
+    "checks": {
+      "resumed_from_checkpoint_step": true,
+      "first_step_continues": true,
+      "lr_matches_schedule": true,
+      "wandb_run_id_unchanged": true,
+      "data_state_matches": true,
+      "loss_within_tol": true
+    },
+    "first_step": 4863,
+    "first_step_expected": 4863,
+    "first_loss": 0.9955893158912659,
+    "loss_delta": 0.006193774645285366,
+    "lr_logged": 0.0002588004727302717,
+    "lr_expected": 0.0002588004727302717
+  },
+  "kill_reason": null,
+  "command": [
+    "torchrun",
+    "--standalone",
+    "--nproc_per_node=2",
+    "scripts/train.py",
+    "--config",
+    "configs/edgelm_100m.yaml",
+    "--resume",
+    "auto",
+    "--max-session-hours",
+    "8.6",
+    "--data-dir",
+    "/kaggle/input/datasets/shivsunder06/edgelm-tinystories-v1/out",
+    "--ckpt-dir",
+    "/kaggle/working/ckpt",
+    "--override",
+    "train.hub_repo_id=shivsunder0006/edgelm-100m-ckpt"
+  ],
+  "launch_time": 1798203474.9700644,
+  "session_index": 1,
+  "session_start_step": 4862,
+  "resumed_from": "step_4862",
+  "last_step": 8170,
+  "tok_s": {
+    "session_median": 43808.57166334506,
+    "reference": 41488.874657737586
+  },
+  "returncode": 0,
+  "killed": false
+}

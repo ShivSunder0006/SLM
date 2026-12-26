@@ -1,0 +1,17 @@
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  4.23it/s]
+Fetching 8 files:  62%|██████▎   | 5/8 [00:01<00:00,  5.03it/s]
+Fetching 8 files:  75%|███████▌  | 6/8 [00:01<00:00,  3.28it/s]
+Fetching 8 files:  88%|████████▊ | 7/8 [00:05<00:01,  1.19s/it]
+Fetching 8 files: 100%|██████████| 8/8 [00:05<00:00,  1.44it/s]
+{
+  "path": "/tmp/tmpgya8_3j3/step_4862",
+  "step": 4862,
+  "tokens_seen": 1274544128,
+  "val_loss": 1.0486870054155588,
+  "config_hash": "59f8679b4868828a80663b886b0213f67fdec6676025f7b3552a076207f9cedf",
+  "git_commit": "5645fa15ae8ad4aa889f68435b47e77c8461b4f9",
+  "ok": true,
+  "errors": []
+}
