@@ -36,3 +36,19 @@ jobs:
 
       - name: Pytest (CPU only)
         run: pytest -m "not gpu and not llamacpp and not slow" -q
+
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: README and model card match the results JSON
+        run: |
+          pip install jinja2
+          python scripts/render_docs.py --check

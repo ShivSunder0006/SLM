@@ -858,3 +858,12 @@ Exploratory, read after the result and not a criterion: in 34 of 40 items the cl
 - **P10-AC13 (still offline):** the merged manifests of both variants have no `INTERNET` permission after the interface work.
 - **P10-AC14 (motion):** with the phone's "remove animations" setting on, every screen works and no information is lost.
 - **P10-AC15 (readability):** text and ground colour pairs in the theme have a contrast of at least 4.5:1 (unit test), and every screen is usable at the largest system font size.
+
+## ADR-028: Model licence and publishing (2026-12-26, Phase 11)
+
+**Status: accepted by the owner (2026-12-26); drafted by Claude.**
+
+- **Licence.** The model weights are released under Apache-2.0, the same as the code. The training data is CDLA-Sharing-1.0 (ADR-007), which we read as placing no conditions on models trained on the data. This is our reading, not legal advice. Story text inside the evaluation files stays under CDLA-Sharing-1.0.
+- **Rendered docs.** `README.md` and `MODEL_CARD.md` come from `docs/templates/` through `scripts/render_docs.py`. CI fails if they differ from the results JSON.
+- **File hashes.** `benchmarks/results/release_files.json` is a new manifest of the published files. No existing results file was changed.
+- **llama.cpp command.** The usage example uses `llama-completion`, which was built and tested at `b13683`. The roadmap's `llama-cli` was not built.

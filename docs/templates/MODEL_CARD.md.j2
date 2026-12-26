@@ -1,0 +1,171 @@
+---
+license: apache-2.0
+language:
+  - en
+library_name: transformers
+pipeline_tag: text-generation
+datasets:
+  - roneneldan/TinyStories
+tags:
+  - llama
+  - tinystories
+  - gguf
+  - on-device
+---
+{% set A = "android_SM-S721B.storybook_ui" %}
+{% set P = "quant_quality.perplexity" %}
+{% set H = "https://github.com/ShivSunder0006/SLM/blob/main/" %}
+# EdgeLM-100M
+
+A {{ m("eval_100m.checkpoint.n_params", "million:.1f") }}M-parameter Llama-compatible language model, trained from scratch on TinyStories. It continues short, simple children's stories, and it is small enough to run offline on a phone. Code, reports and the Android app: [github.com/ShivSunder0006/SLM](https://github.com/ShivSunder0006/SLM).
+
+## Model details
+
+| | |
+|---|---|
+| Architecture | `LlamaForCausalLM`: RMSNorm, RoPE, SwiGLU, grouped-query attention, no biases |
+| Parameters | {{ m("eval_100m.checkpoint.n_params", ",") }} (embeddings tied) |
+| Layers / width / feed-forward width | {{ m("eval_100m.checkpoint.model.n_layers") }} / {{ m("eval_100m.checkpoint.model.d_model") }} / {{ m("eval_100m.checkpoint.model.ffn_dim") }} |
+| Attention heads / key-value heads | {{ m("eval_100m.checkpoint.model.n_heads") }} / {{ m("eval_100m.checkpoint.model.n_kv_heads") }} |
+| Context length | {{ m("eval_100m.checkpoint.model.max_seq_len") }} tokens |
+| Tokenizer | Byte-level BPE, {{ m("phase2_full_meta.vocab_size", ",") }} tokens, trained on the training split only |
+
+## Intended use
+
+- **Good for:** research and teaching on small language models, experiments with on-device inference, and short simple stories.
+- **Not for:** chat, instructions, questions, facts, long text, languages other than English, or any decision that matters. It has had no safety tuning. Check its output before showing it to children.
+
+## Training data
+
+- **Source:** TinyStories V2 (GPT-4 generated), [`roneneldan/TinyStories`](https://huggingface.co/datasets/roneneldan/TinyStories), revision `{{ m("phase2_full_meta.config.revision") }}`. The dataset card states the licence as CDLA-Sharing-1.0.
+- **Cleaning:** {{ m("phase2_full_meta.filter_counts.raw", ",") }} raw stories became {{ m("phase2_full_meta.filter_counts.final", ",") }}. Very short and very long stories were dropped, along with those containing unusual characters.
+
+| Split | Stories | Tokens |
+|---|---|---|
+{% for s in ["train", "val", "test"] %}
+| {{ s }} | {{ m("phase2_full_meta.splits." ~ s ~ ".n_docs", ",") }} | {{ m("phase2_full_meta.splits." ~ s ~ ".n_tokens", ",") }} |
+{% endfor %}
+
+**Contamination check:** no validation or test story had {{ m("phase2_full_meta.config.contamination_threshold", "pct:.0f") }} or more of its {{ m("phase2_full_meta.config.ngram_n") }}-word sequences in the training split. Partial overlap is common, because the stories follow similar patterns. On average {{ m("phase2_full_meta.contamination.test.mean_coverage", "pct:.1f") }} of a test story's sequences also occur in training. See the [data card]({{ H }}docs/data_card.md).
+
+## Training procedure
+
+| | |
+|---|---|
+| Hardware | 2× NVIDIA T4 (Kaggle, free tier), FP16 with loss scaling |
+| Tokens | {{ m("pretrain_summary.tokens", ",") }} ({{ m("pretrain_summary.epochs", ".2f") }} epochs) |
+| Optimizer steps | {{ m("pretrain_summary.steps", ",") }}, {{ m("pretrain_summary.tokens_per_step", ",") }} tokens each |
+| Learning rate | peak {{ m("ablations.full_model.lr_peak") }}, falling to {{ m("ablations.full_model.lr_min") }} |
+| Time | {{ m("pretrain_summary.gpu_hours", ".2f") }} session hours using both GPUs, with {{ m("pretrain_summary.n_resumes") }} planned resume |
+| Mean speed | {{ m("pretrain_summary.mean_tok_s", ",.0f") }} tokens/s |
+| Final validation loss | {{ m("pretrain_summary.full_val.val_loss", ".4f") }} on the full validation split |
+
+**Energy:** at most {{ energy_kwh("pretrain_summary.gpu_hours") }} kWh for the GPUs in the final training run. This is an upper bound from the {{ c("t4_tdp_w") }} W power limit of each of the {{ c("n_gpus") }} GPUs, not a measurement. It leaves out the rest of the machine and the earlier experiments.
+
+**Design choices:** small proxy models, one seed each, showed no detectable gain from full multi-head attention or untied embeddings. Results at that scale may not carry over to the full model. See the [ablation report]({{ H }}docs/ablation_report.md).
+
+## Evaluation
+
+Story-by-story perplexity in FP32. Training decisions used the validation split only, and the finished model was evaluated once on the test split. The same test stories were used again later to measure the quantized files.
+
+| | Perplexity | Bits per byte |
+|---|---|---|
+| Test | {{ m("eval_100m.test.doc.ppl", ".4f") }} | {{ m("eval_100m.test.doc.bpb", ".4f") }} |
+| Validation | {{ m("eval_100m.val.doc.ppl", ".4f") }} | {{ m("eval_100m.val.doc.bpb", ".4f") }} |
+| Pilot model, {{ m("scaling.points.0.n_params", ",") }} parameters (test) | {{ m("scaling.points.0.test_ppl", ".4f") }} | {{ m("scaling.points.0.test_bpb", ".4f") }} |
+| TinyStories-33M (test) | not comparable | {{ m("eval_100m.baseline.bpb", ".4f") }} |
+
+- **Baseline caveat:** TinyStories-33M ({{ m("eval_100m.baseline.n_params", "million:.1f") }}M parameters as loaded) may have seen these test stories in training, so this is not a clean comparison.
+- **Pilot caveat:** the pilot trained on only {{ m("scaling.points.0.tokens_seen", "million:.0f") }}M tokens, so the gap reflects both size and training length.
+
+Generated text, {{ m("eval_100m.prompts.n") }} prompts:
+
+| | Greedy | Sampled | Real validation stories |
+|---|---|---|---|
+| Ended on its own | {{ m("eval_100m.generations.summary.greedy.eos_rate", "pct:.0f") }} | {{ m("eval_100m.generations.summary.sampled_all.eos_rate", "pct:.0f") }} | {{ m("eval_100m.generations.val_reference.eos_rate", "pct:.0f") }} |
+| Repeated 4-token sequences | {{ m("eval_100m.generations.summary.greedy.rep_4_mean", "pct:.1f") }} | {{ m("eval_100m.generations.summary.sampled_all.rep_4_mean", "pct:.1f") }} | {{ m("eval_100m.generations.val_reference.rep_4_mean", "pct:.1f") }} |
+
+Sampled means temperature {{ m("eval_100m.generations.settings.temperature") }}, top-k {{ m("eval_100m.generations.settings.top_k") }} and top-p {{ m("eval_100m.generations.settings.top_p") }}, with three seeds per prompt.
+
+## Quantization
+
+| | F16 | Q8_0 | Q4_K_M |
+|---|---|---|---|
+| Size (MB) | {{ m("quant_files.files.F16.bytes", "mb:.1f") }} | {{ m("quant_files.files.Q8_0.bytes", "mb:.1f") }} | {{ m("quant_files.files.Q4_K_M.bytes", "mb:.1f") }} |
+| Perplexity (llama.cpp method) | {{ m(P ~ ".F16.ppl", ".4f") }} | {{ m(P ~ ".Q8_0.ppl", ".4f") }} | {{ m(P ~ ".Q4_K_M.ppl", ".4f") }} |
+| Change from F16 | reference | +{{ m(P ~ ".Q8_0.delta_ppl_vs_f16", ".4f") }} | +{{ m(P ~ ".Q4_K_M.delta_ppl_vs_f16", ".4f") }} |
+| Mean KL divergence from F16 | reference | {{ m(P ~ ".Q8_0.mean_kld", ".6f") }} | {{ m(P ~ ".Q4_K_M.mean_kld", ".6f") }} |
+| Same top token as F16 | reference | {{ m(P ~ ".Q8_0.same_top_p_pct", ".2f") }}% | {{ m(P ~ ".Q4_K_M.same_top_p_pct", ".2f") }}% |
+| Tokens before greedy output differs from F16 (mean) | reference | {{ m("quant_quality.generations.Q8_0.mean_tokens_until_divergence_vs_f16", ".1f") }} | {{ m("quant_quality.generations.Q4_K_M.mean_tokens_until_divergence_vs_f16", ".1f") }} |
+| Same word-game winner as PyTorch FP32 | {{ m("quant_quality.game_P9_AC9.F16.winner_agreement", "pct:.2f") }} | {{ m("quant_quality.game_P9_AC9.Q8_0.winner_agreement", "pct:.2f") }} | {{ m("quant_quality.game_P9_AC9.Q4_K_M.winner_agreement", "pct:.2f") }} |
+
+**Q4_K_M failed the word-game check**, which needed at least {{ m("quant_quality.game_P9_AC9.min_agreement", "pct:.0f") }}. Use Q8_0 unless size matters more than accuracy. llama.cpp's method joins stories together, so don't compare these perplexities with the evaluation table.
+
+## On-device performance
+
+{{ c("phone_name") }} ({{ m(A ~ ".getprop.ro.soc.model") }}, Android {{ m(A ~ ".getprop.ro.build.version.release") }}), Q8_0, llama.cpp on the CPU, airplane mode. Medians of {{ m(A ~ ".runs.1.profile.n_runs") }} runs, in tokens/s.
+
+| Threads | Prompt tokens | Prompt, cooled | Writing, cooled | Prompt, warm | Writing, warm |
+|---|---|---|---|---|---|
+{% for i in range(4) %}
+| {{ m(A ~ ".runs.1.profile.configs." ~ i ~ ".threads") }} | {{ m(A ~ ".runs.1.profile.configs." ~ i ~ ".n_prompt_tokens") }} | {{ m(A ~ ".runs.1.profile.configs." ~ i ~ ".prefill_tok_s.median", ",.0f") }} | {{ m(A ~ ".runs.1.profile.configs." ~ i ~ ".decode_tok_s.median", ".1f") }} | {{ m(A ~ ".runs.0.profile.configs." ~ i ~ ".prefill_tok_s.median", ",.0f") }} | {{ m(A ~ ".runs.0.profile.configs." ~ i ~ ".decode_tok_s.median", ".1f") }} |
+{% endfor %}
+
+The cooled run started at {{ m(A ~ ".runs.1.profile.conditions.battery_temp_c_start", ".1f") }} °C battery temperature and the warm run at {{ m(A ~ ".runs.0.profile.conditions.battery_temp_c_start", ".1f") }} °C. With the model loaded, the app used {{ m(A ~ ".runs.1.profile.pss_mb.model_loaded_max", ".0f") }} MB of memory (PSS).
+
+## Limitations and risks
+
+- **Synthetic data.** Every training story was written by GPT-4, so the model inherits its style, gaps and biases.
+- **Weak coherence.** Characters change, events contradict each other, and some stories repeat or stop early. See the [error analysis]({{ H }}docs/error_analysis.md).
+- **Weak on word order and negation.** In a check fixed in advance, it got {{ m("order_check/order_check.transformer.context_rate", "pct:.1f") }} of word-order contexts right, against a pass mark of {{ m("order_check/order_check.acceptance.thresholds.min_context_rate", "pct:.0f") }}.
+- **Narrow vocabulary.** Prompts outside simple children's stories give poor results.
+- **No safety tuning.** The model has no filter against unsuitable output.
+
+## How to use
+
+```python
+from transformers import AutoTokenizer, LlamaForCausalLM
+
+repo = "shivsunder0006/edgelm-100m"
+tok = AutoTokenizer.from_pretrained(repo)
+model = LlamaForCausalLM.from_pretrained(repo)
+inputs = tok("Once upon a time, a small turtle", return_tensors="pt")
+out = model.generate(**inputs, max_new_tokens=300, do_sample=True, temperature=0.8, top_k=40, top_p=0.95)
+print(tok.decode(out[0], skip_special_tokens=True))
+```
+
+With llama.cpp (tested at build `b13683`):
+
+```bash
+hf download shivsunder0006/edgelm-100m gguf/edgelm-100m-q8_0.gguf --local-dir .
+llama-completion -m gguf/edgelm-100m-q8_0.gguf -p "Once upon a time, a small turtle" -n 300 --temp 0.8 --top-k 40 --top-p 0.95
+```
+
+For Android, see the [build guide]({{ H }}docs/android.md).
+
+## Files
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+{% for f in keys("release_files.files") %}
+| `{{ f }}` | {{ m("release_files.files." ~ f ~ ".bytes", ",") }} | `{{ m("release_files.files." ~ f ~ ".sha256") }}` |
+{% endfor %}
+
+## Licence and citation
+
+The weights and code are released under Apache-2.0. The training data is CDLA-Sharing-1.0; the evaluation files include text from a few dozen of its stories, which stays under that licence. Inference uses [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT).
+
+```bibtex
+@misc{edgelm100m,
+  title  = {EdgeLM-100M: a small story model trained from scratch for offline phones},
+  author = {ShivSunder0006},
+  year   = {2026},
+  url    = {https://github.com/ShivSunder0006/SLM}
+}
+@article{eldan2023tinystories,
+  title   = {TinyStories: How Small Can Language Models Be and Still Speak Coherent English?},
+  author  = {Eldan, Ronen and Li, Yuanzhi},
+  journal = {arXiv preprint arXiv:2305.07759},
+  year    = {2023}
+}
+```

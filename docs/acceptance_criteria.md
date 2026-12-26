@@ -136,7 +136,7 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 
 | ID | Phase | Criterion | Status |
 |---|---|---|---|
-| P11-AC1 | 11 | The rendered docs contain no placeholders, and every number has a provenance entry. | pending |
+| P11-AC1 | 11 | The rendered docs contain no placeholders, and every number has a provenance entry. | pass (2026-12-26): `scripts/render_docs.py` rejects placeholders, missing keys, and typed decimals, percentages and grouped numbers |
 | P11-AC2 | 11 | The CI docs check is green. | pending |
 | P11-AC3 | 11 | In a fresh environment, `transformers` loads the model from the Hub and generates, the GGUF runs with `llama-cli`, and the SHA-256s match. | pending |
 | P11-AC4 | 11 | Every release gate (§8) item is checked off. | pending |

@@ -1,0 +1,112 @@
+{% set A = "android_SM-S721B.storybook_ui" %}
+{% set cool = A ~ ".runs.1" %}
+{% set warm = A ~ ".runs.0" %}
+{% set G = "phase8b_run2/steering_feasibility" %}
+{% set P = "quant_quality.perplexity" %}
+# EdgeLM-100M
+
+A {{ m("eval_100m.checkpoint.n_params", "million:.1f") }}M-parameter language model, trained from scratch on children's stories and running fully offline on an Android phone. It powers a two-team word game and a story writer. The app has no internet permission.
+
+| Home | Tug of Words | Round result | Story mode |
+|---|---|---|---|
+| ![Home screen](docs/images/app_home.png) | ![Bears vs Foxes game](docs/images/app_game.png) | ![Round result](docs/images/app_result.png) | ![Story page](docs/images/app_story.png) |
+
+**What this project covers:** data cleaning, a custom tokenizer, a Llama-compatible transformer, resumable training on free Kaggle GPUs, ablations, evaluation, GGUF export and quantization, and an Android app that runs the model through llama.cpp.
+
+## Results at a glance
+
+| | |
+|---|---|
+| Training | {{ m("pretrain_summary.tokens", "bn:.2f") }} billion tokens, {{ m("pretrain_summary.epochs", ".1f") }} epochs, {{ m("pretrain_summary.gpu_hours", ".1f") }} session hours on 2× T4 |
+| Test perplexity, story by story | {{ m("eval_100m.test.doc.ppl", ".2f") }} (validation {{ m("eval_100m.val.doc.ppl", ".2f") }}) |
+| Model file in the app | {{ m("quant_files.files.Q8_0.bytes", "mb:.1f") }} MB (Q8_0) |
+| Writing speed on a {{ c("phone_name") }} | {{ m(cool ~ ".profile.configs.3.decode_tok_s.median", ".0f") }} tokens/s cooled, {{ m(warm ~ ".profile.configs.3.decode_tok_s.median", ".0f") }} tokens/s warm |
+| Memory on the phone, model loaded | {{ m(cool ~ ".profile.pss_mb.model_loaded_max", ".0f") }} MB |
+
+## The game: Tug of Words
+
+Two teams share one phone and one unfinished sentence, such as "Mia filled the ____". Each team has a target word and takes turns writing clue sentences. After each clue, the model compares how likely the two words are to come next, and the rope moves.
+
+**The game did not pass its original test, and it mostly works by word association.** In order:
+
+1. **The feasibility gate failed.** Before building the game I set four criteria. One failed, twice: at least {{ m(G ~ ".acceptance.thresholds.min_balanced") }} drafted sentences had to start out balanced between the two words. The first draft had {{ m("phase8b_run1/steering_feasibility.transformer.n_balanced") }} of {{ m("phase8b_run1/steering_feasibility.transformer.n_triples") }}, and a rewritten set had {{ m(G ~ ".transformer.n_balanced") }} of {{ m(G ~ ".transformer.n_triples") }}. The other three passed both times.
+2. **I changed the design after seeing that result.** The game now uses only the {{ m("relative_scoring.n_pool") }} sentences already measured as balanced, and it scores the change from the starting position. On that pool the intended word wins {{ m("relative_scoring.scorers.transformer.relative.win_rate", "pct:.1f") }} of the time. Because the sentences and the scoring were chosen after the fact, this is not evidence that the gate passed.
+3. **A simple baseline does nearly as well.** With filler sentences between the clue and the blank, the model picks the intended word {{ m(G ~ ".transformer.far_win_rate", "pct:.1f") }} of the time. A word co-occurrence baseline that sees the same clues reaches {{ m(G ~ ".supplementary_assoc.on_transformer_balanced.far_win_rate", "pct:.1f") }}.
+4. **The word-order check failed.** This check was fixed before any data existed. The model got {{ m("order_check/order_check.transformer.context_rate", "pct:.1f") }} of contexts right (needed {{ m("order_check/order_check.acceptance.thresholds.min_context_rate", "pct:.0f") }}) and both halves of a pair right in {{ m("order_check/order_check.transformer.item_rate", "pct:.1f") }} of items (needed {{ m("order_check/order_check.acceptance.thresholds.min_item_rate", "pct:.0f") }}). Clues such as "the cake, not the soup" do not work reliably.
+
+The app's "How it works" note tells players the same thing. Decisions are recorded in [ADR-022, ADR-023 and ADR-026](docs/decisions.md).
+
+## The model
+
+| | |
+|---|---|
+| Architecture | Decoder-only transformer, Llama-compatible: RMSNorm, RoPE, SwiGLU, grouped-query attention |
+| Size | {{ m("eval_100m.checkpoint.model.n_layers") }} layers, width {{ m("eval_100m.checkpoint.model.d_model") }}, {{ m("eval_100m.checkpoint.model.n_heads") }} attention heads, {{ m("eval_100m.checkpoint.model.n_kv_heads") }} key-value heads |
+| Vocabulary and context | {{ m("phase2_full_meta.vocab_size", ",") }} tokens, {{ m("eval_100m.checkpoint.model.max_seq_len") }}-token context |
+| Data | TinyStories V2 (GPT-4 generated): {{ m("phase2_full_meta.splits.train.n_docs", ",") }} training stories, {{ m("phase2_full_meta.splits.train.n_tokens", "million:.1f") }}M tokens |
+| Training | FP16 on Kaggle's free 2× T4; one planned resume, no skipped steps |
+
+**Ablations.** Small proxy models (about {{ m("ablations.runs.gqa.params", "million:.1f") }}M parameters, one seed each) found no detectable difference between grouped-query and full multi-head attention, or between tied and untied embeddings. These are single-seed results at a smaller scale, so they support the defaults rather than prove them. See the [ablation report](docs/ablation_report.md).
+
+## Evaluation
+
+| Test set | Perplexity | Bits per byte |
+|---|---|---|
+| EdgeLM-100M | {{ m("eval_100m.test.doc.ppl", ".4f") }} | {{ m("eval_100m.test.doc.bpb", ".4f") }} |
+| EdgeLM pilot ({{ m("scaling.points.0.n_params", "million:.1f") }}M, far fewer training tokens) | {{ m("scaling.points.0.test_ppl", ".4f") }} | {{ m("scaling.points.0.test_bpb", ".4f") }} |
+| TinyStories-33M (published baseline) | not comparable | {{ m("eval_100m.baseline.bpb", ".4f") }} |
+
+- Training decisions used the validation set only, and the finished model was evaluated once on the test set. The same test stories were used again later to measure the quantized files.
+- **The baseline comparison is not clean.** TinyStories-33M may have seen these stories in training, and it uses a different tokenizer, so only bits per byte can be compared.
+- The pilot also trained on far fewer tokens, so the gap mixes model size with training length.
+
+The model writes simple, mostly grammatical stories, and it often loses the plot: characters change, events contradict each other, and some stories repeat or stop early. The [error analysis](docs/error_analysis.md) covers 60 tagged samples.
+
+## Quantization
+
+| Format | Size | Perplexity | Same top token as F16 | Same game winner as the original |
+|---|---|---|---|---|
+{% for q in ["F16", "Q8_0", "Q4_K_M"] %}
+| {{ q }} | {{ m("quant_files.files." ~ q ~ ".bytes", "mb:.1f") }} MB | {{ m(P ~ "." ~ q ~ ".ppl", ".4f") }} | {{ "reference" if q == "F16" else m(P ~ "." ~ q ~ ".same_top_p_pct", ".2f") ~ "%" }} | {{ m("quant_quality.game_P9_AC9." ~ q ~ ".winner_agreement", "pct:.2f") }} |
+{% endfor %}
+
+**Q4_K_M failed the game check.** It had to pick the same winner in at least {{ m("quant_quality.game_P9_AC9.min_agreement", "pct:.0f") }} of cases, so the app ships Q8_0 instead. These perplexities use llama.cpp's method, which joins stories together, so they are higher than the story-by-story figures above and can't be compared with them. Full numbers: [quantization report](experiments/quantization/report.md).
+
+## On the phone
+
+Measured on a {{ c("phone_name") }} ({{ m(A ~ ".getprop.ro.soc.model") }}, Android {{ m(A ~ ".getprop.ro.build.version.release") }}), release build, airplane mode, {{ m(cool ~ ".profile.configs.3.threads") }} threads, {{ m(cool ~ ".profile.configs.3.n_prompt_tokens") }}-token prompt, median of {{ m(cool ~ ".profile.n_runs") }} runs.
+
+| | Cooled | Warm |
+|---|---|---|
+| Battery temperature at the start | {{ m(cool ~ ".profile.conditions.battery_temp_c_start", ".1f") }} °C | {{ m(warm ~ ".profile.conditions.battery_temp_c_start", ".1f") }} °C |
+| Reading the prompt | {{ m(cool ~ ".profile.configs.3.prefill_tok_s.median", ",.0f") }} tokens/s | {{ m(warm ~ ".profile.configs.3.prefill_tok_s.median", ",.0f") }} tokens/s |
+| Writing | {{ m(cool ~ ".profile.configs.3.decode_tok_s.median", ".1f") }} tokens/s | {{ m(warm ~ ".profile.configs.3.decode_tok_s.median", ".1f") }} tokens/s |
+| Clue to rope moving | {{ m(cool ~ ".clue_latency.median_ms", ".1f") }} ms | {{ m(warm ~ ".clue_latency.median_ms", ".1f") }} ms |
+
+A warm phone is clearly slower, so both runs are shown. The phone and desktop builds agree on the game winner in {{ m(A ~ ".scoring_parity.winner_agreement", "pct:.2f") }} of {{ m(A ~ ".scoring_parity.n_clue_contexts", ",") }} cases. Details: [Android guide](docs/android.md).
+
+## Try it
+
+```bash
+git clone --recurse-submodules https://github.com/ShivSunder0006/SLM.git && cd SLM
+pip install torch && pip install -e ".[dev]"
+pytest -m "not gpu and not llamacpp and not slow"
+```
+
+To build the Android app, follow [docs/android.md](docs/android.md). For Python and llama.cpp usage, see the [model card](MODEL_CARD.md).
+
+## Reports
+
+- [Architecture](docs/architecture_spec.md) and [data card](docs/data_card.md)
+- [Training log](docs/training_log.md) and [ablation report](docs/ablation_report.md)
+- [Evaluation report](docs/evaluation_report.md), [error analysis](docs/error_analysis.md) and [scaling report](experiments/scaling/scaling_report.md)
+- [Quantization report](experiments/quantization/report.md) and [Android guide](docs/android.md)
+- [Decision records](docs/decisions.md) and [acceptance criteria](docs/acceptance_criteria.md), including the ones that failed
+
+## Licences and credits
+
+- **Code:** [Apache-2.0](LICENSE).
+- **Data:** [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) by Eldan and Li, CDLA-Sharing-1.0 as stated on its dataset card.
+- **Inference:** [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) and KleidiAI ([notes](third_party/kleidiai/README.md)).
+- **Fonts:** Baloo 2 and Nunito, SIL Open Font License.
+- Much of the code and documentation was written with AI coding assistants. The game's sentences and clues were drafted by an AI model.
