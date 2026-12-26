@@ -1,0 +1,9 @@
+{
+  "identical": true,
+  "compared": {
+    "per_triple": true,
+    "transformer": true,
+    "ngram_on_transformer_balanced": true,
+    "acceptance": true
+  }
+}

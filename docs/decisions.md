@@ -733,3 +733,35 @@ forward passes, which runs on CPU in `edgelm-dev` in minutes `[ESTIMATE]`.
 **Run 2 frame set.** `benchmarks/steering/frames_v2.jsonl`: 150 new triples, `r2_001`–`r2_150`, AI-drafted by Claude. It reuses no run-1 pair, and every target is a single token. Pairs were chosen with continuation counts from a 1% train sample (dev only; no val or test), aiming for frames whose two continuations are near even. Provenance and sha256 are in `frames_v2_meta.json`. All 150 are scored and none is dropped after scoring. P8b-AC1 = the number of balanced triples among the 150, threshold ≥ 60 unchanged; the yield is reported. AC2–AC4 are measured on the balanced triples, with thresholds unchanged. This is the one permitted adjustment. If run 2 fails any AC, Phase 8b fails and Phases 9–11 follow the original plan.
 
 **Supplementary clue-aware baseline (not an AC).** This is `src/edgelm/evaluation/assoc.py`. It adds an evidence term to the 5-gram log-odds: Σ over the distinct non-special context tokens w of log((D(w,a)+1)/(D(a)+2)) − log((D(w,b)+1)/(D(b)+2)), where D counts train stories. It is reported on the transformer's balanced triples, next to the AC4 numbers, and decides nothing. It is reported whether it scores higher or lower than the transformer.
+
+### ADR-022 result: Phase 8b failed (2026-12-26)
+
+Run 2 (code `ad75c0c`, `frames_v2.jsonl` sha `9067ac61…`, 150 triples, CPU 0.39 h, determinism identical; bundle in `benchmarks/results/phase8b_run2/`) failed P8b-AC1: 57 balanced triples, threshold 60. AC2 passed (move 88.9%, win 86.3%), AC3 passed (last clue wins 48.8%) and AC4 passed (far win 81.9% vs n-gram 50.0%, advantage 31.9 points). Run 2 was the one permitted adjustment, so **Phase 8b fails as pre-registered**. The threshold is not moved after the fact.
+
+The supplementary clue-aware baseline (story co-occurrence, not an AC) won 74.9% of the filler contexts on the same triples, against 81.9% for the transformer. Most of the measured steering is word association that the 5-gram baseline could not see.
+
+## ADR-023: Tug of Words after the failed gate: curated frames, relative scoring and a word-order check (2026-12-26, after Phase 8b)
+
+**Status: accepted by the owner as drafted by Claude (2026-12-26).** This is written after seeing the Phase 8b results, so changes 1 and 2 are post hoc and are labelled that way wherever they are reported. ADR-022 and its failed result stand unchanged.
+
+**Context.** Phase 8b failed only on AC1, which counts how many drafted frames start out balanced. The gameplay criteria (AC2–AC4) passed in both runs. But the clue-aware baseline shows that word co-occurrence explains most of the steering: 74.9% vs 81.9% on the filler contexts.
+
+**Decision.**
+
+1. **Curated frame pool (post hoc).** The game plays only frames already measured as balanced (|s0| ≤ ln 4) with `step_8170` in FP32. That gives 87 triples: 30 from run 1 and 57 from run 2, with no duplicate ids. The pool is fixed in `benchmarks/steering/game_pool.jsonl` with its sha256, and is built from the two run JSONs by a script, not by hand. No other frames are added before Phase 10. AC1's question ("do most drafted frames come out balanced?") is answered "no" and is reported. The game no longer depends on it.
+2. **Relative scoring (post hoc).** A round's score is the change from its no-clue score, s − s0, so every round starts at 0. This metric is recomputed from the stored per-context scores in the run-1 and run-2 JSONs (0 GPU-h, no rerun) for the 87-triple pool: move rate, win rate, far-win rate and last-clue rate, beside the transformer and both baselines. It is reported as post hoc. The P9-AC9 quantization check uses the same relative score.
+3. **Word-order check (pre-registered here, before any data exists).** Co-occurrence ignores word order, so contexts built as minimal pairs separate it from the transformer.
+   - **Pairs.** Each item is a frame from the pool plus two clue sentences that use the same words in a different order or with a negation, so that one supports a and the other supports b. For example, "Mia wanted the cake, not the soup." and "Mia wanted the soup, not the cake."
+   - **Set.** 40 items (80 contexts), AI-drafted by Claude in `benchmarks/steering/order_pairs.jsonl` and hashed before any scoring. Pair words must not leak into the target words (the existing `leaks` rule). Both sentences of an item must tokenize to the same multiset of tokens, which a test checks.
+   - **Baseline by construction.** The co-occurrence term and the 5-gram score both sentences of an item the same, so the clue-aware baseline wins exactly one context per item (50%), or neither on a tie.
+   - **P8c-AC1.** The transformer's relative score picks the intended word in at least 70% of the 80 contexts: at least 20 points over the 50% baseline.
+   - **P8c-AC2.** In at least 50% of the 40 items, the transformer gets both contexts right.
+   - **One run, no adjustment.** Run on Kaggle CPU with the same notebook pattern (about 0.4 h [ESTIMATE]).
+   - **If it passes:** the README may claim that the model reads word order and negation, not only word association.
+   - **If it fails:** the game still ships (changes 1–2), and the README states plainly that the steering is mostly word association (74.9% vs 81.9%).
+
+**Consequences.**
+- **Phase 9:** P9-AC9 applies to the 87-triple pool with relative scoring.
+- **Phase 10:** the game screen plays only frames from `game_pool.jsonl`.
+- **Phase 11:** the README reports, in this order, the 8b gate failure, the post-hoc fixes and the P8c result, and never presents the game as having passed 8b.
+- **Cost:** 0 GPU-h; one CPU session [ESTIMATE].
