@@ -4,7 +4,7 @@ The Android app runs EdgeLM-100M entirely on the phone. It has two modes: **Tug 
 
 This page covers how to build the app, run it and reproduce the Phase 10 measurements. Every figure below comes from [`benchmarks/results/android_SM-S721B.json`](../benchmarks/results/android_SM-S721B.json).
 
-> **Status (2026-12-26).** The measurements below were taken on the first, tabbed interface. ADR-027 replaces it with a storybook interface (a home screen, Bears vs Foxes, bundled fonts). The ADR plans a final profile (P10-AC6, AC10) once that interface is finished, so the speed, memory and APK-size figures here will be measured again. Nobody has yet followed these build steps from a clean clone; the roadmap's Phase 11 check is still open.
+> **Status (2026-12-26).** The app has the ADR-027 storybook interface (a home screen, Bears vs Foxes, a story page). Speed, memory, size and latency were measured again on it. The results on the earlier tabbed interface are kept below for comparison.
 
 ## What is in the app
 
@@ -39,6 +39,10 @@ Native code always builds in Release, in every variant: a debug ggml build is fa
 
 ## Build and install
 
+**Keep the repo path short: about 20 characters at most** (`C:\Slm` is fine). Windows limits paths to 260 characters by default, and KleidiAI's long kernel file names give the native build object files up to 236 characters below the repo root, whether KleidiAI is vendored or downloaded. In a deep folder, ninja stops with "Filename longer than 260 characters".
+
+In a fresh clone, get the submodule first (`git submodule update --init`), and pass the Q8_0 file to the staging script with `-Model`, because `build/` is not in git.
+
 From the repo root, on Windows, with the submodule checked out at the pinned commit:
 
 ```powershell
@@ -57,7 +61,7 @@ The release variant is signed with the debug key, so it installs over a debug bu
 
 ## Tests
 
-**JVM unit tests** (`app/src/test`, 12 tests, P10-AC9): the leak rule on the Phase 8b cases, clue checks, the clue-then-frame context, turn order and the 3-turn limit, the winner and draw rules, pool parsing, a full game with a rejected clue, and the story controller (stream, Stop, error). Run them with `.\gradlew testDebugUnitTest`.
+**JVM unit tests** (`app/src/test`, 25 tests, P10-AC9): the leak rule on the Phase 8b cases, clue checks, the clue-then-frame context, turn order and the 3-turn limit, the winner and draw rules, pool parsing, a full game with a rejected clue, and the story controller (stream, Stop, error). Run them with `.\gradlew testDebugUnitTest`.
 
 **Instrumented tests** (`app/src/androidTest`) run on the phone. Run them with `am instrument`, not `connectedAndroidTest`: the Gradle task uninstalls the app when it finishes, which deletes the result files the tests write. Add `-Pedgelm.testBuildType=release` to run them on the release variant, as the profiling protocol requires.
 
@@ -79,7 +83,47 @@ adb pull /sdcard/Android/data/dev.edgelm.story/files/<result>.json
 
 From Git Bash, set `MSYS_NO_PATHCONV=1` so that phone paths such as `/sdcard/...` reach adb unchanged. Host paths then need the `C:/...` form.
 
-## Results on a Samsung Galaxy S24 FE
+## Results on the storybook interface
+
+Same phone as the tabbed results below (SM-S721B), release build of commit `8646d6b`, airplane mode, screen on, following [`profile_protocol.md`](../benchmarks/android/profile_protocol.md). The figures are in the JSON's `storybook_ui` section. The same APK was run twice:
+- **Warm run:** the first run, started with the battery at 37.0 °C.
+- **Cooled run:** a repeat, started at 33.5 °C. It was added because the warm run was slower than the tabbed profile, which started at 32.6 °C. Reporting both was decided before the repeat.
+
+Both runs are valid under the protocol: Android's thermal status was 0 at start and end.
+
+**Speed (P10-AC6).** Medians of 5 runs in tokens/s, with the IQR in brackets.
+
+| Threads | Prompt | Cooled: prefill | Cooled: decode | Warm: prefill | Warm: decode |
+|---|---|---|---|---|---|
+| 2 | 12 tokens | 1,411.4 (79.2) | 239.8 (8.6) | 1,380.7 (75.1) | 232.6 (6.5) |
+| 2 | 128 tokens | 818.4 (4.3) | 191.4 (1.6) | 779.7 (4.0) | 185.7 (0.7) |
+| 4 | 12 tokens | 1,838.2 (38.0) | 249.9 (11.8) | 1,677.6 (7.5) | 230.3 (0.2) |
+| 4 | 128 tokens | 1,235.9 (9.3) | 213.0 (3.1) | 915.8 (7.5) | 142.6 (2.8) |
+
+- **Cooled, story speed matches the tabbed interface.** Every median is within 3% of the tabbed profile or above it.
+- **A warm phone can be much slower.** With 4 threads and the long prompt, the warm run's decode speed fell from 197 to 145 tok/s after the first of the 5 runs and stayed there. The repeat on the same APK points to heat as the cause, but CPU clock speeds were not recorded. Thermal status 0 therefore does not rule out a slowdown.
+- **Memory:** PSS with the model loaded was 247.9 MB cooled and 249.1 MB warm.
+- **Sizes:** the release APK is 140,836,840 bytes, of which the model is 107,335,904.
+
+**Clue-to-bar latency (P10-AC10, reported, not thresholded).** Time from submitting a clue to the bar's first movement, less one display frame. All runs used the same 20 clues and gave identical scores.
+
+| Run | Battery at start | Median | IQR | Range | Median model time |
+|---|---|---|---|---|---|
+| Storybook, cooled | 34.8 °C | 31.2 ms | 25.4–43.4 ms | 16.5–52.1 ms | 27.5 ms |
+| Storybook, warm | 37.0 °C | 44.1 ms | 40.9–56.8 ms | 33.2–76.8 ms | 39.6 ms |
+| Tabbed | 32.7 °C | 24.9 ms | 17.3–30.4 ms | 10.2–49.5 ms | 22.7 ms |
+
+The cooled run is still slower than the tabbed one. Most of the gap is model time; the app's own share rose by about 2 ms. This test started at 34.8 °C, straight after the speed test, against 32.7 °C for the tabbed run, so heat may explain the rest. That was not tested.
+
+**Other checks**
+- **Robustness (AC4, AC5, AC11):** 20 generations, Stop, non-ASCII prompts and 10 complete games passed in both runs, with no crashes. The activity is now recreated on rotation; rounds and stories survived it on the debug builds of the same screens.
+- **Clean checkout (AC1):** a fresh clone of `8646d6b` built the arm64-v8a release APK once the model was staged, and its 25 unit tests passed.
+- **Still offline (AC2, AC13):** neither the debug nor the release manifest has `INTERNET`.
+- **Animations removed (AC14):** the home and story screens and the start of a game were checked on the release build; complete games were checked on debug builds.
+- **Readability (AC15):** a unit test covers the 4.5:1 contrast of the theme's colour pairs. At the largest font size every screen is usable, though the game's referee text needs scrolling.
+- **Not repeated:** scoring parity (AC8) and the recorded airplane-mode first run (AC3) were done on the tabbed interface only.
+
+## Earlier results: the tabbed interface
 
 Device: SM-S721B, SoC s5e9945 (Exynos 2400), Android 17, arm64-v8a. Release build throughout. Airplane mode and screen on for the latency, profiling and offline runs. The latency and profiling runs recorded thermal status 0 (no throttling) at start and end; the other runs did not record it.
 
@@ -117,6 +161,6 @@ The in-app "How it works" note says this, and the README must say it too (ADR-02
 
 ## Known gaps
 
-- AC6 and AC10 need re-measuring on the ADR-027 interface, along with checks of the new criteria P10-AC13 to AC15.
-- The clean-clone build check has not been run.
+- The clean-clone build was checked at `8646d6b`, before KleidiAI was vendored. It has not been repeated on the vendored build.
+- The cause of the remaining clue-latency difference between the two interfaces is not settled.
 - **Warning for whoever builds next:** do not build in a git worktree whose `third_party/llama.cpp` is a junction to the main checkout. `git worktree remove --force` follows the junction and deletes the submodule's files. If that happens, `git submodule update --init --force third_party/llama.cpp` restores them from local objects.

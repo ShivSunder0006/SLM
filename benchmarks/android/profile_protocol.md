@@ -2,7 +2,7 @@
 
 This protocol covers the on-device measurements for **P10-AC6** (prefill and decode speed, memory, sizes) and **P10-AC10** (clue-to-bar latency). It turns the roadmap's Phase 10, step 9 into the exact procedure the tests in `android/app/src/androidTest` follow. Where the tests differ from the roadmap's wording, the difference is listed under "Deviations from the roadmap".
 
-The first run under this protocol was on SM-S721B, on 2026-12-26, with the tabbed interface. ADR-027 plans a second run once the storybook interface is finished. Results go into `benchmarks/results/android_<device>.json` (sections `profile` and `clue_latency`).
+The first run under this protocol was on SM-S721B, on 2026-12-26, with the tabbed interface. The storybook interface (ADR-027) was profiled the same day: a warm run and a cooled repeat, in the `storybook_ui` section. The tabbed results are in `benchmarks/results/android_<device>.json` (sections `profile` and `clue_latency`).
 
 ## 1. Before a run
 

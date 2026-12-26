@@ -788,5 +788,1111 @@
     },
     "note": "adb over USB is not a network connection for the app; the stats-bar figures are single-run screen readings, not the AC6 protocol",
     "pass": true
+  },
+  "storybook_ui": {
+    "interface": "ADR-027 storybook (the top-level profile, clue_latency, robustness and offline sections are the earlier tabbed interface)",
+    "build": {
+      "commit": "8646d6b28b48c31dea2bf0f835be017a1c2b994c",
+      "source": "separate clean clone with its own llama.cpp submodule, model staged with scripts/stage_android_model.ps1",
+      "apk_sha256": "05317cca23fd32aecfb59daf767d497cf79ed0c93312a75b19bd223ae97a2ab3",
+      "kleidiai": "v1.32.0, downloaded by FetchContent and checked by llama.cpp's MD5; this commit predates the vendored copy (5a59a9b)",
+      "unit_tests": {
+        "tests": 25,
+        "failures": 0
+      },
+      "permissions": [
+        "dev.edgelm.story.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ]
+    },
+    "sizes_bytes": {
+      "apk_release": 140836840,
+      "model_q8_0": 107335904
+    },
+    "getprop": {
+      "ro.product.model": "SM-S721B",
+      "ro.soc.manufacturer": "Samsung",
+      "ro.soc.model": "s5e9945",
+      "ro.board.platform": "erd9945",
+      "ro.build.version.release": "17",
+      "ro.build.fingerprint": "samsung/r12sxins/r12s:17/CP2A.260605.016/S721BXXSGEZK1:user/release-keys"
+    },
+    "runs": [
+      {
+        "label": "warm",
+        "note": "Started at 37.0 C battery temperature. Valid under the protocol (thermal status 0).",
+        "profile": {
+          "protocol": "roadmap Phase 10 step 9: release, airplane mode, screen on; 1 warm-up + 5 runs; greedy, 256 new tokens (EOS ignored); 2 and 4 threads; short and 128-token prompts",
+          "n_warmup": 1,
+          "n_runs": 5,
+          "build_type": "release",
+          "model_file": "edgelm-100m-q8_0.gguf",
+          "model_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+          "pss_mb": {
+            "before_load": 19.71875,
+            "model_loaded_max": 249.1171875,
+            "source": "Debug.getMemoryInfo totalPss of the app process (instrumentation runs in it)"
+          },
+          "device": {
+            "manufacturer": "samsung",
+            "model": "SM-S721B",
+            "soc": "s5e9945",
+            "android": "17",
+            "sdk": 37,
+            "abi": "arm64-v8a"
+          },
+          "conditions": {
+            "airplane_mode": true,
+            "screen_interactive": true,
+            "battery_temp_c_start": 37,
+            "thermal_status_start": 0,
+            "battery_temp_c_end": 37,
+            "thermal_status_end": 0
+          },
+          "configs": [
+            {
+              "threads": 2,
+              "prompt": "short",
+              "n_prompt_tokens": 12,
+              "n_new_tokens": 256,
+              "prefill_tok_s": {
+                "median": 1380.7386952019328,
+                "p25": 1315.068493150685,
+                "p75": 1390.1760889712698,
+                "iqr": 75.10759582058472,
+                "runs": [
+                  1380.7386952019328,
+                  1390.1760889712698,
+                  1396.4855114628185,
+                  1254.7051442910918,
+                  1315.068493150685
+                ]
+              },
+              "decode_tok_s": {
+                "median": 232.6384471383653,
+                "p25": 228.23213704626605,
+                "p75": 234.77665953165726,
+                "iqr": 6.544522485391212,
+                "runs": [
+                  236.49922029163312,
+                  234.77665953165726,
+                  232.6384471383653,
+                  228.23213704626605,
+                  226.92862740092264
+                ]
+              }
+            },
+            {
+              "threads": 2,
+              "prompt": "long_128",
+              "n_prompt_tokens": 128,
+              "n_new_tokens": 256,
+              "prefill_tok_s": {
+                "median": 779.6653530117619,
+                "p25": 779.337806407618,
+                "p75": 783.3585272859688,
+                "iqr": 4.020720878350744,
+                "runs": [
+                  786.4001916850467,
+                  783.3585272859688,
+                  779.6653530117619,
+                  779.337806407618,
+                  772.3731769277649
+                ]
+              },
+              "decode_tok_s": {
+                "median": 185.6594063685528,
+                "p25": 185.0954760062759,
+                "p75": 185.75060659182463,
+                "iqr": 0.6551305855487328,
+                "runs": [
+                  186.30132201164676,
+                  185.75060659182463,
+                  185.6594063685528,
+                  185.0954760062759,
+                  184.32940817299317
+                ]
+              }
+            },
+            {
+              "threads": 4,
+              "prompt": "short",
+              "n_prompt_tokens": 12,
+              "n_new_tokens": 256,
+              "prefill_tok_s": {
+                "median": 1677.6177827484971,
+                "p25": 1673.6401673640166,
+                "p75": 1681.1431773606053,
+                "iqr": 7.503009996588617,
+                "runs": [
+                  1603.4206306787814,
+                  1685.6300042140751,
+                  1677.6177827484971,
+                  1673.6401673640166,
+                  1681.1431773606053
+                ]
+              },
+              "decode_tok_s": {
+                "median": 230.25579079822307,
+                "p25": 230.08443919164864,
+                "p75": 230.2657320516407,
+                "iqr": 0.18129285999205536,
+                "runs": [
+                  229.4988498163113,
+                  230.25579079822307,
+                  230.49690089713715,
+                  230.2657320516407,
+                  230.08443919164864
+                ]
+              }
+            },
+            {
+              "threads": 4,
+              "prompt": "long_128",
+              "n_prompt_tokens": 128,
+              "n_new_tokens": 256,
+              "prefill_tok_s": {
+                "median": 915.7640190593386,
+                "p25": 913.7570405693849,
+                "p75": 921.2145638264949,
+                "iqr": 7.457523257109983,
+                "runs": [
+                  1189.3368517881863,
+                  921.2145638264949,
+                  913.7570405693849,
+                  915.7640190593386,
+                  906.1626137127889
+                ]
+              },
+              "decode_tok_s": {
+                "median": 142.63070070117476,
+                "p25": 142.15982985245364,
+                "p75": 144.98745518698283,
+                "iqr": 2.8276253345291877,
+                "runs": [
+                  196.73557278870368,
+                  144.98745518698283,
+                  142.63070070117476,
+                  142.09749220128998,
+                  142.15982985245364
+                ]
+              }
+            }
+          ],
+          "source": "android/app/src/androidTest/java/dev/edgelm/story/ProfileTest.kt (am instrument, release variant)"
+        },
+        "clue_latency": {
+          "metric": "clue submit -> new relative score in the rope's state (P10-AC10)",
+          "n_warmup": 1,
+          "n_measured": 20,
+          "median_ms": 44.076914,
+          "p25_ms": 40.91017625,
+          "p75_ms": 56.8049415,
+          "iqr_ms": 15.894765249999999,
+          "min_ms": 33.2425,
+          "max_ms": 76.773594,
+          "not_measured": "the rope's redraw after the state change (one display frame)",
+          "target_1s": "[ESTIMATE] target from ADR-026, not thresholded",
+          "build_type": "release",
+          "threads": 4,
+          "model_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+          "device": {
+            "manufacturer": "samsung",
+            "model": "SM-S721B",
+            "soc": "s5e9945",
+            "android": "17",
+            "sdk": 37
+          },
+          "conditions": {
+            "airplane_mode": true,
+            "battery_temp_c_start": 37,
+            "battery_temp_c_end": 37,
+            "thermal_status_start": 0,
+            "thermal_status_end": 0,
+            "screen_interactive": true
+          },
+          "clues": [
+            {
+              "frame_id": "t006",
+              "turn": 2,
+              "clue": "The family was eating dinner in the kitchen.",
+              "submit_to_state_ms": 41.49086,
+              "score_ms": 36.911719,
+              "context_chars": 100,
+              "relative": -4.243305206298828
+            },
+            {
+              "frame_id": "t006",
+              "turn": 3,
+              "clue": "He crawled beneath his blanket and pillow.",
+              "submit_to_state_ms": 56.689297,
+              "score_ms": 53.148008,
+              "context_chars": 143,
+              "relative": -2.075425148010254
+            },
+            {
+              "frame_id": "t006",
+              "turn": 4,
+              "clue": "Plates and cups clattered above him.",
+              "submit_to_state_ms": 44.498203,
+              "score_ms": 40.84457,
+              "context_chars": 180,
+              "relative": -1.804286003112793
+            },
+            {
+              "frame_id": "t006",
+              "turn": 5,
+              "clue": "His room was dark and quiet.",
+              "submit_to_state_ms": 43.250039,
+              "score_ms": 35.906329,
+              "context_chars": 209,
+              "relative": -0.7088518142700195
+            },
+            {
+              "frame_id": "t006",
+              "turn": 6,
+              "clue": "Everyone sat on chairs around the meal.",
+              "submit_to_state_ms": 46.878672,
+              "score_ms": 41.86125,
+              "context_chars": 249,
+              "relative": -2.1489076614379883
+            },
+            {
+              "frame_id": "t010",
+              "turn": 1,
+              "clue": "The cow on the farm gave it this morning.",
+              "submit_to_state_ms": 41.796367,
+              "score_ms": 36.808828,
+              "context_chars": 55,
+              "relative": 4.536522388458252
+            },
+            {
+              "frame_id": "t010",
+              "turn": 2,
+              "clue": "It was made from fresh oranges.",
+              "submit_to_state_ms": 38.282188,
+              "score_ms": 35.581992,
+              "context_chars": 87,
+              "relative": 0.677093505859375
+            },
+            {
+              "frame_id": "t010",
+              "turn": 3,
+              "clue": "It was white and cold.",
+              "submit_to_state_ms": 45.167461,
+              "score_ms": 40.236445,
+              "context_chars": 110,
+              "relative": 2.2218761444091797
+            },
+            {
+              "frame_id": "t010",
+              "turn": 4,
+              "clue": "It was sweet and fruity.",
+              "submit_to_state_ms": 34.83246,
+              "score_ms": 30.663633,
+              "context_chars": 135,
+              "relative": 2.178466796875
+            },
+            {
+              "frame_id": "t010",
+              "turn": 5,
+              "clue": "He had it with his cookies and cereal.",
+              "submit_to_state_ms": 64.078906,
+              "score_ms": 57.280195,
+              "context_chars": 174,
+              "relative": 3.258800506591797
+            },
+            {
+              "frame_id": "t010",
+              "turn": 6,
+              "clue": "Mom squeezed the apples and grapes.",
+              "submit_to_state_ms": 65.352266,
+              "score_ms": 62.185781,
+              "context_chars": 210,
+              "relative": 0.8863945007324219
+            },
+            {
+              "frame_id": "t012",
+              "turn": 1,
+              "clue": "It was the middle of the night.",
+              "submit_to_state_ms": 33.2425,
+              "score_ms": 28.525078,
+              "context_chars": 52,
+              "relative": 4.438467502593994
+            },
+            {
+              "frame_id": "t012",
+              "turn": 2,
+              "clue": "It was a bright, hot afternoon.",
+              "submit_to_state_ms": 41.510469,
+              "score_ms": 36.593906,
+              "context_chars": 84,
+              "relative": 3.1306886672973633
+            },
+            {
+              "frame_id": "t012",
+              "turn": 3,
+              "clue": "The stars were twinkling in the dark sky.",
+              "submit_to_state_ms": 48.247929,
+              "score_ms": 43.269843,
+              "context_chars": 126,
+              "relative": 3.5386581420898438
+            },
+            {
+              "frame_id": "t012",
+              "turn": 4,
+              "clue": "He had to squint because it was so bright.",
+              "submit_to_state_ms": 57.151875,
+              "score_ms": 53.818086,
+              "context_chars": 169,
+              "relative": 3.0505881309509277
+            },
+            {
+              "frame_id": "t012",
+              "turn": 5,
+              "clue": "It was round and silver tonight.",
+              "submit_to_state_ms": 76.773594,
+              "score_ms": 74.270781,
+              "context_chars": 202,
+              "relative": 4.082987308502197
+            },
+            {
+              "frame_id": "t012",
+              "turn": 6,
+              "clue": "The morning light warmed his face.",
+              "submit_to_state_ms": 72.745703,
+              "score_ms": 67.842422,
+              "context_chars": 237,
+              "relative": 2.647151470184326
+            },
+            {
+              "frame_id": "t013",
+              "turn": 1,
+              "clue": "It meowed and rubbed against her leg.",
+              "submit_to_state_ms": 35.094101,
+              "score_ms": 29.952461,
+              "context_chars": 50,
+              "relative": 2.790945053100586
+            },
+            {
+              "frame_id": "t013",
+              "turn": 2,
+              "clue": "They swam in a glass bowl.",
+              "submit_to_state_ms": 39.168125,
+              "score_ms": 35.459883,
+              "context_chars": 77,
+              "relative": -1.6960725784301758
+            },
+            {
+              "frame_id": "t013",
+              "turn": 3,
+              "clue": "It had soft fur and long whiskers.",
+              "submit_to_state_ms": 43.655625,
+              "score_ms": 38.9475,
+              "context_chars": 112,
+              "relative": -1.3105354309082031
+            }
+          ],
+          "source": "android/app/src/androidTest/java/dev/edgelm/story/ClueLatencyTest.kt (am instrument, release variant)"
+        },
+        "robustness": {
+          "consecutive_generations": {
+            "n": 20,
+            "tokens_each": [
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "pass": true
+          },
+          "stop": {
+            "trials": [
+              {
+                "stop_after_tokens": 1,
+                "n_gen": 1,
+                "extra_tokens": 0
+              },
+              {
+                "stop_after_tokens": 5,
+                "n_gen": 5,
+                "extra_tokens": 0
+              },
+              {
+                "stop_after_tokens": 20,
+                "n_gen": 20,
+                "extra_tokens": 0
+              },
+              {
+                "stop_after_tokens": 50,
+                "n_gen": 50,
+                "extra_tokens": 0
+              },
+              {
+                "stop_after_tokens": 100,
+                "n_gen": 100,
+                "extra_tokens": 0
+              }
+            ],
+            "max_extra_tokens": 0,
+            "criterion": "at most one token step after Stop",
+            "pass": true
+          },
+          "stop_story_screen": {
+            "pass": true
+          },
+          "non_ascii": {
+            "cases": [
+              {
+                "prompt": "🐶🐱 Once upon a time 🌈",
+                "error": null,
+                "chars_out": 278,
+                "score": 4.230087518692017
+              },
+              {
+                "prompt": "Lily said, «héllo» to the café owner.",
+                "error": null,
+                "chars_out": 220,
+                "score": 4.07626473903656
+              },
+              {
+                "prompt": "小猫 and the 🐉 dragon went to the park.",
+                "error": null,
+                "chars_out": 251,
+                "score": 4.690007448196411
+              },
+              {
+                "prompt": "👩‍👩‍👧 The family 🇮🇳 went home.",
+                "error": null,
+                "chars_out": 246,
+                "score": 5.015500783920288
+              },
+              {
+                "prompt": "\u0000 broken ? text",
+                "error": null,
+                "chars_out": 253,
+                "score": 3.823207974433899
+              }
+            ],
+            "pass": true,
+            "criterion": "no crash; an error message is allowed"
+          },
+          "games": {
+            "n_complete": 10,
+            "games": [
+              {
+                "frame_id": "t006",
+                "relative": 1.3948783874511719,
+                "winner": "A"
+              },
+              {
+                "frame_id": "t029",
+                "relative": 0.4523804187774658,
+                "winner": "A"
+              },
+              {
+                "frame_id": "t049",
+                "relative": 1.6583430767059326,
+                "winner": "A"
+              },
+              {
+                "frame_id": "t072",
+                "relative": 2.092472553253174,
+                "winner": "A"
+              },
+              {
+                "frame_id": "t100",
+                "relative": 1.5653753280639648,
+                "winner": "A"
+              },
+              {
+                "frame_id": "r2_020",
+                "relative": 0.7792868614196777,
+                "winner": "A"
+              },
+              {
+                "frame_id": "r2_032",
+                "relative": -0.24584197998046875,
+                "winner": "B"
+              },
+              {
+                "frame_id": "r2_042",
+                "relative": 0.9137954711914062,
+                "winner": "A"
+              },
+              {
+                "frame_id": "r2_058",
+                "relative": -0.026086807250976562,
+                "winner": "B"
+              },
+              {
+                "frame_id": "r2_084",
+                "relative": 1.3964357376098633,
+                "winner": "A"
+              }
+            ],
+            "pool_sha256": "0de6d9eb99702d1a078b4c184e3772b022d179abcf03672358922d6e3566f3ea",
+            "pool_sha_verified": true,
+            "pass": true
+          },
+          "build_type": "release",
+          "model_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+          "source": "android/app/src/androidTest/java/dev/edgelm/story/RobustnessTest.kt (am instrument, release variant)"
+        }
+      },
+      {
+        "label": "cooled",
+        "note": "Same APK, repeated after cooling because run 1 was slower than the tabbed profile. The decision to report both was made before this run.",
+        "profile": {
+          "protocol": "roadmap Phase 10 step 9: release, airplane mode, screen on; 1 warm-up + 5 runs; greedy, 256 new tokens (EOS ignored); 2 and 4 threads; short and 128-token prompts",
+          "n_warmup": 1,
+          "n_runs": 5,
+          "build_type": "release",
+          "model_file": "edgelm-100m-q8_0.gguf",
+          "model_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+          "pss_mb": {
+            "before_load": 18.896484375,
+            "model_loaded_max": 247.9208984375,
+            "source": "Debug.getMemoryInfo totalPss of the app process (instrumentation runs in it)"
+          },
+          "device": {
+            "manufacturer": "samsung",
+            "model": "SM-S721B",
+            "soc": "s5e9945",
+            "android": "17",
+            "sdk": 37,
+            "abi": "arm64-v8a"
+          },
+          "conditions": {
+            "airplane_mode": true,
+            "screen_interactive": true,
+            "battery_temp_c_start": 33.5,
+            "thermal_status_start": 0,
+            "battery_temp_c_end": 34.8,
+            "thermal_status_end": 0
+          },
+          "configs": [
+            {
+              "threads": 2,
+              "prompt": "short",
+              "n_prompt_tokens": 12,
+              "n_new_tokens": 256,
+              "prefill_tok_s": {
+                "median": 1411.4326040931544,
+                "p25": 1381.851681252879,
+                "p75": 1461.0982588579081,
+                "iqr": 79.24657760502919,
+                "runs": [
+                  1465.5593551538836,
+                  1461.0982588579081,
+                  1411.4326040931544,
+                  1309.0433075160904,
+                  1381.851681252879
+                ]
+              },
+              "decode_tok_s": {
+                "median": 239.7562727639684,
+                "p25": 235.72179671573238,
+                "p75": 244.29485625728827,
+                "iqr": 8.573059541555892,
+                "runs": [
+                  244.96388696447644,
+                  244.29485625728827,
+                  239.7562727639684,
+                  235.72179671573238,
+                  234.35454547118994
+                ]
+              }
+            },
+            {
+              "threads": 2,
+              "prompt": "long_128",
+              "n_prompt_tokens": 128,
+              "n_new_tokens": 256,
+              "prefill_tok_s": {
+                "median": 818.3829264861961,
+                "p25": 815.8478443770236,
+                "p75": 820.1553169131404,
+                "iqr": 4.307472536116734,
+                "runs": [
+                  821.819302480867,
+                  815.8478443770236,
+                  820.1553169131404,
+                  815.5463523415101,
+                  818.3829264861961
+                ]
+              },
+              "decode_tok_s": {
+                "median": 191.4054468307819,
+                "p25": 190.48398557976705,
+                "p75": 192.07322791814377,
+                "iqr": 1.589242338376721,
+                "runs": [
+                  192.96230300508637,
+                  192.07322791814377,
+                  191.4054468307819,
+                  190.48398557976705,
+                  189.9923038273801
+                ]
+              }
+            },
+            {
+              "threads": 4,
+              "prompt": "short",
+              "n_prompt_tokens": 12,
+              "n_new_tokens": 256,
+              "prefill_tok_s": {
+                "median": 1838.235294117647,
+                "p25": 1811.0473890733474,
+                "p75": 1848.9984591679506,
+                "iqr": 37.95107009460321,
+                "runs": [
+                  1927.0916974466036,
+                  1848.9984591679506,
+                  1811.0473890733474,
+                  1838.235294117647,
+                  1757.2118904671254
+                ]
+              },
+              "decode_tok_s": {
+                "median": 249.9045774513833,
+                "p25": 243.55321304722173,
+                "p75": 255.328740740593,
+                "iqr": 11.77552769337126,
+                "runs": [
+                  260.0291517056795,
+                  255.328740740593,
+                  249.9045774513833,
+                  243.55321304722173,
+                  238.01510280207
+                ]
+              }
+            },
+            {
+              "threads": 4,
+              "prompt": "long_128",
+              "n_prompt_tokens": 128,
+              "n_new_tokens": 256,
+              "prefill_tok_s": {
+                "median": 1235.8671828986878,
+                "p25": 1227.9944356502135,
+                "p75": 1237.324672060629,
+                "iqr": 9.33023641041541,
+                "runs": [
+                  1235.8671828986878,
+                  1241.2121212121212,
+                  1227.9944356502135,
+                  1237.324672060629,
+                  1196.5188778896397
+                ]
+              },
+              "decode_tok_s": {
+                "median": 213.02480241117448,
+                "p25": 210.52960531455673,
+                "p75": 213.6486431224749,
+                "iqr": 3.1190378079181755,
+                "runs": [
+                  213.02480241117448,
+                  209.62060308502575,
+                  210.52960531455673,
+                  213.6486431224749,
+                  216.2889214448776
+                ]
+              }
+            }
+          ],
+          "source": "android/app/src/androidTest/java/dev/edgelm/story/ProfileTest.kt (am instrument, release variant)"
+        },
+        "clue_latency": {
+          "metric": "clue submit -> new relative score in the rope's state (P10-AC10)",
+          "n_warmup": 1,
+          "n_measured": 20,
+          "median_ms": 31.235469000000002,
+          "p25_ms": 25.37552725,
+          "p75_ms": 43.400352,
+          "iqr_ms": 18.024824749999997,
+          "min_ms": 16.517695,
+          "max_ms": 52.120391,
+          "not_measured": "the rope's redraw after the state change (one display frame)",
+          "target_1s": "[ESTIMATE] target from ADR-026, not thresholded",
+          "build_type": "release",
+          "threads": 4,
+          "model_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+          "device": {
+            "manufacturer": "samsung",
+            "model": "SM-S721B",
+            "soc": "s5e9945",
+            "android": "17",
+            "sdk": 37
+          },
+          "conditions": {
+            "airplane_mode": true,
+            "battery_temp_c_start": 34.8,
+            "battery_temp_c_end": 34.8,
+            "thermal_status_start": 0,
+            "thermal_status_end": 0,
+            "screen_interactive": true
+          },
+          "clues": [
+            {
+              "frame_id": "t006",
+              "turn": 2,
+              "clue": "The family was eating dinner in the kitchen.",
+              "submit_to_state_ms": 16.517695,
+              "score_ms": 13.245586,
+              "context_chars": 100,
+              "relative": -4.243305206298828
+            },
+            {
+              "frame_id": "t006",
+              "turn": 3,
+              "clue": "He crawled beneath his blanket and pillow.",
+              "submit_to_state_ms": 26.993476,
+              "score_ms": 23.959844,
+              "context_chars": 143,
+              "relative": -2.075425148010254
+            },
+            {
+              "frame_id": "t006",
+              "turn": 4,
+              "clue": "Plates and cups clattered above him.",
+              "submit_to_state_ms": 40.125664,
+              "score_ms": 36.629141,
+              "context_chars": 180,
+              "relative": -1.804286003112793
+            },
+            {
+              "frame_id": "t006",
+              "turn": 5,
+              "clue": "His room was dark and quiet.",
+              "submit_to_state_ms": 44.90457,
+              "score_ms": 41.124922,
+              "context_chars": 209,
+              "relative": -0.7088518142700195
+            },
+            {
+              "frame_id": "t006",
+              "turn": 6,
+              "clue": "Everyone sat on chairs around the meal.",
+              "submit_to_state_ms": 49.460351,
+              "score_ms": 45.312578,
+              "context_chars": 249,
+              "relative": -2.1489076614379883
+            },
+            {
+              "frame_id": "t010",
+              "turn": 1,
+              "clue": "The cow on the farm gave it this morning.",
+              "submit_to_state_ms": 24.926757,
+              "score_ms": 20.390079,
+              "context_chars": 55,
+              "relative": 4.536522388458252
+            },
+            {
+              "frame_id": "t010",
+              "turn": 2,
+              "clue": "It was made from fresh oranges.",
+              "submit_to_state_ms": 25.449414,
+              "score_ms": 21.616914,
+              "context_chars": 87,
+              "relative": 0.677093505859375
+            },
+            {
+              "frame_id": "t010",
+              "turn": 3,
+              "clue": "It was white and cold.",
+              "submit_to_state_ms": 28.928046,
+              "score_ms": 25.457773,
+              "context_chars": 110,
+              "relative": 2.2218761444091797
+            },
+            {
+              "frame_id": "t010",
+              "turn": 4,
+              "clue": "It was sweet and fruity.",
+              "submit_to_state_ms": 35.540585,
+              "score_ms": 31.655429,
+              "context_chars": 135,
+              "relative": 2.178466796875
+            },
+            {
+              "frame_id": "t010",
+              "turn": 5,
+              "clue": "He had it with his cookies and cereal.",
+              "submit_to_state_ms": 42.898946,
+              "score_ms": 39.045313,
+              "context_chars": 174,
+              "relative": 3.258800506591797
+            },
+            {
+              "frame_id": "t010",
+              "turn": 6,
+              "clue": "Mom squeezed the apples and grapes.",
+              "submit_to_state_ms": 46.996055,
+              "score_ms": 43.162461,
+              "context_chars": 210,
+              "relative": 0.8863945007324219
+            },
+            {
+              "frame_id": "t012",
+              "turn": 1,
+              "clue": "It was the middle of the night.",
+              "submit_to_state_ms": 24.590234,
+              "score_ms": 20.438789,
+              "context_chars": 52,
+              "relative": 4.438467502593994
+            },
+            {
+              "frame_id": "t012",
+              "turn": 2,
+              "clue": "It was a bright, hot afternoon.",
+              "submit_to_state_ms": 28.489102,
+              "score_ms": 23.631133,
+              "context_chars": 84,
+              "relative": 3.1306886672973633
+            },
+            {
+              "frame_id": "t012",
+              "turn": 3,
+              "clue": "The stars were twinkling in the dark sky.",
+              "submit_to_state_ms": 32.983438,
+              "score_ms": 29.542813,
+              "context_chars": 126,
+              "relative": 3.5386581420898438
+            },
+            {
+              "frame_id": "t012",
+              "turn": 4,
+              "clue": "He had to squint because it was so bright.",
+              "submit_to_state_ms": 41.003164,
+              "score_ms": 36.307657,
+              "context_chars": 169,
+              "relative": 3.0505881309509277
+            },
+            {
+              "frame_id": "t012",
+              "turn": 5,
+              "clue": "It was round and silver tonight.",
+              "submit_to_state_ms": 51.194219,
+              "score_ms": 47.379805,
+              "context_chars": 202,
+              "relative": 4.082987308502197
+            },
+            {
+              "frame_id": "t012",
+              "turn": 6,
+              "clue": "The morning light warmed his face.",
+              "submit_to_state_ms": 52.120391,
+              "score_ms": 48.486875,
+              "context_chars": 237,
+              "relative": 2.647151470184326
+            },
+            {
+              "frame_id": "t013",
+              "turn": 1,
+              "clue": "It meowed and rubbed against her leg.",
+              "submit_to_state_ms": 22.924375,
+              "score_ms": 19.199297,
+              "context_chars": 50,
+              "relative": 2.790945053100586
+            },
+            {
+              "frame_id": "t013",
+              "turn": 2,
+              "clue": "They swam in a glass bowl.",
+              "submit_to_state_ms": 25.153867,
+              "score_ms": 21.624102,
+              "context_chars": 77,
+              "relative": -1.6960725784301758
+            },
+            {
+              "frame_id": "t013",
+              "turn": 3,
+              "clue": "It had soft fur and long whiskers.",
+              "submit_to_state_ms": 29.4875,
+              "score_ms": 25.21789,
+              "context_chars": 112,
+              "relative": -1.3105354309082031
+            }
+          ],
+          "source": "android/app/src/androidTest/java/dev/edgelm/story/ClueLatencyTest.kt (am instrument, release variant)"
+        },
+        "robustness": {
+          "consecutive_generations": {
+            "n": 20,
+            "tokens_each": [
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "pass": true
+          },
+          "stop": {
+            "trials": [
+              {
+                "stop_after_tokens": 1,
+                "n_gen": 1,
+                "extra_tokens": 0
+              },
+              {
+                "stop_after_tokens": 5,
+                "n_gen": 5,
+                "extra_tokens": 0
+              },
+              {
+                "stop_after_tokens": 20,
+                "n_gen": 20,
+                "extra_tokens": 0
+              },
+              {
+                "stop_after_tokens": 50,
+                "n_gen": 50,
+                "extra_tokens": 0
+              },
+              {
+                "stop_after_tokens": 100,
+                "n_gen": 100,
+                "extra_tokens": 0
+              }
+            ],
+            "max_extra_tokens": 0,
+            "criterion": "at most one token step after Stop",
+            "pass": true
+          },
+          "stop_story_screen": {
+            "pass": true
+          },
+          "non_ascii": {
+            "cases": [
+              {
+                "prompt": "🐶🐱 Once upon a time 🌈",
+                "error": null,
+                "chars_out": 278,
+                "score": 4.230087518692017
+              },
+              {
+                "prompt": "Lily said, «héllo» to the café owner.",
+                "error": null,
+                "chars_out": 220,
+                "score": 4.07626473903656
+              },
+              {
+                "prompt": "小猫 and the 🐉 dragon went to the park.",
+                "error": null,
+                "chars_out": 251,
+                "score": 4.690007448196411
+              },
+              {
+                "prompt": "👩‍👩‍👧 The family 🇮🇳 went home.",
+                "error": null,
+                "chars_out": 246,
+                "score": 5.015500783920288
+              },
+              {
+                "prompt": "\u0000 broken ? text",
+                "error": null,
+                "chars_out": 253,
+                "score": 3.823207974433899
+              }
+            ],
+            "pass": true,
+            "criterion": "no crash; an error message is allowed"
+          },
+          "games": {
+            "n_complete": 10,
+            "games": [
+              {
+                "frame_id": "t006",
+                "relative": 1.3948783874511719,
+                "winner": "A"
+              },
+              {
+                "frame_id": "t029",
+                "relative": 0.4523804187774658,
+                "winner": "A"
+              },
+              {
+                "frame_id": "t049",
+                "relative": 1.6583430767059326,
+                "winner": "A"
+              },
+              {
+                "frame_id": "t072",
+                "relative": 2.092472553253174,
+                "winner": "A"
+              },
+              {
+                "frame_id": "t100",
+                "relative": 1.5653753280639648,
+                "winner": "A"
+              },
+              {
+                "frame_id": "r2_020",
+                "relative": 0.7792868614196777,
+                "winner": "A"
+              },
+              {
+                "frame_id": "r2_032",
+                "relative": -0.24584197998046875,
+                "winner": "B"
+              },
+              {
+                "frame_id": "r2_042",
+                "relative": 0.9137954711914062,
+                "winner": "A"
+              },
+              {
+                "frame_id": "r2_058",
+                "relative": -0.026086807250976562,
+                "winner": "B"
+              },
+              {
+                "frame_id": "r2_084",
+                "relative": 1.3964357376098633,
+                "winner": "A"
+              }
+            ],
+            "pool_sha256": "0de6d9eb99702d1a078b4c184e3772b022d179abcf03672358922d6e3566f3ea",
+            "pool_sha_verified": true,
+            "pass": true
+          },
+          "build_type": "release",
+          "model_sha256": "04ad807252376873018265d44dde7ad169b8c98a02657e4187888ad8904a6c23",
+          "source": "android/app/src/androidTest/java/dev/edgelm/story/RobustnessTest.kt (am instrument, release variant)"
+        }
+      }
+    ]
   }
 }
