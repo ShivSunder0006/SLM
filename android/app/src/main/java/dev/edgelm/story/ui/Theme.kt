@@ -1,9 +1,11 @@
 package dev.edgelm.story.ui
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
@@ -11,6 +13,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.core.view.WindowCompat
 import dev.edgelm.story.R
 
 /** Storybook palette (ADR-027, docs/ui_mockup). ThemeTest checks the text pairs for contrast. */
@@ -25,6 +28,8 @@ object Storybook {
     val FoxEdge = Color(0xFF862009)
     val Sun = Color(0xFFFFCB3D)
     val SunEdge = Color(0xFFC48F0C)
+    val Night = Color(0xFF5A4BB0) // story mode: bedtime
+    val PageEdge = Color(0xFFD8D2EA)
 }
 
 @OptIn(ExperimentalTextApi::class)
@@ -66,3 +71,18 @@ private val Type = Typography().run {
 @Composable
 fun StorybookTheme(content: @Composable () -> Unit) =
     MaterialTheme(colorScheme = Colors, typography = Type, content = content)
+
+/** White status and navigation icons while a dark-ground screen is showing (dark icons otherwise). */
+@Composable
+fun LightBarIcons() {
+    val window = LocalActivity.current?.window ?: return
+    DisposableEffect(window) {
+        val bars = WindowCompat.getInsetsController(window, window.decorView)
+        bars.isAppearanceLightStatusBars = false
+        bars.isAppearanceLightNavigationBars = false
+        onDispose {
+            bars.isAppearanceLightStatusBars = true
+            bars.isAppearanceLightNavigationBars = true
+        }
+    }
+}

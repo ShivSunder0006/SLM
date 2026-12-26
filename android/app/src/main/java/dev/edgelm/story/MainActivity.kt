@@ -9,13 +9,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -69,18 +64,10 @@ class MainActivity : ComponentActivity() {
                     when (screen) {
                         Screen.Home -> HomeScreen({ screen = Screen.Game }, { screen = Screen.Story }, vm.sounds)
                         Screen.Game -> GameScreen(vm.game, vm.sounds, goBack)
-                        Screen.Story -> WithHomeButton(goBack) { StoryScreen(vm.story) }
+                        Screen.Story -> StoryScreen(vm.story, goBack)
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun WithHomeButton(onHome: () -> Unit, content: @Composable () -> Unit) {
-    Column(Modifier.safeDrawingPadding()) {
-        TextButton(onClick = onHome) { Text("Home") }
-        content()
     }
 }

@@ -183,8 +183,10 @@ private fun Round(
 }
 
 @Composable
-fun LinkButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) = TextButton(onClick, modifier) {
-    Text(label, color = Storybook.Ink, style = MaterialTheme.typography.titleMedium)
+fun LinkButton(
+    label: String, onClick: () -> Unit, modifier: Modifier = Modifier, color: Color = Storybook.Ink,
+) = TextButton(onClick, modifier) {
+    Text(label, color = color, style = MaterialTheme.typography.titleMedium)
 }
 
 @Composable
@@ -310,7 +312,7 @@ private fun PassCard(team: Team, onReady: () -> Unit) = FullCard(
 
 /** First launch only: the model file is copied out of the app and checked. */
 @Composable
-private fun Unpacking(progress: Float) = FullCard(Storybook.Sun, { Frog(Modifier.width(150.dp)) }) {
+fun Unpacking(progress: Float) = FullCard(Storybook.Sun, { Frog(Modifier.width(150.dp)) }) {
     Text("Unpacking the storybook", Modifier.semantics { heading() },
          style = MaterialTheme.typography.headlineLarge, textAlign = TextAlign.Center)
     LinearProgressIndicator({ progress }, Modifier.fillMaxWidth().height(16.dp), Storybook.Bear, Storybook.Paper)
@@ -321,6 +323,7 @@ private fun Unpacking(progress: Float) = FullCard(Storybook.Sun, { Frog(Modifier
 
 @Composable
 private fun FullCard(color: Color, picture: @Composable () -> Unit, content: @Composable () -> Unit) {
+    if (color != Storybook.Sun) LightBarIcons()
     BoxWithConstraints(
         Modifier.fillMaxSize().background(color).windowInsetsPadding(WindowInsets.safeDrawing), Alignment.Center,
     ) {

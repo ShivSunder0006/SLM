@@ -19,7 +19,7 @@ class ThemeTest {
     @Test fun textPairsAreReadable() {
         val pairs = ChunkyStyle.entries.map { it.text to it.face } + listOf(
             Storybook.Ink to Storybook.Paper, Storybook.Ink to Storybook.Sky,
-            Storybook.Bear to Storybook.Paper, Storybook.Fox to Storybook.Paper,
+            Color.White to Storybook.Night, Storybook.Bear to Storybook.Paper, Storybook.Fox to Storybook.Paper,
         )
         for ((text, ground) in pairs) assertTrue("$text on $ground", contrast(text, ground) >= 4.5f)
     }
