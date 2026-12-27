@@ -5,8 +5,11 @@ This project is a ~100M-parameter decoder-only Transformer with a Llama-compatib
 **The plan is in `docs/EdgeLM-100M_ROADMAP.md`.** Work goes phase by phase, Phases 1–11. Before starting work, read the roadmap section for the current phase: Goal, Files, Coding-agent prompt and Acceptance criteria. Don't implement anything outside that phase.
 
 ## Current status
-- Phase: **11, Portfolio release** (next). Read the roadmap's Phase 11 section first. The README part of P10-AC12 is still open: it must report the Phase 8b failure, ADR-023 and P9-AC9.
-- Last completed: **Phase 10, Android app** (2026-12-26). P10-AC1 to AC15 pass or are recorded (AC10 has no threshold), except AC12's README part. Statuses in `docs/acceptance_criteria.md`, write-up in `docs/android.md`, results in `benchmarks/results/android_SM-S721B.json`: `storybook_ui` is the shipped ADR-027 interface; the top-level sections are the earlier tabbed one. Don't mix them in one table.
+- Phase: **all 11 phases complete**.
+- Last completed: **Phase 11, Portfolio release** (2026-12-27, tag `v1.0` = `151a4b2`). P11-AC1 to AC4 pass.
+  - `README.md` and `MODEL_CARD.md` are rendered: edit `docs/templates/*.j2`, then run `scripts/render_docs.py` (CI job `docs-check` compares them).
+  - Hub repo `shivsunder0006/edgelm-100m`, weights Apache-2.0 (ADR-028), tested while private at revision `3a6fe7d` (`benchmarks/results/hub_check.json`, `scripts/check_hub_release.sh`). The owner changes its visibility. A changed model card must be uploaded again with `scripts/publish_hf.py`. The checkpoint repo stays private.
+- Phase 10, Android app (2026-12-26). P10-AC1 to AC15 pass or are recorded (AC10 has no threshold). Statuses in `docs/acceptance_criteria.md`, write-up in `docs/android.md`, results in `benchmarks/results/android_SM-S721B.json`: `storybook_ui` is the shipped ADR-027 interface; the top-level sections are the earlier tabbed one. Don't mix them in one table.
   - The app ships **one model file, Q8_0** (ADR-025; `edgelm-100m-q8_0.gguf`, sha `04ad8072…`) for story continuation and Tug of Words (87-triple `game_pool.jsonl`, relative scoring).
   - Speed depends on phone temperature. 4 threads, 128-token prompt: decode 213.0 tok/s cooled, 142.6 warm (started at 37 °C, thermal status still 0). Report both. Clue latency is 31.2 ms cooled, 44.1 warm, 24.9 tabbed; the cause of the remaining difference is not settled.
   - Speed and latency were measured on `8646d6b` (KleidiAI downloaded). AC3, AC8 and a clean build passed on `6a8c211` (KleidiAI vendored in `third_party/kleidiai/`).
