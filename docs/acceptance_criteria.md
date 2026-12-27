@@ -127,7 +127,7 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 | P10-AC9 | 10 | JVM unit tests cover the leak rule, turn order, the 3-turn limit, the winner and draw rule, and that a rejected clue costs no turn (ADR-026). | pass (2026-12-26): 25 unit tests, 0 failures |
 | P10-AC10 | 10 | The median time from submitting a clue to the bar moving is recorded over 20 clues; reported, not thresholded (ADR-026). | recorded (2026-12-26): median 31.2 ms cooled, 44.1 ms warm (tabbed interface: 24.9 ms; cause of the difference not settled) |
 | P10-AC11 | 10 | 10 complete games, a rotation mid-round and emoji clues run with no crash; the pool asset's SHA-256 is verified (ADR-026). | pass (2026-12-26): 10 of 10 games on release; rotation checked on the storybook debug build |
-| P10-AC12 | 10 | The "how it works" note and the ±ln 2 zone are present, and the README reports the Phase 8b failure, ADR-023 and P9-AC9 (ADR-026). | app part: pass (2026-12-26); README part pending (Phase 11) |
+| P10-AC12 | 10 | The "how it works" note and the ±ln 2 zone are present, and the README reports the Phase 8b failure, ADR-023 and P9-AC9 (ADR-026). | pass (2026-12-27): app part 2026-12-26; the README reports all three |
 | P10-AC13 | 10 | The merged manifests of both variants have no `INTERNET` permission after the interface work (ADR-027). | pass (2026-12-26): debug and release |
 | P10-AC14 | 10 | With "remove animations" on, every screen works and no information is lost (ADR-027). | pass (2026-12-26): home, story and the start of a game on release; complete games on debug builds |
 | P10-AC15 | 10 | The theme's text and ground pairs have a contrast of at least 4.5:1, and every screen is usable at the largest system font size (ADR-027). | pass (2026-12-26): unit test for contrast; screens checked on the phone (the referee text needs scrolling) |
@@ -138,5 +138,5 @@ Status values: `pending`, `pass`, `fail`, `blocked (reason)`, `manual pending`.
 |---|---|---|---|
 | P11-AC1 | 11 | The rendered docs contain no placeholders, and every number has a provenance entry. | pass (2026-12-26): `scripts/render_docs.py` rejects placeholders, missing keys, and typed decimals, percentages and grouped numbers |
 | P11-AC2 | 11 | The CI docs check is green. | pass (2026-12-26): `docs-check` green on `addfc56` |
-| P11-AC3 | 11 | In a fresh environment, `transformers` loads the model from the Hub and generates, the GGUF runs with `llama-cli`, and the SHA-256s match. | pending |
-| P11-AC4 | 11 | Every release gate (§8) item is checked off. | pending |
+| P11-AC3 | 11 | In a fresh environment, `transformers` loads the model from the Hub and generates, the GGUF runs with `llama-cli`, and the SHA-256s match. | pass (2026-12-27): `benchmarks/results/hub_check.json`, new `python:3.11` container, private Hub revision `3a6fe7d`, 20 files match; run with `llama-completion` instead of `llama-cli` (ADR-028) |
+| P11-AC4 | 11 | Every release gate (§8) item is checked off. | pending: only the release tag with green CI is left (2026-12-27). Released `model.safetensors` has the same 137 tensors, bit for bit, as the evaluated checkpoint |

@@ -1,0 +1,25 @@
+{
+  "repo_id": "shivsunder0006/edgelm-100m",
+  "source": "Hugging Face Hub",
+  "revision": "3a6fe7def6c649b554f19910060cc99082d4964d",
+  "private": true,
+  "sha256": {
+    "n_files": 20,
+    "mismatches": [],
+    "pass": true
+  },
+  "transformers": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1",
+    "text": "Once upon a time, a small turtle named Timmy lived in a pond. Timmy was very alert and liked to explore. One day, Timmy decided to go on an adventure.\nAs he was walking around the pond, he saw a big, red apple. Timmy was so excited! He quickly went over to the apple and started to eat it.\nSuddenly, the apple started to move. Timmy was very alert and he watched the apple",
+    "pass": true
+  },
+  "llamacpp": {
+    "tool": "llama-completion b13683",
+    "returncode": 0,
+    "text": "Once upon a time, a small turtle was walking around a meadow. He was looking for a place to settle and rest. Then he noticed a tall tree with a big, wide trunk. He hopped up to the trunk and looked out at the beautiful blue sky.\nThe turtle said to himself, \"This tree will be perfect for settling!\" He curled his head down and started to take a nap.\nSuddenly he heard a voice",
+    "stderr_tail": "",
+    "pass": true
+  },
+  "pass": true
+}
