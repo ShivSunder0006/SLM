@@ -6,7 +6,7 @@ A 100.7M-parameter language model, trained from scratch on children's stories an
 
 [![Watch the demo video: Tug of Words running offline on a phone](docs/images/demo_thumbnail.png)](docs/demo_video.mp4)
 
-**[Watch the demo](docs/demo_video.mp4)** (78 seconds, with captions and a computer-generated voice-over). Recorded on the phone in airplane mode; waiting time is cut.
+**[Watch the demo](docs/demo_video.mp4)** (100 seconds, with captions): how the game works, step by step, then story mode. Recorded on the phone in airplane mode; waiting time is cut and some moments are paused. AI voice and music made with [ElevenLabs](https://elevenlabs.io).
 
 | Home | Tug of Words | Round result | Story mode |
 |---|---|---|---|
