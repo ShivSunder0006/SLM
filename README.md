@@ -2,6 +2,8 @@
 
 A 100.7M-parameter language model, trained from scratch on children's stories and running fully offline on an Android phone. It powers a two-team word game and a story writer. The app has no internet permission.
 
+**[Download the model on Hugging Face](https://huggingface.co/shivsunder0006/edgelm-100m)** (safetensors and GGUF, Apache-2.0).
+
 | Home | Tug of Words | Round result | Story mode |
 |---|---|---|---|
 | ![Home screen](docs/images/app_home.png) | ![Bears vs Foxes game](docs/images/app_game.png) | ![Round result](docs/images/app_result.png) | ![Story page](docs/images/app_story.png) |
