@@ -110,7 +110,7 @@ To build the Android app, follow [docs/android.md](docs/android.md). For Python 
 - **Data:** [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) by Eldan and Li, CDLA-Sharing-1.0 as stated on its dataset card.
 - **Inference:** [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) and KleidiAI ([notes](third_party/kleidiai/README.md)).
 - **Fonts:** Baloo 2 and Nunito, SIL Open Font License.
-- Much of the code and documentation was written with AI coding assistants. The game's sentences and clues were drafted by an AI model.
+- AI coding assistants helped write the code and documentation. The game's sentences and clues were drafted by an AI model.
 
 ## Number provenance
 
